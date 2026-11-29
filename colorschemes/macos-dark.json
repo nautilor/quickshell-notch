@@ -1,0 +1,96 @@
+{
+	"name": "macOS Dark",
+	"background": "#1e1e1e",
+	"foreground": "#f5f5f7",
+	"primary": "#0a84ff",
+	"secondary": "#bf5af2",
+	"tertiary": "#30d158",
+	"error": "#ff453a",
+	"accents": [
+		"#ff9f0a",
+		"#ffd60a",
+		"#ff375f",
+		"#64d2ff",
+		"#40c8e0",
+		"#ac8e68"
+	],
+	"roles_source": "original: macOS dark appearance system colours",
+	"roles": {
+		"attribute": "#ff9f0a",
+		"boolean": {
+			"fg": "#ff9f0a",
+			"bold": true
+		},
+		"comment": {
+			"fg": "#6c6c70",
+			"italic": true
+		},
+		"conditional": {
+			"fg": "#bf5af2",
+			"bold": true
+		},
+		"constant": "#ff9f0a",
+		"constant_builtin": {
+			"fg": "#ff9f0a",
+			"bold": true
+		},
+		"constructor": "#ffd60a",
+		"exception": "#ff453a",
+		"function": "#0a84ff",
+		"function_builtin": {
+			"fg": "#0a84ff",
+			"bold": true
+		},
+		"function_call": "#0a84ff",
+		"keyword": {
+			"fg": "#bf5af2",
+			"bold": true
+		},
+		"keyword_function": {
+			"fg": "#bf5af2",
+			"bold": true
+		},
+		"keyword_import": "#bf5af2",
+		"keyword_operator": "#bf5af2",
+		"keyword_return": {
+			"fg": "#bf5af2",
+			"bold": true
+		},
+		"label": "#ffd60a",
+		"loop": {
+			"fg": "#bf5af2",
+			"bold": true
+		},
+		"macro": "#ff375f",
+		"method": "#0a84ff",
+		"method_call": "#0a84ff",
+		"module": "#ffd60a",
+		"number": "#ff9f0a",
+		"operator": "#aeaeb2",
+		"parameter": {
+			"fg": "#d1d1d6",
+			"italic": true
+		},
+		"preproc": "#ff375f",
+		"property": "#64d2ff",
+		"punctuation_bracket": "#aeaeb2",
+		"punctuation_delimiter": "#aeaeb2",
+		"punctuation_special": "#64d2ff",
+		"regexp": "#64d2ff",
+		"string": "#30d158",
+		"string_escape": "#64d2ff",
+		"tag": "#0a84ff",
+		"tag_attribute": "#ff9f0a",
+		"tag_delimiter": "#aeaeb2",
+		"type": "#ffd60a",
+		"type_builtin": {
+			"fg": "#ffd60a",
+			"italic": true
+		},
+		"variable": "#f5f5f7",
+		"variable_builtin": {
+			"fg": "#ff453a",
+			"italic": true
+		}
+	}
+}

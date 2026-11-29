@@ -1,0 +1,96 @@
+{
+	"name": "GNOME",
+	"background": "#242424",
+	"foreground": "#ffffff",
+	"primary": "#78aeed",
+	"secondary": "#8ff0a4",
+	"tertiary": "#dc8add",
+	"error": "#ff7b63",
+	"accents": [
+		"#f66151",
+		"#ffa348",
+		"#f8e45c",
+		"#57e389",
+		"#99c1f1",
+		"#c061cb"
+	],
+	"roles_source": "original: GNOME HIG palette + libadwaita dark",
+	"roles": {
+		"attribute": "#ffa348",
+		"boolean": {
+			"fg": "#ffa348",
+			"bold": true
+		},
+		"comment": {
+			"fg": "#77767b",
+			"italic": true
+		},
+		"conditional": {
+			"fg": "#dc8add",
+			"bold": true
+		},
+		"constant": "#ffa348",
+		"constant_builtin": {
+			"fg": "#ffa348",
+			"bold": true
+		},
+		"constructor": "#f8e45c",
+		"exception": "#f66151",
+		"function": "#78aeed",
+		"function_builtin": {
+			"fg": "#78aeed",
+			"bold": true
+		},
+		"function_call": "#78aeed",
+		"keyword": {
+			"fg": "#dc8add",
+			"bold": true
+		},
+		"keyword_function": {
+			"fg": "#dc8add",
+			"bold": true
+		},
+		"keyword_import": "#dc8add",
+		"keyword_operator": "#dc8add",
+		"keyword_return": {
+			"fg": "#dc8add",
+			"bold": true
+		},
+		"label": "#f8e45c",
+		"loop": {
+			"fg": "#dc8add",
+			"bold": true
+		},
+		"macro": "#dc8add",
+		"method": "#78aeed",
+		"method_call": "#78aeed",
+		"module": "#f8e45c",
+		"number": "#ffa348",
+		"operator": "#c0bfbc",
+		"parameter": {
+			"fg": "#deddda",
+			"italic": true
+		},
+		"preproc": "#dc8add",
+		"property": "#93ddc2",
+		"punctuation_bracket": "#c0bfbc",
+		"punctuation_delimiter": "#c0bfbc",
+		"punctuation_special": "#93ddc2",
+		"regexp": "#93ddc2",
+		"string": "#8ff0a4",
+		"string_escape": "#93ddc2",
+		"tag": "#78aeed",
+		"tag_attribute": "#ffa348",
+		"tag_delimiter": "#c0bfbc",
+		"type": "#f8e45c",
+		"type_builtin": {
+			"fg": "#f8e45c",
+			"italic": true
+		},
+		"variable": "#ffffff",
+		"variable_builtin": {
+			"fg": "#f66151",
+			"italic": true
+		}
+	}
+}
