@@ -19,6 +19,13 @@ Item {
 	readonly property real cell: size + 14
 	readonly property string iconStyle: Settings.dockIconStyle
 	readonly property bool styled: iconStyle !== "default" && (info.type === "app" || info.type === "folder")
+	// icon tile: any style other than "default" needs one, and so does any shape other than "original"
+	readonly property string shape: Settings.dockIconShape
+	readonly property bool shaped: (info.type === "app" || info.type === "folder") && (styled || shape !== "original")
+	// artwork inset per side (fraction of the icon size): round shapes cut the corners of a square icon,
+	// so they need more room than the squircle
+	readonly property real inset: shape === "circle" ? 0.2 : shape === "cookie" ? 0.2 : shape === "clover" ? 0.23 : 0.14
+	readonly property bool running: info.type === "app" && info.windows.length > 0
 	readonly property color tintColor: {
 		const t = Settings.dockIconTint;
 		if (t === "custom")
@@ -42,7 +49,7 @@ Item {
 	property real shift: 0
 	Behavior on shift {
 		NumberAnimation {
-			duration: 160
+			duration: Theme.durShort
 			easing.type: Easing.OutCubic
 		}
 	}
@@ -96,24 +103,26 @@ Item {
 		transformOrigin: root.edge === "top" ? Item.Top : root.edge === "bottom" ? Item.Bottom : root.edge === "left" ? Item.Left : Item.Right
 		Behavior on scale {
 			NumberAnimation {
-				duration: 70
+				duration: Theme.durMicro
 			}
 		}
 
 		// recoloured icons (Tahoe-style): a tile behind the artwork, which is desaturated and tinted
-		Rectangle {
-			visible: root.styled
+		// the tile accentuates its own shape while the app is running or pressed
+		ShapeTile {
+			visible: root.shaped
 			anchors.fill: parent
-			radius: root.size * 0.28
-			color: root.iconStyle === "clear" ? Qt.rgba(1, 1, 1, 0.16) : Qt.darker(Theme.surfaceContainerHigh, 1.25)
-			border.width: root.iconStyle === "clear" ? 1 : 0
-			border.color: Qt.rgba(1, 1, 1, 0.28)
+			kind: root.shape === "original" ? "squircle" : root.shape
+			morph: root.running || area.pressed ? 1 : 0
+			fillColor: root.iconStyle === "clear" ? Theme.glassFill : root.iconStyle === "default" ? Theme.surfaceContainerHigh : Qt.darker(Theme.surfaceContainerHigh, 1.25)
+			strokeColor: Theme.glassStroke
+			strokeWidth: root.iconStyle === "clear" ? 1 : 0
 		}
 		Image {
 			id: appImg
 			visible: root.info.type === "app" || root.info.type === "folder"
 			anchors.fill: parent
-			anchors.margins: root.styled ? root.size * 0.14 : 0
+			anchors.margins: root.shaped ? root.size * root.inset : 0
 			sourceSize: Qt.size(root.size * 2, root.size * 2)
 			asynchronous: true
 			source: root.info.type === "app" || root.info.type === "folder" ? Dock.iconSource(root.info.key, root.info.icon) : ""
@@ -138,11 +147,12 @@ Item {
 				opacity: root.iconStyle === "clear" ? 0.85 : 1
 			}
 		}
-		Rectangle {
+		ShapeTile {
 			visible: root.info.type === "add" || root.info.type === "trash"
 			anchors.fill: parent
-			radius: root.size * 0.28
-			color: drop.containsDrag ? Theme.primaryContainer : Theme.surfaceContainerHigh
+			kind: root.shape === "original" ? "squircle" : root.shape
+			morph: drop.containsDrag ? 1 : 0
+			fillColor: drop.containsDrag ? Theme.primaryContainer : Theme.surfaceContainerHigh
 			Icon {
 				anchors.centerIn: parent
 				name: root.info.type === "add" ? "add" : Dock.trashCount > 0 ? "delete_sweep" : "delete"
@@ -154,7 +164,7 @@ Item {
 
 	// running indicator, on the screen-edge side of the slot
 	Rectangle {
-		visible: root.info.type === "app" && root.info.windows.length > 0
+		visible: root.running
 		width: 5
 		height: 5
 		radius: 2.5
@@ -178,7 +188,7 @@ Item {
 			id: tipText
 			anchors.centerIn: parent
 			text: root.label
-			font.pixelSize: 12
+			role: "label"
 			elide: Text.ElideNone
 		}
 	}

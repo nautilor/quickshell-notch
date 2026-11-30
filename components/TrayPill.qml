@@ -51,6 +51,6 @@ Rectangle {
 		anchors.centerIn: parent
 		text: "tray"
 		color: Theme.outline
-		font.pixelSize: 12
+		role: "label"
 	}
 }

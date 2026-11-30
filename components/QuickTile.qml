@@ -19,11 +19,29 @@ Item {
 
 	implicitHeight: 72
 
+	opacity: enabled ? 1 : 0.38
+	activeFocusOnTab: true
+	Accessible.role: Accessible.Button
+	Accessible.name: title + (subtitle !== "" ? ", " + subtitle : "")
+	Accessible.onPressAction: clicked()
+	Keys.onReturnPressed: clicked()
+	Keys.onSpacePressed: clicked()
+
+	Rectangle {
+		anchors.fill: parent
+		anchors.margins: -3
+		radius: bg.radius + 3
+		color: "transparent"
+		border.width: 2
+		border.color: Theme.primary
+		visible: root.activeFocus
+	}
+
 	Rectangle {
 		id: bg
 		anchors.fill: parent
 		color: root.toggled ? Theme.primaryContainer : Theme.surfaceContainerHigh
-		radius: mouse.pressed ? Theme.r(16) : root.toggled ? Theme.radiusMedium + 4 : Theme.pillRadius(height)
+		radius: mouse.pressed ? Theme.radiusSmall : root.toggled ? Theme.radiusMedium + 4 : Theme.pillRadius(height)
 		Behavior on color {
 			ColorAnimation {
 				duration: Theme.durShort
@@ -48,7 +66,7 @@ Item {
 		id: chip
 		width: Math.min(root.height - 16, 52)
 		height: width
-		radius: root.toggled ? Theme.r(18) : Theme.pillRadius(width)
+		radius: root.toggled ? Theme.radiusSmall : Theme.pillRadius(width)
 		anchors.left: parent.left
 		anchors.leftMargin: 8
 		anchors.verticalCenter: parent.verticalCenter
@@ -88,7 +106,7 @@ Item {
 			width: parent.width
 			visible: root.subtitle !== ""
 			text: root.subtitle
-			font.pixelSize: 11
+			role: "label"
 			color: root.toggled ? Theme.primaryContainerFg : Theme.surfaceVariantFg
 			opacity: 0.8
 		}
@@ -97,8 +115,8 @@ Item {
 	scale: mouse.pressed ? 0.97 : 1
 	Behavior on scale {
 		SpringAnimation {
-			spring: 5
-			damping: 0.4
+			spring: Theme.springPress
+			damping: Theme.dampPress
 			epsilon: 0.002
 		}
 	}

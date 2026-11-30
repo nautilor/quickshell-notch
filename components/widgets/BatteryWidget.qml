@@ -42,7 +42,7 @@ Rectangle {
 			Txt {
 				visible: root.height >= 60
 				text: Battery.full ? "Full" : Battery.charging ? "Charging" : Battery.low ? "Low" : "On battery"
-				font.pixelSize: 11
+				role: "label"
 				color: Theme.surfaceVariantFg
 				elide: Text.ElideNone
 			}

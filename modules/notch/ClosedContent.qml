@@ -28,7 +28,7 @@ Item {
 		visible: root.showCenter
 		anchors.centerIn: parent
 		text: Settings.showDate && Settings.showClock ? dateText + "  " + timeText : Settings.showDate ? dateText : timeText
-		font.pixelSize: 13
+		role: "body"
 		font.weight: Font.Medium
 		elide: Text.ElideNone
 		Timer {
@@ -50,7 +50,7 @@ Item {
 			id: chip
 			width: Math.max(24, wsText.implicitWidth + 14)
 			height: 24
-			radius: Theme.r(8)
+			radius: Theme.radiusInner
 			color: Theme.primaryContainer
 			anchors.verticalCenter: parent.verticalCenter
 
@@ -59,7 +59,7 @@ Item {
 				anchors.centerIn: parent
 				text: root.workspace ? (root.workspace.name || root.workspace.id) : "–"
 				color: Theme.primaryContainerFg
-				font.pixelSize: 13
+				role: "body"
 				font.weight: Font.Bold
 			}
 
@@ -76,13 +76,13 @@ Item {
 					target: chip
 					property: "scale"
 					to: 0.7
-					duration: 70
+					duration: Theme.durMicro
 				}
 				NumberAnimation {
 					target: chip
 					property: "scale"
 					to: 1
-					duration: 380
+					duration: Theme.durLong
 					easing.type: Easing.OutBack
 					easing.overshoot: 3
 				}
@@ -93,7 +93,7 @@ Item {
 			visible: Media.playing && source != ""
 			width: 24
 			height: 24
-			radius: Theme.r(8)
+			radius: Theme.radiusInner
 			anchors.verticalCenter: parent.verticalCenter
 			source: root.player ? root.player.trackArtUrl : ""
 		}
@@ -141,14 +141,14 @@ Item {
 			visible: Notifs.count > 0
 			width: Math.max(18, countText.implicitWidth + 10)
 			height: 18
-			radius: Theme.r(9)
+			radius: Theme.radiusInner
 			color: Theme.tertiaryContainer
 			anchors.verticalCenter: parent.verticalCenter
 			Txt {
 				id: countText
 				anchors.centerIn: parent
 				text: Notifs.count
-				font.pixelSize: 11
+				role: "label"
 				font.weight: Font.Bold
 				color: Theme.tertiaryContainerFg
 			}
@@ -172,7 +172,7 @@ Item {
 			Txt {
 				visible: Settings.showBattery
 				text: Battery.percent + "%"
-				font.pixelSize: 12
+				role: "label"
 				font.weight: Font.Medium
 				color: Battery.color
 				elide: Text.ElideNone

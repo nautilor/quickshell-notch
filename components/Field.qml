@@ -41,7 +41,7 @@ Rectangle {
 		selectionColor: Theme.primaryContainer
 		selectedTextColor: Theme.primaryContainerFg
 		font.family: Theme.font
-		font.pixelSize: 15
+		font.pixelSize: Theme.textTitle
 		clip: true
 		selectByMouse: true
 		onAccepted: root.accepted()
@@ -51,7 +51,7 @@ Rectangle {
 			visible: input.text === "" && !input.preeditText
 			text: root.placeholder
 			color: Theme.outline
-			font.pixelSize: 15
+			role: "title"
 			anchors.verticalCenter: parent.verticalCenter
 		}
 	}

@@ -93,7 +93,7 @@ Item {
 					visible: seg.current
 					text: seg.modelData.label
 					elide: Text.ElideNone
-					font.pixelSize: 13
+					role: "body"
 					font.weight: Font.Medium
 					color: seg.current ? Theme.primaryFg : Theme.surfaceVariantFg
 					anchors.verticalCenter: parent.verticalCenter

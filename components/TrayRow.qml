@@ -23,10 +23,19 @@ Row {
 
 			width: root.cell
 			height: root.cell
-			radius: mouse.pressed ? Theme.radiusInner : Theme.pillRadius(root.cell)
-			color: mouse.containsMouse ? Theme.surfaceContainerHigh : "transparent"
+			// an app asking for attention gets a tinted rounded square, so it stands out by shape and not only by colour
+			readonly property bool attention: modelData.status === Status.NeedsAttention
+			radius: mouse.pressed || attention ? Theme.radiusInner : Theme.pillRadius(root.cell)
+			color: attention ? Theme.tertiaryContainer : mouse.containsMouse ? Theme.surfaceContainerHigh : "transparent"
 			Behavior on radius {
-				NumberAnimation {
+				SpringAnimation {
+					spring: Theme.springBouncy
+					damping: Theme.dampBouncy
+					epsilon: 0.25
+				}
+			}
+			Behavior on color {
+				ColorAnimation {
 					duration: Theme.durShort
 				}
 			}

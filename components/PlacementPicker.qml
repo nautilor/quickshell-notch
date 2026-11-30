@@ -32,7 +32,7 @@ Column {
 		Txt {
 			anchors.centerIn: parent
 			text: chip.label
-			font.pixelSize: 12
+			role: "label"
 			color: chip.current ? Theme.primaryContainerFg : Theme.surfaceVariantFg
 		}
 		MouseArea {

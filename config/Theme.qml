@@ -49,6 +49,12 @@ Singleton {
 
 	readonly property color surfaceFg: pal ? pal.surfaceFg : tone(0.1, 0.92)
 	readonly property color surfaceVariantFg: pal ? pal.surfaceVariantFg : tone(0.1, 0.74)
+	// success (charging, connected, valid) and the dim layer behind modal windows
+	readonly property color success: pal && pal.success ? pal.success : "#7bd88f"
+	readonly property color scrim: "#000000"
+	// overlay tints for icons/glass on arbitrary backgrounds (dock)
+	readonly property color glassFill: Qt.rgba(1, 1, 1, 0.16)
+	readonly property color glassStroke: Qt.rgba(1, 1, 1, 0.28)
 	readonly property color outline: pal ? pal.outline : tone(0.08, 0.48)
 	readonly property color outlineVariant: pal ? pal.outlineVariant : tone(0.1, 0.25)
 
@@ -94,11 +100,23 @@ Singleton {
 	// motion: emphasized easing + springs that overshoot slightly (the "expressive" feel)
 	readonly property var emphasized: [0.2, 0.0, 0.0, 1.0, 1.0, 1.0]
 	readonly property var emphasizedDecel: [0.05, 0.7, 0.1, 1.0, 1.0, 1.0]
-	readonly property int durShort: Math.round(150 * st.dur)
-	readonly property int durMedium: Math.round(300 * st.dur)
-	readonly property int durLong: Math.round(500 * st.dur)
-	readonly property real springBouncy: st.spring
-	readonly property real dampBouncy: st.damp
-	readonly property real springSoft: st.springSoft
-	readonly property real dampSoft: st.dampSoft
+	// Settings.reduceMotion: durations drop to 0 and springs become critically damped (no overshoot)
+	readonly property bool reduceMotion: Settings.reduceMotion
+	readonly property real motionScale: reduceMotion ? 0 : st.dur
+	readonly property int durMicro: Math.round(100 * motionScale)
+	readonly property int durShort: Math.round(150 * motionScale)
+	readonly property int durMedium: Math.round(300 * motionScale)
+	readonly property int durLong: Math.round(500 * motionScale)
+	// delays that are interaction timing, not animation (hover-close, confirm window): not reduced
+	readonly property int holdShort: 380
+	readonly property int confirmWindow: 3000
+	readonly property real springBouncy: reduceMotion ? 20 : st.spring
+	readonly property real dampBouncy: reduceMotion ? 1 : st.damp
+	// press feedback (scale on touch)
+	readonly property real springPress: reduceMotion ? 20 : 5
+	readonly property real dampPress: reduceMotion ? 1 : 0.4
+	readonly property real springSoft: reduceMotion ? 20 : st.springSoft
+	readonly property real dampSoft: reduceMotion ? 1 : st.dampSoft
+	// sizes: hit targets and icon chips
+	readonly property int targetCompact: 36
 }

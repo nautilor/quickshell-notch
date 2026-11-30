@@ -12,7 +12,7 @@ Rectangle {
 
 	width: Math.max(32, wsText.implicitWidth + 18)
 	height: 32
-	radius: Theme.r(12)
+	radius: Theme.radiusSmall
 	color: Theme.primaryContainer
 
 	Txt {
@@ -20,7 +20,7 @@ Rectangle {
 		anchors.centerIn: parent
 		text: chip.workspace ? (chip.workspace.name || chip.workspace.id) : "–"
 		color: Theme.primaryContainerFg
-		font.pixelSize: 14
+		role: "body"
 		font.weight: Font.Bold
 	}
 	Connections {
@@ -35,13 +35,13 @@ Rectangle {
 			target: chip
 			property: "scale"
 			to: 0.7
-			duration: 70
+			duration: Theme.durMicro
 		}
 		NumberAnimation {
 			target: chip
 			property: "scale"
 			to: 1
-			duration: 380
+			duration: Theme.durLong
 			easing.type: Easing.OutBack
 			easing.overshoot: 3
 		}

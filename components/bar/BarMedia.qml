@@ -19,7 +19,7 @@ BarCapsule {
 		signal clicked
 		width: primary ? 28 : 24
 		height: width
-		radius: ctlMouse.pressed ? Theme.r(6) : Theme.pillRadius(width)
+		radius: ctlMouse.pressed ? Theme.radiusInner : Theme.pillRadius(width)
 		color: primary ? Theme.primary : ctlMouse.containsMouse ? Theme.surfaceContainerHighest : "transparent"
 		opacity: enabled ? 1 : 0.4
 		Behavior on radius {
@@ -78,7 +78,7 @@ BarCapsule {
 					visible: root.c.showTitle && root.player !== null
 					width: Math.min(implicitWidth, 220)
 					text: root.player ? (root.player.trackTitle + (root.player.trackArtist ? " · " + root.player.trackArtist : "")) : ""
-					font.pixelSize: 12
+					role: "label"
 					anchors.verticalCenter: parent.verticalCenter
 				}
 				Icon {

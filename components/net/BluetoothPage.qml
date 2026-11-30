@@ -184,7 +184,7 @@ Item {
 					label: modelData.label
 					toggleable: true
 					toggled: root.adapter !== null && root.adapter.discoverableTimeout === modelData.value
-					implicitHeight: 34
+					compact: true
 					onClicked: root.adapter.discoverableTimeout = modelData.value
 				}
 			}
@@ -199,7 +199,7 @@ Item {
 					label: modelData.name || modelData.adapterId
 					toggleable: true
 					toggled: root.adapter === modelData
-					implicitHeight: 34
+					compact: true
 					onClicked: root.adapter = modelData
 				}
 			}
@@ -213,28 +213,28 @@ Item {
 				icon: "bluetooth_connect"
 				label: "Devices"
 				iconSize: 18
-				implicitHeight: 36
+				compact: true
 				onClicked: NetCtl.launch(["blueman-manager"])
 			}
 			Btn {
 				icon: "send"
 				label: "Send files"
 				iconSize: 18
-				implicitHeight: 36
+				compact: true
 				onClicked: NetCtl.launch(["blueman-sendto"])
 			}
 			Btn {
 				icon: "settings"
 				label: "Adapters"
 				iconSize: 18
-				implicitHeight: 36
+				compact: true
 				onClicked: NetCtl.launch(["blueman-adapters"])
 			}
 			Btn {
 				icon: "tune"
 				label: "Local services"
 				iconSize: 18
-				implicitHeight: 36
+				compact: true
 				onClicked: NetCtl.launch(["blueman-services"])
 			}
 		}
@@ -281,7 +281,7 @@ Item {
 					anchors.bottomMargin: 4
 					x: 14
 					text: item.modelData.header ?? ""
-					font.pixelSize: 12
+					role: "label"
 					font.weight: Font.DemiBold
 					color: Theme.primary
 				}
@@ -299,20 +299,20 @@ Item {
 					Btn {
 						visible: item.dev !== null && (item.dev.paired || item.dev.bonded)
 						icon: "star"
+						tooltip: "Trust"
 						variant: 2
 						iconSize: 18
-						implicitWidth: 34
-						implicitHeight: 34
+						compact: true
 						toggleable: true
 						toggled: item.dev ? item.dev.trusted : false
 						onClicked: item.dev.trusted = !item.dev.trusted
 					}
 					Btn {
 						icon: "edit"
+						tooltip: "Rename"
 						variant: 2
 						iconSize: 18
-						implicitWidth: 34
-						implicitHeight: 34
+						compact: true
 						onClicked: {
 							root.renameText = item.dev.name;
 							root.renaming = root.renaming === item.dev.address ? "" : item.dev.address;
@@ -320,10 +320,10 @@ Item {
 					}
 					Btn {
 						icon: "block"
+						tooltip: "Block"
 						variant: 2
 						iconSize: 18
-						implicitWidth: 34
-						implicitHeight: 34
+						compact: true
 						toggleable: true
 						toggled: item.dev ? item.dev.blocked : false
 						onClicked: item.dev.blocked = !item.dev.blocked
@@ -331,10 +331,11 @@ Item {
 					Btn {
 						visible: item.dev !== null && (item.dev.paired || item.dev.bonded)
 						icon: "delete"
+						tooltip: "Forget device"
 						variant: 2
 						iconSize: 18
-						implicitWidth: 34
-						implicitHeight: 34
+						compact: true
+						confirm: true
 						onClicked: item.dev.forget()
 					}
 				}

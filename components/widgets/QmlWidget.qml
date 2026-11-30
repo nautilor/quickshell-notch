@@ -35,7 +35,7 @@ Rectangle {
 		anchors.margins: 12
 		wrapMode: Text.Wrap
 		color: Theme.surfaceVariantFg
-		font.pixelSize: 12
+		role: "label"
 		text: root.path === "" ? "Set a file name in this widget's settings." : loader.status === Loader.Error ? "Could not load " + root.path : "Loading…"
 	}
 }

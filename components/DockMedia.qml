@@ -108,7 +108,7 @@ Rectangle {
 		Txt {
 			width: parent.width
 			text: root.player ? (root.player.trackTitle || "Unknown") : "Nothing playing"
-			font.pixelSize: 13
+			role: "body"
 			font.weight: Font.Bold
 			elide: Text.ElideRight
 			color: Theme.secondaryContainerFg
@@ -117,7 +117,7 @@ Rectangle {
 			visible: root.player !== null && (root.player.trackArtist || "") !== ""
 			width: parent.width
 			text: root.player ? root.player.trackArtist : ""
-			font.pixelSize: 11
+			role: "label"
 			elide: Text.ElideRight
 			color: Theme.secondaryContainerFg
 			opacity: 0.75

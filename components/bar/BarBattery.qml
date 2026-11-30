@@ -23,7 +23,7 @@ BarCapsule {
 		Txt {
 			visible: root.c.showPercent
 			text: Battery.percent + "%"
-			font.pixelSize: 13
+			role: "body"
 			font.weight: Font.DemiBold
 			color: Battery.color
 			elide: Text.ElideNone

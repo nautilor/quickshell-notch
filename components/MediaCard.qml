@@ -102,7 +102,7 @@ Rectangle {
 					Layout.minimumWidth: 0
 					Layout.preferredWidth: 0
 					text: root.player ? (root.player.trackTitle || "Unknown") : ""
-					font.pixelSize: 16
+					role: "title"
 					font.weight: Font.Bold
 				}
 				Txt {
@@ -117,7 +117,7 @@ Rectangle {
 					Layout.minimumWidth: 0
 					Layout.preferredWidth: 0
 					text: root.player ? root.player.identity : ""
-					font.pixelSize: 11
+					role: "label"
 					color: Theme.outline
 				}
 			}
@@ -148,56 +148,63 @@ Rectangle {
 			spacing: 4
 			Txt {
 				text: root.player ? root.fmt(root.player.position) : ""
-				font.pixelSize: 11
+				role: "label"
 				color: Theme.outline
 			}
 			Item {
 				Layout.fillWidth: true
 			}
-			Btn {
-				icon: "skip_previous"
-				variant: 2
-				iconSize: 26
-				Layout.fillWidth: true
-				Layout.preferredWidth: 44
-				Layout.minimumWidth: 30
-				Layout.maximumWidth: 44
-				implicitHeight: 40
-				enabled: root.player && root.player.canGoPrevious
-				onClicked: root.player.previous()
-			}
-			Btn {
-				icon: Media.playing ? "pause" : "play_arrow"
-				variant: 1
-				toggleable: true
-				toggled: Media.playing
-				toggledRadius: 14
-				iconSize: 28
-				Layout.fillWidth: true
-				Layout.preferredWidth: 64
-				Layout.minimumWidth: 46
-				Layout.maximumWidth: 64
-				implicitHeight: 44
-				onClicked: root.player.togglePlaying()
-			}
-			Btn {
-				icon: "skip_next"
-				variant: 2
-				iconSize: 26
-				Layout.fillWidth: true
-				Layout.preferredWidth: 44
-				Layout.minimumWidth: 30
-				Layout.maximumWidth: 44
-				implicitHeight: 40
-				enabled: root.player && root.player.canGoNext
-				onClicked: root.player.next()
+			RowLayout {
+				spacing: 2
+				Btn {
+					icon: "skip_previous"
+					tooltip: "Previous track"
+					position: "start"
+					variant: 0
+					iconSize: 26
+					Layout.fillWidth: true
+					Layout.preferredWidth: 44
+					Layout.minimumWidth: 30
+					Layout.maximumWidth: 44
+					implicitHeight: 40
+					enabled: root.player && root.player.canGoPrevious
+					onClicked: root.player.previous()
+				}
+				Btn {
+					icon: Media.playing ? "pause" : "play_arrow"
+					variant: 1
+					toggleable: true
+					toggled: Media.playing
+					toggledRadius: 14
+					iconSize: 28
+					Layout.fillWidth: true
+					Layout.preferredWidth: 80
+					Layout.minimumWidth: 52
+					Layout.maximumWidth: 80
+					implicitHeight: 52
+					onClicked: root.player.togglePlaying()
+				}
+				Btn {
+					icon: "skip_next"
+					tooltip: "Next track"
+					position: "end"
+					variant: 0
+					iconSize: 26
+					Layout.fillWidth: true
+					Layout.preferredWidth: 44
+					Layout.minimumWidth: 30
+					Layout.maximumWidth: 44
+					implicitHeight: 40
+					enabled: root.player && root.player.canGoNext
+					onClicked: root.player.next()
+				}
 			}
 			Item {
 				Layout.fillWidth: true
 			}
 			Txt {
 				text: root.player && root.player.lengthSupported ? root.fmt(root.player.length) : ""
-				font.pixelSize: 11
+				role: "label"
 				color: Theme.outline
 			}
 		}

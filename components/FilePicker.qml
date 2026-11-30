@@ -57,8 +57,8 @@ Item {
 			spacing: 8
 			Btn {
 				icon: "arrow_back"
-				implicitWidth: 36
-				implicitHeight: 36
+				tooltip: "Back"
+				compact: true
 				onClicked: folders.folder = folders.parentFolder
 			}
 			Field {
@@ -67,7 +67,7 @@ Item {
 				implicitHeight: 36
 				color: Theme.surfaceContainerHighest
 				placeholder: "Type a path and press Enter"
-				input.font.pixelSize: 12
+				input.font.pixelSize: Theme.textLabel
 				Component.onCompleted: text = root.pathOf(folders.folder)
 				onAccepted: root.go(text)
 				Connections {
@@ -79,8 +79,7 @@ Item {
 			}
 			Btn {
 				icon: root.showHidden ? "visibility" : "visibility_off"
-				implicitWidth: 36
-				implicitHeight: 36
+				compact: true
 				toggleable: true
 				toggled: root.showHidden
 				onClicked: root.showHidden = !root.showHidden
@@ -90,13 +89,13 @@ Item {
 				icon: "check"
 				label: "Select"
 				variant: 1
-				implicitHeight: 36
+				compact: true
 				onClicked: root.picked(root.pathOf(folders.folder))
 			}
 			Btn {
 				icon: "close"
-				implicitWidth: 36
-				implicitHeight: 36
+				tooltip: "Close"
+				compact: true
 				onClicked: root.cancelled()
 			}
 		}

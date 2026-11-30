@@ -25,7 +25,7 @@ RowLayout {
 			Layout.fillWidth: true
 			visible: root.subtitle !== ""
 			text: root.subtitle
-			font.pixelSize: 12
+			role: "label"
 			color: Theme.surfaceVariantFg
 		}
 	}

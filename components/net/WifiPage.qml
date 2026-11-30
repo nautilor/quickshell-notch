@@ -161,11 +161,11 @@ Item {
 
 			// ---- Networks ----
 			Item {
-				Txt {
-					anchors.centerIn: parent
+				EmptyState {
 					visible: !NetCtl.networking || (!NetCtl.wifiDevice && NetCtl.wiredDevices.length === 0) || (!Networking.wifiEnabled && NetCtl.wiredDevices.length === 0)
-					color: Theme.surfaceVariantFg
-					text: !NetCtl.networking ? "Networking is off" : !NetCtl.wifiDevice ? "No network adapter" : "Wi-Fi is off"
+					icon: "wifi_off"
+					title: !NetCtl.networking ? "Networking is off" : !NetCtl.wifiDevice ? "No network adapter" : "Wi-Fi is off"
+					hint: !NetCtl.networking ? "Turn networking on to see connections" : !NetCtl.wifiDevice ? "Plug in or enable a Wi-Fi adapter" : "Turn Wi-Fi on from the Home tab"
 				}
 				ListView {
 					anchors.fill: parent
@@ -198,7 +198,7 @@ Item {
 							anchors.bottomMargin: 4
 							x: 14
 							text: item.modelData.header ?? ""
-							font.pixelSize: 12
+							role: "label"
 							font.weight: Font.DemiBold
 							color: Theme.primary
 						}
@@ -224,10 +224,11 @@ Item {
 							Btn {
 								visible: item.net !== null && item.net.known
 								icon: "delete"
+								tooltip: "Forget network"
 								variant: 2
 								iconSize: 18
-								implicitWidth: 34
-								implicitHeight: 34
+								compact: true
+								confirm: true
 								onClicked: item.net.forget()
 							}
 						}
@@ -345,7 +346,7 @@ Item {
 
 						Txt {
 							text: "Auto"
-							font.pixelSize: 12
+							role: "label"
 							color: modelData.active ? Theme.primaryContainerFg : Theme.surfaceVariantFg
 						}
 						Switch {
@@ -354,10 +355,11 @@ Item {
 						}
 						Btn {
 							icon: "delete"
+							tooltip: "Delete connection"
 							variant: 2
 							iconSize: 18
-							implicitWidth: 34
-							implicitHeight: 34
+							compact: true
+							confirm: true
 							onClicked: NetCtl.connectionDelete(modelData.uuid)
 						}
 					}
@@ -407,7 +409,7 @@ Item {
 								].filter(l => l[1] !== "")
 								Layout.fillWidth: true
 								implicitHeight: cardCol.implicitHeight + 24
-								radius: Theme.r(18)
+								radius: Theme.radiusSmall
 								color: Theme.surfaceContainerHigh
 
 								ColumnLayout {
@@ -429,12 +431,12 @@ Item {
 												Layout.preferredWidth: 150
 												text: modelData[0]
 												color: Theme.surfaceVariantFg
-												font.pixelSize: 13
+												role: "body"
 											}
 											Txt {
 												Layout.fillWidth: true
 												text: modelData[1]
-												font.pixelSize: 13
+												role: "body"
 												elide: Text.ElideRight
 											}
 										}

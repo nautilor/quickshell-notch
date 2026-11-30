@@ -79,7 +79,7 @@ ShellRoot {
 					visible: !Greetd.available
 					text: "greetd is not available. Start this inside greetd."
 					color: Theme.error
-					font.pixelSize: 12
+					role: "label"
 				}
 			}
 		}

@@ -43,7 +43,7 @@ Rectangle {
 		Txt {
 			visible: Notifs.count > 0
 			text: Notifs.count
-			font.pixelSize: 13
+			role: "body"
 			font.weight: Font.Bold
 			color: Theme.tertiaryContainerFg
 			anchors.verticalCenter: parent.verticalCenter

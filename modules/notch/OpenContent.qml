@@ -97,6 +97,7 @@ Item {
 					anchors.leftMargin: 6
 					anchors.verticalCenter: parent.verticalCenter
 					text: tabItem.modelData.label
+					role: "title"
 					font.weight: Font.DemiBold
 					color: Theme.primaryContainerFg
 					opacity: tabItem.current ? 1 : 0
@@ -168,7 +169,7 @@ Item {
 			}
 			Txt {
 				text: Battery.percent + "%"
-				font.pixelSize: 12
+				role: "label"
 				color: Battery.color
 				anchors.verticalCenter: parent.verticalCenter
 			}
@@ -184,6 +185,7 @@ Item {
 			visible: !(NotchCtl.tab === "home" && HomeStyles.isGrid && HomeLayout.editing)
 			property date now: new Date()
 			text: Qt.formatTime(now, Settings.use24h ? "HH:mm" : "h:mm AP")
+			role: "title"
 			font.weight: Font.Medium
 			color: Theme.surfaceVariantFg
 			anchors.verticalCenter: parent.verticalCenter
@@ -201,7 +203,7 @@ Item {
 			icon: "add"
 			label: "Add"
 			variant: 1
-			implicitHeight: 34
+			compact: true
 			anchors.verticalCenter: parent.verticalCenter
 			onClicked: HomeLayout.panel = HomeLayout.panel === "add" ? "" : "add"
 		}
@@ -209,7 +211,7 @@ Item {
 			visible: NotchCtl.tab === "home" && HomeStyles.isGrid && HomeLayout.editing
 			icon: "restart_alt"
 			label: "Reset"
-			implicitHeight: 34
+			compact: true
 			anchors.verticalCenter: parent.verticalCenter
 			onClicked: HomeLayout.reset()
 		}
@@ -220,7 +222,7 @@ Item {
 			variant: HomeLayout.editing ? 1 : 2
 			iconSize: 18
 			implicitWidth: HomeLayout.editing ? 84 : 34
-			implicitHeight: 34
+			compact: true
 			anchors.verticalCenter: parent.verticalCenter
 			onClicked: {
 				HomeLayout.editing = !HomeLayout.editing;
@@ -236,12 +238,12 @@ Item {
 		}
 		Btn {
 			icon: "push_pin"
+			tooltip: "Pin"
 			variant: 2
 			toggleable: true
 			toggled: NotchCtl.sticky
 			iconSize: 18
-			implicitWidth: 34
-			implicitHeight: 34
+			compact: true
 			anchors.verticalCenter: parent.verticalCenter
 			onClicked: NotchCtl.sticky = !NotchCtl.sticky
 		}

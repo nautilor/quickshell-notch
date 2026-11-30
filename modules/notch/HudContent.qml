@@ -16,9 +16,35 @@ Item {
 		spacing: 12
 
 		Rectangle {
+			id: chip
 			width: 36
 			height: 36
 			radius: Hud.warn ? 12 : 18
+			// pops in with an overshoot on every message, so a repeated volume press still reads as feedback
+			Connections {
+				target: Hud
+				function onSerialChanged() {
+					pop.restart();
+				}
+			}
+			Component.onCompleted: pop.restart()
+			SequentialAnimation {
+				id: pop
+				NumberAnimation {
+					target: chip
+					property: "scale"
+					to: 0.7
+					duration: Theme.durMicro / 2
+				}
+				NumberAnimation {
+					target: chip
+					property: "scale"
+					to: 1
+					duration: Theme.durLong
+					easing.type: Easing.OutBack
+					easing.overshoot: 3
+				}
+			}
 			color: Hud.warn ? Theme.errorContainer : Theme.primaryContainer
 			anchors.verticalCenter: parent.verticalCenter
 			Behavior on radius {
@@ -47,16 +73,16 @@ Item {
 				anchors.verticalCenter: parent.verticalCenter
 				width: parent.width
 				height: 12
-				radius: Theme.r(6)
+				radius: Theme.radiusInner
 				color: Theme.surfaceContainerHighest
 				Rectangle {
 					width: Math.max(parent.height, parent.width * Math.min(1, Hud.value))
 					height: parent.height
-					radius: Theme.r(6)
+					radius: Theme.radiusInner
 					color: Hud.warn ? Theme.error : Theme.primary
 					Behavior on width {
 						NumberAnimation {
-							duration: 120
+							duration: Theme.durMicro
 							easing.type: Easing.OutCubic
 						}
 					}
@@ -66,7 +92,7 @@ Item {
 
 		Txt {
 			text: Hud.text
-			font.pixelSize: 15
+			role: "title"
 			font.weight: Font.Medium
 			elide: Text.ElideNone
 			anchors.verticalCenter: parent.verticalCenter

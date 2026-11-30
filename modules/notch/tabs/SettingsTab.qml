@@ -116,7 +116,7 @@ Item {
 				spacing: 8
 
 				SectionLabel {
-					text: "APPEARANCE"
+					text: "Appearance"
 				}
 				SettingRow {
 					title: "Interface style"
@@ -164,7 +164,7 @@ Item {
 										radius: Math.min(7, Math.round(styleChip.modelData.shape * 9))
 										color: modelData
 										border.width: 1
-										border.color: Qt.rgba(1, 1, 1, 0.15)
+										border.color: Theme.outlineVariant
 									}
 								}
 							}
@@ -185,7 +185,7 @@ Item {
 								anchors.top: parent.top
 								anchors.topMargin: 52
 								text: styleChip.modelData.blurb
-								font.pixelSize: 10
+								role: "label"
 								color: Theme.surfaceVariantFg
 							}
 							MouseArea {
@@ -323,6 +323,7 @@ Item {
 					subtitle: (Colorschemes.current ? Colorschemes.current.name : "Accent") + " · your own .json files go in ~/.config/quickshell-notch/colorschemes/"
 					Btn {
 						icon: "chevron_right"
+						tooltip: "Next"
 						implicitWidth: 40
 						implicitHeight: 40
 						rotation: schemeWrap.expanded ? 270 : 90
@@ -382,7 +383,7 @@ Item {
 											required property color modelData
 											width: 14
 											height: 14
-											radius: Theme.r(7)
+											radius: Theme.radiusInner
 											color: modelData
 											border.width: 1
 											border.color: Theme.outlineVariant
@@ -396,7 +397,7 @@ Item {
 									anchors.margins: 12
 									anchors.bottomMargin: 8
 									text: chip.modelData.name
-									font.pixelSize: 12
+									role: "label"
 									color: chip.current ? Theme.primaryContainerFg : Theme.surfaceVariantFg
 								}
 								MouseArea {
@@ -454,7 +455,7 @@ Item {
 									text: styleChip.modelData.name
 									anchors.verticalCenter: parent.verticalCenter
 									elide: Text.ElideNone
-									font.pixelSize: 12
+									role: "label"
 									color: styleChip.current ? Theme.primaryContainerFg : Theme.surfaceVariantFg
 								}
 							}
@@ -477,6 +478,14 @@ Item {
 						wavy: false
 						value: (Settings.surfaceOpacity - 0.2) / 0.8
 						onMoved: v => Settings.surfaceOpacity = Math.round((0.2 + v * 0.8) * 20) / 20
+					}
+				}
+				SettingRow {
+					title: "Reduce motion"
+					subtitle: "No bounce or fades, changes are instant"
+					Switch {
+						checked: Settings.reduceMotion
+						onToggled: v => Settings.reduceMotion = v
 					}
 				}
 				SettingRow {
@@ -503,7 +512,7 @@ Item {
 				spacing: 8
 
 				SectionLabel {
-					text: "NOTCH"
+					text: "Notch"
 				}
 				SettingRow {
 					title: "Open on hover"
@@ -585,7 +594,7 @@ Item {
 				spacing: 8
 
 				SectionLabel {
-					text: "NOTIFICATIONS"
+					text: "Notifications"
 				}
 				SettingRow {
 					title: "Do not disturb"
@@ -600,12 +609,14 @@ Item {
 					subtitle: (Settings.notifTimeout / 1000) + " seconds on the notch"
 					Btn {
 						icon: "remove"
+						tooltip: "Remove"
 						implicitWidth: 40
 						implicitHeight: 40
 						onClicked: Settings.notifTimeout = Math.max(2000, Settings.notifTimeout - 1000)
 					}
 					Btn {
 						icon: "add"
+						tooltip: "Add"
 						implicitWidth: 40
 						implicitHeight: 40
 						onClicked: Settings.notifTimeout = Math.min(30000, Settings.notifTimeout + 1000)
@@ -651,7 +662,7 @@ Item {
 				spacing: 8
 
 				SectionLabel {
-					text: "DATE & TIME"
+					text: "Date and time"
 				}
 				SettingRow {
 					title: "24-hour clock"
@@ -679,7 +690,7 @@ Item {
 				spacing: 8
 
 				SectionLabel {
-					text: "CALENDAR"
+					text: "Calendar"
 				}
 				SettingRow {
 					title: "Local calendar"
@@ -709,7 +720,7 @@ Item {
 				spacing: 8
 
 				SectionLabel {
-					text: "DOCK"
+					text: "Dock"
 				}
 				SettingRow {
 					title: "Show dock"
@@ -784,7 +795,7 @@ Item {
 								Txt {
 									anchors.horizontalCenter: parent.horizontalCenter
 									text: iconChip.modelData.name
-									font.pixelSize: 12
+									role: "label"
 									color: iconChip.current ? Theme.primaryContainerFg : Theme.surfaceFg
 								}
 							}
@@ -792,6 +803,72 @@ Item {
 								anchors.fill: parent
 								cursorShape: Qt.PointingHandCursor
 								onClicked: Settings.dockIconStyle = iconChip.modelData.id
+							}
+						}
+					}
+				}
+				SettingRow {
+					title: "Icon shape"
+					subtitle: "Tile behind each icon. Running apps accentuate the shape (squircle squares up, cookie and clover deepen). Original keeps icons as they are"
+				}
+				Flow {
+					Layout.fillWidth: true
+					spacing: 8
+					Repeater {
+						model: [{ id: "original", name: "Original" }, { id: "squircle", name: "Squircle" }, { id: "circle", name: "Circle" }, { id: "cookie", name: "Cookie" }, { id: "clover", name: "Clover" }]
+						Rectangle {
+							id: shapeChip
+							required property var modelData
+							readonly property bool current: Settings.dockIconShape === modelData.id
+							width: 92
+							height: 76
+							radius: current ? Theme.radiusSmall : Theme.radiusMedium
+							color: current ? Theme.primaryContainer : Theme.surfaceContainerHigh
+							border.width: Theme.controlBorder
+							border.color: Theme.outlineVariant
+							Behavior on color {
+								ColorAnimation {
+									duration: Theme.durShort
+								}
+							}
+							Behavior on radius {
+								NumberAnimation {
+									duration: Theme.durShort
+								}
+							}
+							Column {
+								anchors.centerIn: parent
+								spacing: 4
+								Item {
+									anchors.horizontalCenter: parent.horizontalCenter
+									width: 36
+									height: 36
+									ShapeTile {
+										visible: shapeChip.modelData.id !== "original"
+										anchors.fill: parent
+										kind: shapeChip.modelData.id
+										morph: shapeChip.current ? 1 : 0
+										fillColor: shapeChip.current ? Theme.primary : Theme.surfaceContainerHighest
+									}
+									Icon {
+										visible: shapeChip.modelData.id === "original"
+										anchors.centerIn: parent
+										name: "web_asset"
+										size: 22
+										color: shapeChip.current ? Theme.primaryContainerFg : Theme.surfaceFg
+									}
+								}
+								Txt {
+									anchors.horizontalCenter: parent.horizontalCenter
+									text: shapeChip.modelData.name
+									role: "label"
+									color: shapeChip.current ? Theme.primaryContainerFg : Theme.surfaceFg
+								}
+							}
+							MouseArea {
+								anchors.fill: parent
+								cursorShape: Qt.PointingHandCursor
+								onClicked: Settings.dockIconShape = shapeChip.modelData.id
 							}
 						}
 					}
@@ -873,6 +950,7 @@ Item {
 					}
 					Btn {
 						icon: "restart_alt"
+						tooltip: "Restart alt"
 						implicitWidth: 40
 						implicitHeight: 40
 						onClicked: {
@@ -886,12 +964,14 @@ Item {
 					subtitle: Settings.dockIconSize + " px"
 					Btn {
 						icon: "remove"
+						tooltip: "Remove"
 						implicitWidth: 40
 						implicitHeight: 40
 						onClicked: Settings.dockIconSize = Math.max(28, Settings.dockIconSize - 4)
 					}
 					Btn {
 						icon: "add"
+						tooltip: "Add"
 						implicitWidth: 40
 						implicitHeight: 40
 						onClicked: Settings.dockIconSize = Math.min(72, Settings.dockIconSize + 4)
@@ -905,7 +985,7 @@ Item {
 				spacing: 8
 
 				SectionLabel {
-					text: "WALLPAPER"
+					text: "Wallpaper"
 				}
 				SettingRow {
 					title: "Wallpaper follows colour scheme"
@@ -943,6 +1023,7 @@ Item {
 					subtitle: "~/Pictures/Wallpapers · " + Wallpaper.files.length + " images"
 					Btn {
 						icon: "refresh"
+						tooltip: "Refresh"
 						implicitWidth: 40
 						implicitHeight: 40
 						onClicked: Wallpaper.reload()
@@ -956,7 +1037,7 @@ Item {
 						model: [""].concat(Wallpaper.folders)
 						Btn {
 							required property string modelData
-							implicitHeight: 32
+							compact: true
 							label: modelData === "" ? "All" : modelData
 							toggleable: true
 							toggled: Wallpaper.folderFilter === modelData
@@ -1014,7 +1095,7 @@ Item {
 				spacing: 8
 
 				SectionLabel {
-					text: "FULL BAR"
+					text: "Full bar"
 				}
 				SettingRow {
 					title: "Full bar"
@@ -1029,8 +1110,8 @@ Item {
 					subtitle: "Thickness of the bar in pixels"
 					Btn {
 						icon: "remove"
-						implicitWidth: 34
-						implicitHeight: 34
+						tooltip: "Remove"
+						compact: true
 						iconSize: 18
 						onClicked: Settings.barHeight = Math.max(28, Settings.barHeight - 2)
 					}
@@ -1044,14 +1125,14 @@ Item {
 					}
 					Btn {
 						icon: "add"
-						implicitWidth: 34
-						implicitHeight: 34
+						tooltip: "Add"
+						compact: true
 						iconSize: 18
 						onClicked: Settings.barHeight = Math.min(72, Settings.barHeight + 2)
 					}
 				}
 				SectionLabel {
-					text: "ITEMS"
+					text: "Items"
 				}
 				BarEditor {
 					Layout.fillWidth: true
@@ -1064,7 +1145,7 @@ Item {
 				spacing: 8
 
 				SectionLabel {
-					text: "NOTCH AND HOME"
+					text: "Notch and home"
 				}
 				SettingRow {
 					title: "Notch position"
@@ -1080,7 +1161,7 @@ Item {
 				}
 
 				SectionLabel {
-					text: "WHEN OPENED WITH A SHORTCUT"
+					text: "When opened with a shortcut"
 				}
 				Repeater {
 					model: [{ id: "apps", name: "Application launcher" }, { id: "clipboard", name: "Clipboard manager" }, { id: "calendar", name: "Calendar" }, { id: "notifications", name: "Notifications" }, { id: "power", name: "Power menu" }, { id: "record", name: "Screen recorder" }, { id: "settings", name: "Settings" }, { id: "popup", name: "Notification popup" }]
@@ -1096,6 +1177,7 @@ Item {
 							subtitle: ctx.stored === "" ? "Same as notch" : Settings.placementLabel(ctx.stored)
 							Btn {
 								icon: "chevron_right"
+								tooltip: "Next"
 								implicitWidth: 40
 								implicitHeight: 40
 								rotation: ctx.expanded ? 270 : 90
@@ -1124,7 +1206,7 @@ Item {
 				spacing: 8
 
 				SectionLabel {
-					text: "PRESETS"
+					text: "Presets"
 				}
 				SettingRow {
 					title: "Save current settings"
@@ -1152,7 +1234,7 @@ Item {
 					}
 				}
 				SectionLabel {
-					text: "SAVED"
+					text: "Saved"
 				}
 				Txt {
 					visible: Presets.names.length === 0
@@ -1185,6 +1267,7 @@ Item {
 							}
 							Btn {
 								icon: "save"
+								tooltip: "Save"
 								implicitWidth: 40
 								implicitHeight: 40
 								iconSize: 18
@@ -1192,6 +1275,7 @@ Item {
 							}
 							Btn {
 								icon: "edit"
+								tooltip: "Edit"
 								implicitWidth: 40
 								implicitHeight: 40
 								iconSize: 18
@@ -1233,7 +1317,7 @@ Item {
 				}
 				Txt {
 					text: "Save button on a row overwrites it with the current settings"
-					font.pixelSize: 12
+					role: "label"
 					color: Theme.surfaceVariantFg
 				}
 			}

@@ -101,7 +101,7 @@ Item {
 				Txt {
 					Layout.fillWidth: true
 					text: root.player ? (root.player.trackTitle || "Unknown") : "Nothing playing"
-					font.pixelSize: 15
+					role: "title"
 					font.weight: Font.Bold
 				}
 				Txt {
@@ -115,7 +115,9 @@ Item {
 					spacing: 2
 					Btn {
 						icon: "skip_previous"
-						variant: 2
+						tooltip: "Previous track"
+						position: "start"
+						variant: 0
 						iconSize: 22
 						implicitWidth: 38
 						implicitHeight: 36
@@ -129,14 +131,16 @@ Item {
 						toggled: Media.playing
 						toggledRadius: 12
 						iconSize: 22
-						implicitWidth: 48
-						implicitHeight: 36
+						implicitWidth: 64
+						implicitHeight: 44
 						enabled: root.player !== null
 						onClicked: root.player.togglePlaying()
 					}
 					Btn {
 						icon: "skip_next"
-						variant: 2
+						tooltip: "Next track"
+						position: "end"
+						variant: 0
 						iconSize: 22
 						implicitWidth: 38
 						implicitHeight: 36
@@ -150,7 +154,7 @@ Item {
 					visible: root.player && root.player.lengthSupported
 					Txt {
 						text: root.player ? root.fmt(root.player.position) : ""
-						font.pixelSize: 10
+						role: "label"
 						color: Theme.outline
 					}
 					Item {
@@ -184,7 +188,7 @@ Item {
 					}
 					Txt {
 						text: root.player ? root.fmt(root.player.length) : ""
-						font.pixelSize: 10
+						role: "label"
 						color: Theme.outline
 					}
 				}
@@ -214,7 +218,7 @@ Item {
 				Layout.fillWidth: true
 				Txt {
 					text: Qt.formatDate(root.now, "MMMM")
-					font.pixelSize: 18
+					role: "headline"
 					font.weight: Font.Bold
 				}
 				Item {
@@ -222,7 +226,7 @@ Item {
 				}
 				Txt {
 					text: Qt.formatTime(root.now, Settings.use24h ? "HH:mm" : "h:mm AP")
-					font.pixelSize: 18
+					role: "headline"
 					font.weight: Font.Bold
 					elide: Text.ElideNone
 				}
@@ -253,14 +257,14 @@ Item {
 							Txt {
 								anchors.horizontalCenter: parent.horizontalCenter
 								text: Qt.formatDate(day.modelData, "ddd").charAt(0)
-								font.pixelSize: 10
+								role: "label"
 								elide: Text.ElideNone
 								color: day.today ? Theme.primaryFg : Theme.outline
 							}
 							Txt {
 								anchors.horizontalCenter: parent.horizontalCenter
 								text: day.modelData.getDate()
-								font.pixelSize: 13
+								role: "body"
 								font.weight: day.today ? Font.Bold : Font.Normal
 								elide: Text.ElideNone
 								color: day.today ? Theme.primaryFg : day.weekend ? Theme.tertiary : Theme.surfaceFg
@@ -371,6 +375,7 @@ Item {
 				}
 				Btn {
 					icon: "coffee"
+					tooltip: "Coffee"
 					toggleable: true
 					toggled: Caffeine.active
 					toggledRadius: 14

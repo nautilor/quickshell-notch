@@ -49,8 +49,7 @@ Rectangle {
 				icon: root.stack.length === 0 ? "close" : "arrow_back"
 				variant: 2
 				iconSize: 18
-				implicitWidth: 34
-				implicitHeight: 34
+				compact: true
 				onClicked: root.back()
 			}
 			Txt {
@@ -85,7 +84,7 @@ Rectangle {
 				Rectangle {
 					visible: !entry.modelData.isSeparator
 					anchors.fill: parent
-					radius: Theme.r(19)
+					radius: Theme.radiusSmall
 					color: Theme.surfaceFg
 					opacity: area.containsMouse && entry.modelData.enabled ? 0.1 : 0
 				}

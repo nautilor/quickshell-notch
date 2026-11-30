@@ -113,16 +113,16 @@ Rectangle {
 			Layout.fillWidth: true
 			Txt {
 				text: root.editing ? "Edit event" : "New event"
-				font.pixelSize: 17
+				role: "title"
 				font.weight: Font.Bold
 				Layout.fillWidth: true
 			}
 			Btn {
 				icon: "close"
+				tooltip: "Close"
 				variant: 2
 				iconSize: 18
-				implicitWidth: 34
-				implicitHeight: 34
+				compact: true
 				onClicked: root.closed()
 			}
 		}
@@ -145,7 +145,7 @@ Rectangle {
 				model: Gcal.calendars
 				Btn {
 					required property var modelData
-					implicitHeight: 32
+					compact: true
 					label: modelData.name
 					toggleable: true
 					toggled: root.calendarId === modelData.id
@@ -158,7 +158,7 @@ Rectangle {
 			visible: root.editing
 			text: root.event ? root.event.calendar : ""
 			color: Theme.surfaceVariantFg
-			font.pixelSize: 12
+			role: "label"
 		}
 
 		RowLayout {
@@ -242,7 +242,7 @@ Rectangle {
 			visible: root.error !== ""
 			text: root.error
 			color: Theme.error
-			font.pixelSize: 12
+			role: "label"
 			Layout.fillWidth: true
 		}
 
@@ -258,6 +258,7 @@ Rectangle {
 				icon: "delete"
 				label: "Delete"
 				variant: 3
+				confirm: true
 				enabled: !Gcal.saving
 				onClicked: Gcal.deleteEvent(root.event.calendarId, root.event.id)
 			}

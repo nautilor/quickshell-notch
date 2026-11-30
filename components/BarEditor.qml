@@ -136,7 +136,7 @@ Item {
 			}
 			Txt {
 				text: chip.def ? chip.def.title : chip.type
-				font.pixelSize: 13
+				role: "body"
 				font.weight: Font.Medium
 				elide: Text.ElideNone
 				color: chip.selected ? Theme.primaryFg : Theme.surfaceFg
@@ -230,7 +230,7 @@ Item {
 					anchors.centerIn: parent
 					text: "empty"
 					color: Theme.outline
-					font.pixelSize: 12
+					role: "label"
 				}
 				Flow {
 					id: flow
@@ -291,30 +291,35 @@ Item {
 					Layout.fillWidth: true
 					text: root.selDef ? root.selDef.title : ""
 					font.weight: Font.Bold
-					font.pixelSize: 15
+					role: "title"
 				}
-				Btn {
-					icon: "arrow_back"
-					implicitWidth: 34
-					implicitHeight: 34
-					iconSize: 18
-					enabled: root.selIdx > 0
-					onClicked: root.selIdx = BarLayout.move(root.selZone, root.selIdx, -1)
-				}
-				Btn {
-					icon: "arrow_forward"
-					implicitWidth: 34
-					implicitHeight: 34
-					iconSize: 18
-					enabled: root.selIdx < BarLayout.items(root.selZone).length - 1
-					onClicked: root.selIdx = BarLayout.move(root.selZone, root.selIdx, 1)
+				RowLayout {
+					spacing: 2
+					Btn {
+						icon: "arrow_back"
+						tooltip: "Move earlier"
+						position: "start"
+						compact: true
+						iconSize: 18
+						enabled: root.selIdx > 0
+						onClicked: root.selIdx = BarLayout.move(root.selZone, root.selIdx, -1)
+					}
+					Btn {
+						icon: "arrow_forward"
+						tooltip: "Move later"
+						position: "end"
+						compact: true
+						iconSize: 18
+						enabled: root.selIdx < BarLayout.items(root.selZone).length - 1
+						onClicked: root.selIdx = BarLayout.move(root.selZone, root.selIdx, 1)
+					}
 				}
 				Repeater {
 					model: BarLayout.zones.filter(z => z !== root.selZone)
 					Btn {
 						required property string modelData
 						label: "→ " + BarLayout.zoneNames[modelData]
-						implicitHeight: 34
+						compact: true
 						onClicked: {
 							const z = modelData;
 							root.selIdx = BarLayout.moveToZone(root.selZone, root.selIdx, z);
@@ -324,9 +329,9 @@ Item {
 				}
 				Btn {
 					icon: "delete"
+					tooltip: "Remove item"
 					variant: 3
-					implicitWidth: 34
-					implicitHeight: 34
+					compact: true
 					iconSize: 18
 					onClicked: {
 						BarLayout.remove(root.selZone, root.selIdx);
@@ -368,7 +373,7 @@ Item {
 							model: row.field.kind === "choice" ? row.field.options : []
 							Btn {
 								required property var modelData
-								implicitHeight: 34
+								compact: true
 								label: String(modelData)
 								toggleable: true
 								toggled: row.current === modelData
@@ -385,8 +390,7 @@ Item {
 							model: row.field.kind === "icon" ? WidgetTypes.iconChoices : []
 							Btn {
 								required property string modelData
-								implicitWidth: 36
-								implicitHeight: 36
+								compact: true
 								icon: modelData
 								iconSize: 20
 								toggleable: true
@@ -398,7 +402,7 @@ Item {
 						Row {
 							spacing: 6
 							Btn {
-								implicitHeight: 36
+								compact: true
 								id: imgBtn
 								icon: "image"
 								label: "Image…"
@@ -414,7 +418,7 @@ Item {
 								implicitHeight: 36
 								color: Theme.surfaceContainerHighest
 								placeholder: "Image path, e.g. /home/me/icon.svg"
-								input.font.pixelSize: 12
+								input.font.pixelSize: Theme.textLabel
 								// show the path only for image icons; editing it sets the icon
 								Component.onCompleted: text = isPath ? row.current : ""
 								Connections {
@@ -475,7 +479,7 @@ Item {
 	Btn {
 		icon: "restart_alt"
 		label: "Reset to default"
-		implicitHeight: 34
+		compact: true
 		onClicked: {
 			BarLayout.reset();
 			root.select("", -1);
@@ -492,7 +496,7 @@ Item {
 		implicitWidth: ghostRow.implicitWidth + 24
 		width: implicitWidth
 		height: 34
-		radius: Theme.r(17)
+		radius: Theme.radiusSmall
 		color: Theme.primaryContainer
 		opacity: 0.92
 		Row {
@@ -508,7 +512,7 @@ Item {
 			}
 			Txt {
 				text: root.dragType !== "" ? BarLayout.types[root.dragType].title : ""
-				font.pixelSize: 13
+				role: "body"
 				font.weight: Font.Medium
 				elide: Text.ElideNone
 				color: Theme.primaryContainerFg

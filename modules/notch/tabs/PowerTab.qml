@@ -53,7 +53,7 @@ FocusScope {
 
 	Timer {
 		id: disarm
-		interval: 3000
+		interval: Theme.confirmWindow
 		onTriggered: root.armed = ""
 	}
 
@@ -112,8 +112,8 @@ FocusScope {
 					}
 					Behavior on scale {
 						SpringAnimation {
-							spring: 5
-							damping: 0.4
+							spring: Theme.springPress
+							damping: Theme.dampPress
 							epsilon: 0.002
 						}
 					}

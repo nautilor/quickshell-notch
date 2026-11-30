@@ -57,11 +57,11 @@ FocusScope {
 
 				width: list.width
 				height: 52
-				radius: Theme.r(26)
+				radius: Theme.radiusMedium
 				color: current ? Theme.secondaryContainer : "transparent"
 				Behavior on color {
 					ColorAnimation {
-						duration: 100
+						duration: Theme.durMicro
 					}
 				}
 
@@ -91,7 +91,7 @@ FocusScope {
 						width: parent.width
 						visible: text !== ""
 						text: row.modelData.comment || row.modelData.genericName
-						font.pixelSize: 12
+						role: "label"
 						color: Theme.surfaceVariantFg
 					}
 				}

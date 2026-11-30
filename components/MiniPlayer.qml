@@ -54,46 +54,52 @@ Rectangle {
 			Txt {
 				Layout.fillWidth: true
 				text: root.player ? (root.player.trackTitle || "Unknown") : "Nothing playing"
+				role: "title"
 				font.weight: Font.Bold
 			}
 			Txt {
 				Layout.fillWidth: true
 				visible: root.player !== null
 				text: root.player ? root.player.trackArtist : ""
-				font.pixelSize: 11
+				role: "label"
 				color: Theme.surfaceVariantFg
 			}
 		}
 
-		Btn {
-			icon: "skip_previous"
-			variant: 2
-			iconSize: 20
-			implicitWidth: 34
-			implicitHeight: 34
-			enabled: root.player && root.player.canGoPrevious
-			onClicked: root.player.previous()
-		}
-		Btn {
-			icon: Media.playing ? "pause" : "play_arrow"
-			variant: 1
-			toggleable: true
-			toggled: Media.playing
-			toggledRadius: 12
-			iconSize: 20
-			implicitWidth: 40
-			implicitHeight: 34
-			enabled: root.player !== null
-			onClicked: root.player.togglePlaying()
-		}
-		Btn {
-			icon: "skip_next"
-			variant: 2
-			iconSize: 20
-			implicitWidth: 34
-			implicitHeight: 34
-			enabled: root.player && root.player.canGoNext
-			onClicked: root.player.next()
+		RowLayout {
+			spacing: 2
+			Btn {
+				icon: "skip_previous"
+				tooltip: "Previous track"
+				position: "start"
+				variant: 0
+				iconSize: 20
+				compact: true
+				enabled: root.player && root.player.canGoPrevious
+				onClicked: root.player.previous()
+			}
+			Btn {
+				icon: Media.playing ? "pause" : "play_arrow"
+				variant: 1
+				toggleable: true
+				toggled: Media.playing
+				toggledRadius: 12
+				iconSize: 20
+				implicitWidth: 48
+				implicitHeight: 40
+				enabled: root.player !== null
+				onClicked: root.player.togglePlaying()
+			}
+			Btn {
+				icon: "skip_next"
+				tooltip: "Next track"
+				position: "end"
+				variant: 0
+				iconSize: 20
+				compact: true
+				enabled: root.player && root.player.canGoNext
+				onClicked: root.player.next()
+			}
 		}
 	}
 }

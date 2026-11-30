@@ -46,7 +46,7 @@ Item {
 					Txt {
 						anchors.horizontalCenter: parent.horizontalCenter
 						text: Qt.formatDate(root.now, "dddd d MMMM")
-						font.pixelSize: 14
+						role: "body"
 						color: Theme.surfaceVariantFg
 						elide: Text.ElideNone
 					}

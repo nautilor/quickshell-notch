@@ -49,7 +49,8 @@ Row {
 
 			height: root.pillHeight
 			width: active ? root.pillHeight * 1.6 : root.pillHeight
-			radius: Theme.st.pill ? (active ? root.pillHeight * 0.43 : root.pillHeight / 2) : Theme.pillRadius(root.pillHeight)
+			// shape carries the state, colour only reinforces it: empty = circle, occupied = rounded square, active = wide pill
+			radius: Theme.st.pill ? (active ? root.pillHeight * 0.43 : occupied ? root.pillHeight * 0.3 : root.pillHeight / 2) : Theme.pillRadius(root.pillHeight)
 			color: active ? Theme.primary : occupied ? Theme.secondaryContainer : Theme.surfaceContainerHigh
 
 			Behavior on width {
@@ -75,7 +76,7 @@ Row {
 			Txt {
 				anchors.centerIn: parent
 				text: pill.wsId
-				font.pixelSize: 13
+				role: "body"
 				font.weight: pill.active ? Font.Bold : Font.Medium
 				color: pill.active ? Theme.primaryFg : pill.occupied ? Theme.secondaryContainerFg : Theme.surfaceVariantFg
 			}

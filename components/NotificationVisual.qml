@@ -37,7 +37,7 @@ Item {
 		id: icon
 		width: 40
 		height: 40
-		radius: Theme.r(14)
+		radius: Theme.radiusSmall
 		color: Theme.secondaryContainer
 		anchors.left: parent.left
 		anchors.leftMargin: root.compact ? 0 : 8
@@ -77,14 +77,14 @@ Item {
 		Txt {
 			width: parent.width
 			text: root.n ? root.n.appName : ""
-			font.pixelSize: 11
+			role: "label"
 			font.weight: Font.Medium
 			color: root.critical ? Theme.errorContainerFg : Theme.primary
 		}
 		Txt {
 			width: parent.width
 			text: root.n ? root.n.summary : ""
-			font.pixelSize: 15
+			role: "title"
 			font.weight: Font.Bold
 		}
 		Txt {
@@ -92,7 +92,7 @@ Item {
 			visible: text !== ""
 			text: root.n ? root.n.body : ""
 			textFormat: Text.StyledText
-			font.pixelSize: 13
+			role: "body"
 			color: Theme.surfaceVariantFg
 			wrapMode: root.compact ? Text.NoWrap : Text.Wrap
 			maximumLineCount: root.compact ? 1 : 4

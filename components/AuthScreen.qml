@@ -247,7 +247,7 @@ Item {
 			Txt {
 				anchors.horizontalCenter: parent.horizontalCenter
 				text: root.name
-				font.pixelSize: 20
+				role: "headline"
 				font.weight: Font.Medium
 			}
 
@@ -282,7 +282,7 @@ Item {
 							Rectangle {
 								width: 12
 								height: 12
-								radius: Theme.r(6)
+								radius: Theme.radiusInner
 								color: Theme.primary
 								scale: 0
 								Component.onCompleted: scale = 1
@@ -316,7 +316,7 @@ Item {
 				visible: root.error === "" && !kb.activeFocus
 				text: "Waiting for keyboard focus. Click anywhere or move the mouse."
 				color: Theme.surfaceVariantFg
-				font.pixelSize: 12
+				role: "label"
 				width: parent.width
 				horizontalAlignment: Text.AlignHCenter
 				wrapMode: Text.WordWrap
@@ -327,7 +327,7 @@ Item {
 				visible: root.error !== ""
 				text: root.error
 				color: Theme.error
-				font.pixelSize: 13
+				role: "body"
 				width: parent.width
 				horizontalAlignment: Text.AlignHCenter
 				wrapMode: Text.WordWrap

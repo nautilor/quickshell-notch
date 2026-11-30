@@ -68,7 +68,7 @@ Item {
 					const a = Gcal.weekStart, b = Gcal.addDays(a, 6);
 					return a.getMonth() === b.getMonth() ? Qt.formatDate(a, "MMMM yyyy") : Qt.formatDate(a, "MMM") + " – " + Qt.formatDate(b, "MMM yyyy");
 				}
-				font.pixelSize: 19
+				role: "headline"
 				font.weight: Font.Bold
 				Layout.fillWidth: true
 			}
@@ -76,23 +76,16 @@ Item {
 				visible: Gcal.error !== ""
 				text: Gcal.error
 				color: Theme.error
-				font.pixelSize: 12
+				role: "label"
 			}
-			Icon {
-				visible: Gcal.loading
-				name: "sync"
-				size: 18
-				color: Theme.surfaceVariantFg
-				RotationAnimation on rotation {
-					running: Gcal.loading
-					from: 0
-					to: 360
-					duration: 900
-					loops: Animation.Infinite
-				}
+			LoadingIndicator {
+				running: Gcal.loading
+				size: 20
+				color: Theme.primary
 			}
 			Btn {
 				icon: "chevron_left"
+				tooltip: "Previous"
 				variant: 2
 				implicitWidth: 38
 				implicitHeight: 38
@@ -108,6 +101,7 @@ Item {
 			}
 			Btn {
 				icon: "chevron_right"
+				tooltip: "Next"
 				variant: 2
 				implicitWidth: 38
 				implicitHeight: 38
@@ -115,6 +109,7 @@ Item {
 			}
 			Btn {
 				icon: "refresh"
+				tooltip: "Refresh"
 				variant: 2
 				implicitWidth: 38
 				implicitHeight: 38
@@ -143,7 +138,7 @@ Item {
 						Txt {
 							anchors.horizontalCenter: parent.horizontalCenter
 							text: Qt.formatDate(modelData, "ddd").toUpperCase()
-							font.pixelSize: 11
+							role: "label"
 							font.weight: Font.Medium
 							color: isToday ? Theme.primary : Theme.surfaceVariantFg
 						}
@@ -156,7 +151,7 @@ Item {
 							Txt {
 								anchors.centerIn: parent
 								text: modelData.getDate()
-								font.pixelSize: 15
+								role: "title"
 								font.weight: Font.Bold
 								color: isToday ? Theme.primaryFg : Theme.surfaceFg
 							}
@@ -185,7 +180,7 @@ Item {
 					anchors.right: parent.right
 					anchors.rightMargin: 8
 					text: "all‑day"
-					font.pixelSize: 10
+					role: "label"
 					color: Theme.outline
 				}
 			}
@@ -204,7 +199,7 @@ Item {
 							width: adCol.width - 4
 							x: 2
 							height: 20
-							radius: Theme.r(7)
+							radius: Theme.radiusInner
 							color: modelData.color
 							Txt {
 								anchors.fill: parent
@@ -212,7 +207,7 @@ Item {
 								anchors.rightMargin: 4
 								verticalAlignment: Text.AlignVCenter
 								text: modelData.title
-								font.pixelSize: 11
+								role: "label"
 								font.weight: Font.Medium
 								color: root.readableOn(modelData.color)
 							}
@@ -262,7 +257,7 @@ Item {
 								horizontalAlignment: Text.AlignRight
 								visible: index > 0
 								text: Settings.use24h ? String(index).padStart(2, "0") + ":00" : (index % 12 === 0 ? 12 : index % 12) + (index < 12 ? " AM" : " PM")
-								font.pixelSize: 10
+								role: "label"
 								color: Theme.outline
 							}
 							Rectangle {
@@ -333,7 +328,7 @@ Item {
 										z: dragging || (root.selectedEvent && root.selectedEvent.id === ev.id) ? 100 : modelData.lane
 										y: modelData.sm / 60 * root.hourH + 1
 										height: Math.max(18, (modelData.em - modelData.sm) / 60 * root.hourH - 2)
-										radius: Theme.r(8)
+										radius: Theme.radiusInner
 										color: ev.color
 										opacity: dragging ? 0.85 : 1
 										// drag to move in time (15 min steps) and between days, like Google Calendar
@@ -374,7 +369,7 @@ Item {
 											Txt {
 												width: parent.width
 												text: evBox.ev.title
-												font.pixelSize: 11
+												role: "label"
 												font.weight: Font.Bold
 												color: root.readableOn(evBox.ev.color)
 											}
@@ -382,7 +377,7 @@ Item {
 												width: parent.width
 												visible: evBox.height > 34 || evBox.dragging
 												text: evBox.dragging ? Qt.formatTime(evBox.movedStart, "hh:mm") + " – " + Qt.formatTime(evBox.movedEnd, "hh:mm") : Qt.formatTime(evBox.ev.s, "hh:mm")
-												font.pixelSize: 10
+												role: "label"
 												color: root.readableOn(evBox.ev.color)
 												opacity: 0.85
 											}
@@ -451,7 +446,7 @@ Item {
 									Rectangle {
 										width: 10
 										height: 10
-										radius: Theme.r(5)
+										radius: Theme.radiusInner
 										x: -5
 										y: -4
 										color: Theme.error
@@ -474,8 +469,8 @@ Item {
 				scale: fabArea.pressed ? 0.94 : 1
 				Behavior on scale {
 					SpringAnimation {
-						spring: 5
-						damping: 0.4
+						spring: Theme.springPress
+						damping: Theme.dampPress
 						epsilon: 0.002
 					}
 				}
@@ -559,27 +554,27 @@ Item {
 					Txt {
 						width: parent.width
 						text: root.selectedEvent ? root.selectedEvent.title : ""
-						font.pixelSize: 15
+						role: "title"
 						font.weight: Font.Bold
 					}
 					Txt {
 						width: parent.width
 						text: root.selectedEvent ? Qt.formatDate(root.selectedEvent.s, "dddd d MMMM") + " · " + Gcal.timeLabel(root.selectedEvent) : ""
 						color: Theme.surfaceVariantFg
-						font.pixelSize: 12
+						role: "label"
 					}
 					Txt {
 						width: parent.width
 						visible: root.selectedEvent && root.selectedEvent.location !== ""
 						text: root.selectedEvent ? "📍 " + root.selectedEvent.location : ""
 						color: Theme.surfaceVariantFg
-						font.pixelSize: 12
+						role: "label"
 					}
 					Txt {
 						width: parent.width
 						text: root.selectedEvent ? root.selectedEvent.calendar : ""
 						color: Theme.outline
-						font.pixelSize: 11
+						role: "label"
 					}
 				}
 				Row {
@@ -590,18 +585,18 @@ Item {
 					Btn {
 						visible: root.selectedEvent && root.selectedEvent.canEdit
 						icon: "edit"
+						tooltip: "Edit"
 						variant: 2
 						iconSize: 18
-						implicitWidth: 34
-						implicitHeight: 34
+						compact: true
 						onClicked: editor.open(root.selectedEvent, null)
 					}
 					Btn {
 						icon: "close"
+						tooltip: "Close"
 						variant: 2
 						iconSize: 18
-						implicitWidth: 34
-						implicitHeight: 34
+						compact: true
 						onClicked: root.selectedEvent = null
 					}
 				}

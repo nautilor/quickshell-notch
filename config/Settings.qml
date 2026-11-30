@@ -15,6 +15,7 @@ Singleton {
 	property alias schemeAccent: adapter.schemeAccent
 	property alias uiStyle: adapter.uiStyle
 	property alias surfaceOpacity: adapter.surfaceOpacity
+	property alias reduceMotion: adapter.reduceMotion
 	property alias builtinLock: adapter.builtinLock
 	property alias lockPam: adapter.lockPam
 	property alias lockPamDir: adapter.lockPamDir
@@ -55,6 +56,7 @@ Singleton {
 	property alias dockPinned: adapter.dockPinned
 	property alias dockIcons: adapter.dockIcons
 	property alias dockIconStyle: adapter.dockIconStyle
+	property alias dockIconShape: adapter.dockIconShape
 	property alias dockIconTint: adapter.dockIconTint
 	property alias dockIconColor: adapter.dockIconColor
 	property alias dockTintShadow: adapter.dockTintShadow
@@ -156,6 +158,8 @@ Singleton {
 			property var dockIcons: ({})
 			// icon look: default | dark | tinted | mono | clear
 			property string dockIconStyle: "default"
+			// tile shape behind the icons: original (no tile unless the style needs one) | circle | squircle | cookie | clover
+			property string dockIconShape: "original"
 			// tint of the "tinted" style: primary | secondary | tertiary | wallpaper | custom
 			property string dockIconTint: "primary"
 			// tinted style: brightness of the darkest parts (0 - 0.8) and contrast of the glyph (0.5 - 2.5)
@@ -171,6 +175,8 @@ Singleton {
 			property string uiStyle: "expressive"
 			// 0.2 - 1: opacity of the notch, bar and dock surfaces; below 1 they can be blurred with a Hyprland layerrule
 			property real surfaceOpacity: 1.0
+			// no springs, overshoot or fades: state changes are instant
+			property bool reduceMotion: false
 			// built-in lock screen: used by the Power tab and `notch lock`
 			property bool builtinLock: true
 			// PAM service used to check the password (must exist in /etc/pam.d)

@@ -91,7 +91,7 @@ Item {
 						anchors.horizontalCenter: parent.horizontalCenter
 						text: Recorder.merging ? "Merging screens…" : Recorder.dir
 						color: Theme.surfaceVariantFg
-						font.pixelSize: 12
+						role: "label"
 					}
 				}
 			}
@@ -167,7 +167,7 @@ Item {
 						Txt {
 							width: parent.width
 							text: row.modelData.cls + " · " + row.modelData.screen
-							font.pixelSize: 11
+							role: "label"
 							color: row.picked ? Theme.primaryContainerFg : Theme.surfaceVariantFg
 						}
 					}
@@ -178,11 +178,11 @@ Item {
 					}
 				}
 
-				Txt {
+				EmptyState {
 					visible: parent.count === 0
-					anchors.centerIn: parent
-					text: "No windows found"
-					color: Theme.surfaceVariantFg
+					icon: "web_asset"
+					title: "No windows found"
+					hint: "Open a window to record it"
 				}
 			}
 

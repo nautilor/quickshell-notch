@@ -54,17 +54,17 @@ Item {
 		spacing: 4
 		Btn {
 			icon: "visibility_off"
+			tooltip: "Hide (keep in list)"
 			iconSize: 18
-			implicitWidth: 32
-			implicitHeight: 32
+			compact: true
 			onClicked: Notifs.hidePeek()
 		}
 		Btn {
 			icon: "delete"
+			tooltip: "Delete notification"
 			iconSize: 18
 			variant: 3
-			implicitWidth: 32
-			implicitHeight: 32
+			compact: true
 			onClicked: {
 				const n = root.last;
 				Notifs.hidePeek();

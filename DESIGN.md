@@ -30,6 +30,10 @@ The look is Material 3 Expressive: very rounded shapes, tonal colour, big touch-
 - **Idle width adapts.** Both sides of the idle notch take the width of the wider one, so the centre text always sits in the middle with a clear gap and the icons never touch it.
 - **Priority.** Open beats notification, which beats message, which beats idle. Only one thing is shown at a time.
 
+## UI styles
+
+`services/UiStyles.qml` bundles shape scale, press scale, switch and slider kinds, type scale, title weight, spring and duration factors, font stack and optionally a palette. Five styles ship: Expressive (default), Material 3, macOS, GNOME and Windows 11. `Theme` exposes everything, so components never read a style directly. A colour scheme or wallpaper colours (Matugen) override a style's own palette, and the accent hue only applies to styles marked `accentable`. Everything below describes the Expressive style; other styles change values, not structure.
+
 ## Colour
 
 - **One seed hue.** The whole palette is derived from a single hue (`Settings.hue`) with fixed saturation and lightness per role. Changing the accent in Settings recolours everything consistently.
@@ -40,13 +44,15 @@ The look is Material 3 Expressive: very rounded shapes, tonal colour, big touch-
   - `tertiary`: calendar and "ambient" state (next-event card, caffeine).
   - `error`: destructive or alarming (power off, delete, muted mic, low battery, critical notification).
   - Battery uses its own scale: green while charging, `primary` when full, `error` when low, neutral otherwise.
+- **Beyond roles.** `success` (charging, valid) and `scrim` (the dim layer behind modal windows) are theme tokens, as are `glassFill` / `glassStroke` for the recoloured Dock tiles. Colour schemes may supply `success`; otherwise a default green is used.
 - **Dark only.** There is no light theme. A black notch on a light wallpaper still looks intentional, and a second theme would double the testing.
 
 ## Typography and icons
 
+- **Text font comes from the UI style** (`UiStyles.font`, first installed family of the style's stack, falling back to JetBrainsMono Nerd Font Propo, which is what Expressive uses). Icons always use **JetBrainsMono Nerd Font Propo**.
 - **JetBrainsMono Nerd Font Propo** for all text. The proportional variant keeps letter spacing natural while keeping the monospaced character the user already has on their system.
 - **Material Design Icons** from the same font, so there is no second font to install. Components still ask for Material-style names (`home`, `bolt`), and `Glyphs.qml` translates them to code points. Swapping an icon is a one-line change.
-- **Size scale.** Body 14, secondary 12, captions 10–11, headings 15–19, icons 18–24 (up to 44 for empty states).
+- **Size scale.** Text sizes come only from `Txt.role` (`label` 12, `body` 14, `title` 16, `headline` 22 in Expressive; other styles differ). Do not set `font.pixelSize` on `Txt`, except for display text such as the lock clock or the big Record timer. Icons are 18–24 (44 for empty states).
 - **No filled/outlined switch.** The font has no variable fill axis, so selected state is shown with colour and shape, not by filling the icon.
 
 ## Shape language
@@ -54,6 +60,8 @@ The look is Material 3 Expressive: very rounded shapes, tonal colour, big touch-
 - **Everything is a pill or a squircle.** Buttons, fields, switches and list rows are fully rounded. Cards use 18–28 px radii (`radiusMedium`, `radiusLarge`).
 - **Toggles morph.** A toggle button is a rounded pill at rest and a tighter rounded square when on. Pressing squashes the radius further. This is the main Expressive trait of the design: state is readable from the shape before the colour.
 - **Album art morphs too.** The cover is a rounded square while paused and rounder while playing. Corners are clipped with a mask, because a plain `clip` only clips to rectangles.
+- **Dock icon shapes.** `ShapeTile` draws the tile behind dock icons as a polar curve (superellipse with optional lobes): squircle, circle, cookie (9 scallops) or clover (4 lobes). `Settings.dockIconShape` picks it, `original` keeps icons untiled. While the app is running, pressed, or a file is dragged onto Add/Trash, the tile accentuates its own shape (squircle squares up, cookie and clover lobes deepen, circle stays a circle) so the silhouette never changes into another one. The running dot stays, so state is not shape-only.
+- **State by shape.** Workspaces use three shapes: circle (empty), rounded square (occupied), wide pill (active). Network and Bluetooth rows are pills at rest and a squarer rounded rectangle when connected. A tray icon that asks for attention turns into a tinted rounded square. Colour only reinforces these.
 - **Workspaces.** The active workspace is a wide pill, the others are circles, and occupied ones are tinted. The row shrinks its circles to fit rather than overflowing.
 - **Power profile.** One segmented control with a sliding highlight. Only the selected segment shows its label and is wider, so the longest label ("Performance") never touches the edge.
 
@@ -68,9 +76,14 @@ The look is Material 3 Expressive: very rounded shapes, tonal colour, big touch-
 
 ## Motion
 
+- **Reduce motion.** `Settings.reduceMotion` sets every `Theme.dur*` to 0 and makes `spring*` critically damped, so state changes are instant. Use the tokens (`durMicro` 100, `durShort` 150, `durMedium` 300, `durLong` 500, `springPress`) and never literal durations; the only exceptions are spinners and the equaliser.
 - **Springs for size and position.** The notch, tab pills, switches, workspace pills and toggle radii use spring animations with slight overshoot (`springBouncy`: stiffness 3.4, damping 0.30). Softer springs (`springSoft`) are used where bounce would look silly, like the album art corners.
 - **Emphasised easing for colour and opacity.** Fades and colour changes use short eased animations (150–300 ms). Springs on opacity or colour look wrong, so they are not used there.
+- **Connected groups.** `Btn.position` (`start` / `middle` / `end`) keeps the large radius on the outer edge and `radiusInner` where buttons touch, with 2 px between them. Used for media Previous / Next around Play and for the bar editor's move earlier / later.
+- **Size ranks the action.** Play / Pause is the largest button in every player (52 px against 40 in the media card, 44 against 36 in the strip, 40 against 36 in the mini player) and morphs from pill to rounded square while playing. The glyph pops when it changes.
+- **HUD pop.** The icon chip of the HUD pops in with an overshoot on every message (`Hud.serial`), and a warning state squares the chip.
 - **Press feedback.** Buttons scale to about 0.96 on press and lose some corner radius. The workspace chip bounces on workspace change.
+- **Loading.** `LoadingIndicator` is a solid shape that spins and morphs through cookie, squircle, clover and circle. It replaces the spinning refresh icons for Wi-Fi/Bluetooth scanning and connecting, the calendar sync and `Btn { busy: true }` (which also ignores presses while busy). Under Reduce motion it stays still and pulses its opacity.
 - **Live feedback.** An equaliser animates while music plays and the sync icon spins while the calendar loads. Nothing else moves on its own, so motion always means something.
 - **Restraint.** Nothing animates while the notch is hidden or idle, apart from the clock timer and the equaliser.
 
@@ -89,7 +102,9 @@ The look is Material 3 Expressive: very rounded shapes, tonal colour, big touch-
 - **Open on Home.** Hovering always lands on Home (optional), because the same place every time builds muscle memory. Keybinds go straight to the tab they name.
 - **Pin.** The pin button keeps the notch open. Keyboard and IPC opens are sticky, and a click outside or Escape closes them.
 - **Keyboard first where typing happens.** Apps and Clipboard focus their search field on open, with arrows to move and Enter to choose. The Power tab has arrow, Tab, Enter, Space and 1–4 shortcuts, with a visible focus ring.
-- **Confirm destructive actions.** Log out, reboot and power off need a second press within three seconds. The button turns into a "Tap to confirm" state instead of opening a dialog.
+- **Confirm destructive actions.** Anything that cannot be undone uses one pattern: `Btn { confirm: true }`. The first press turns the button red and shows "Tap to confirm" (icon-only buttons show a tooltip), a second press within `Theme.confirmWindow` (3 s) runs it. Used for Power (log out, reboot, power off), Dock "Empty Trash", clipboard Clear, calendar event delete, forgetting Wi-Fi and Bluetooth networks, and removing a widget.
+- **Empty states.** `EmptyState { icon, title, hint }` for every empty list or unavailable page, so wording and layout match.
+- **Icon-only buttons** set `tooltip`, which is shown after 500 ms of hover and used as the accessible name. Buttons, switches and tiles take keyboard focus with Tab (ring), Enter or Space, and dim to 38% when disabled.
 - **Two ways to dismiss a notification.** The eye-off button hides the peek but keeps the notification in the list. The bin removes it completely. A peek does not time out while the pointer is on it.
 - **Autohide.** The idle notch slides almost out of view and leaves a 6 px strip, so the top edge is still a hover target.
 - **Custom messages.** The caffeine and microphone texts are user-written, because a status message is more useful when it says what the user meant.
@@ -104,6 +119,6 @@ The look is Material 3 Expressive: very rounded shapes, tonal colour, big touch-
 ## Accessibility and limits
 
 - Text colours are chosen from the same tonal family as their backgrounds, with `Fg` roles at about 88–92% lightness on dark surfaces for high contrast.
-- Hit targets are at least 32 px, and most are 38–48 px.
+- Hit targets: `Btn` is 48 px, or 36 px with `compact: true` (`Theme.targetCompact`) in dense rows. Bar items and the Dock media controls are smaller, because they sit in a fixed-height bar.
 - There is no screen-reader support (Quickshell does not expose it), and no light theme.
-- Reduced-motion is not handled: springs always play.
+- Reduced motion is a setting (Appearance → Reduce motion), not read from the system, because Quickshell has no portal for it.

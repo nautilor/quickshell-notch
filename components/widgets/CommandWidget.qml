@@ -56,7 +56,7 @@ Rectangle {
 				visible: root.c.label !== ""
 				width: parent.width
 				text: root.c.label
-				font.pixelSize: 11
+				role: "label"
 				color: Theme.surfaceVariantFg
 			}
 			Txt {

@@ -36,7 +36,7 @@ PanelWindow {
 
 	Rectangle {
 		anchors.fill: parent
-		color: "#000000"
+		color: Theme.scrim
 		opacity: win.shown ? 0.45 : 0
 		Behavior on opacity {
 			NumberAnimation {
@@ -107,6 +107,7 @@ PanelWindow {
 				}
 				Btn {
 					icon: "close"
+					tooltip: "Close"
 					variant: 2
 					implicitWidth: 42
 					implicitHeight: 42

@@ -28,7 +28,7 @@ Row {
 			Txt {
 				anchors.centerIn: parent
 				text: chip.modelData.name
-				font.pixelSize: 12
+				role: "label"
 				color: chip.current ? Theme.primaryContainerFg : Theme.surfaceVariantFg
 			}
 			MouseArea {

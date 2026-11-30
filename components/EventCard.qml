@@ -54,13 +54,14 @@ Rectangle {
 		Txt {
 			width: parent.width
 			text: root.next ? root.next.title : "No upcoming events"
+			role: "title"
 			font.weight: Font.Bold
 			color: Theme.tertiaryContainerFg
 		}
 		Txt {
 			width: parent.width
 			text: root.next ? root.when(root.next) : "Enjoy the quiet"
-			font.pixelSize: 12
+			role: "label"
 			color: Theme.tertiaryContainerFg
 			opacity: 0.8
 		}

@@ -14,6 +14,8 @@ Singleton {
 	property bool warn: false
 	// 0..1 draws an OSD slider; -1 for a plain message
 	property real value: -1
+	// counts every show(), so the UI can react to a repeated message with the same text
+	property int serial: 0
 
 	function show(kind, icon, text, warn, ms, value) {
 		root.value = value === undefined ? -1 : value;
@@ -22,6 +24,7 @@ Singleton {
 		root.text = text;
 		root.warn = !!warn;
 		root.active = true;
+		root.serial++;
 		timer.interval = ms || 2400;
 		timer.restart();
 	}

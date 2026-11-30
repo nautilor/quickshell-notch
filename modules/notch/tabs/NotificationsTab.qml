@@ -13,7 +13,7 @@ ColumnLayout {
 
 		Txt {
 			text: Notifs.count + (Notifs.count === 1 ? " notification" : " notifications")
-			font.pixelSize: 17
+			role: "title"
 			font.weight: Font.Bold
 			Layout.fillWidth: true
 		}
@@ -44,21 +44,11 @@ ColumnLayout {
 		// newest first
 		model: Notifs.list.values.slice().reverse()
 
-		Column {
+		EmptyState {
 			visible: list.count === 0
-			anchors.centerIn: parent
-			spacing: 8
-			Icon {
-				name: "notifications_paused"
-				size: 44
-				color: Theme.outline
-				anchors.horizontalCenter: parent.horizontalCenter
-			}
-			Txt {
-				text: "All caught up"
-				color: Theme.surfaceVariantFg
-				anchors.horizontalCenter: parent.horizontalCenter
-			}
+			icon: "notifications_paused"
+			title: "All caught up"
+			hint: "New notifications show up here"
 		}
 
 		add: Transition {
@@ -91,10 +81,10 @@ ColumnLayout {
 			}
 			Btn {
 				icon: "close"
+				tooltip: "Dismiss"
 				variant: 2
 				iconSize: 18
-				implicitWidth: 34
-				implicitHeight: 34
+				compact: true
 				anchors.top: parent.top
 				anchors.right: parent.right
 				anchors.margins: 6

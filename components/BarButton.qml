@@ -56,7 +56,7 @@ Rectangle {
 		Txt {
 			visible: root.label !== ""
 			text: root.label
-			font.pixelSize: 13
+			role: "body"
 			font.weight: Font.DemiBold
 			elide: Text.ElideNone
 			color: root.active ? Theme.primaryContainerFg : root.fg

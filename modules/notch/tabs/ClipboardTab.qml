@@ -46,6 +46,7 @@ FocusScope {
 				icon: "delete_sweep"
 				label: "Clear"
 				variant: 3
+				confirm: true
 				onClicked: Clip.clearUnpinned()
 			}
 		}
@@ -61,11 +62,11 @@ FocusScope {
 			boundsBehavior: Flickable.StopAtBounds
 			onCurrentIndexChanged: positionViewAtIndex(currentIndex, ListView.Contain)
 
-			Txt {
+			EmptyState {
 				visible: list.count === 0
-				anchors.centerIn: parent
-				text: "Clipboard history is empty"
-				color: Theme.surfaceVariantFg
+				icon: "content_paste"
+				title: field.text === "" ? "Clipboard history is empty" : "No matches"
+				hint: field.text === "" ? "Copied text and images appear here" : "Try a different search"
 			}
 
 			delegate: Rectangle {
@@ -77,11 +78,11 @@ FocusScope {
 
 				width: list.width
 				height: image ? 96 : 56
-				radius: Theme.r(20)
+				radius: Theme.radiusMedium
 				color: current ? Theme.secondaryContainer : Theme.surfaceContainer
 				Behavior on color {
 					ColorAnimation {
-						duration: 100
+						duration: Theme.durMicro
 					}
 				}
 
@@ -139,20 +140,20 @@ FocusScope {
 					opacity: row.current || row.modelData.pinned ? 1 : 0
 					Btn {
 						icon: "push_pin"
+						tooltip: "Pin"
 						variant: 2
 						toggleable: true
 						toggled: row.modelData.pinned
 						iconSize: 18
-						implicitWidth: 36
-						implicitHeight: 36
+						compact: true
 						onClicked: Clip.togglePin(row.modelData)
 					}
 					Btn {
 						icon: "close"
+						tooltip: "Remove from history"
 						variant: 2
 						iconSize: 18
-						implicitWidth: 36
-						implicitHeight: 36
+						compact: true
 						onClicked: Clip.remove(row.modelData)
 					}
 				}

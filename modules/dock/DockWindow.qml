@@ -139,7 +139,7 @@ PanelWindow {
 			r.push({ label: "Remove from Dock", act: () => Dock.unpin(it.key) });
 		} else if (menuKind === "trash") {
 			r.push({ label: "Open Trash", act: () => Dock.openTrash() });
-			r.push({ label: "Empty Trash", confirm: "Click again to empty", danger: true, enabled: Dock.trashCount > 0, act: () => Dock.emptyTrash() });
+			r.push({ label: "Empty Trash", confirm: "Tap to confirm", danger: true, enabled: Dock.trashCount > 0, act: () => Dock.emptyTrash() });
 		}
 		return r;
 	}
@@ -348,7 +348,7 @@ PanelWindow {
 							anchors.right: parent.right
 							anchors.top: parent.top
 							anchors.margins: 6
-							font.pixelSize: 12
+							role: "label"
 							elide: Text.ElideRight
 							text: card.modelData.title || ""
 						}
@@ -488,6 +488,7 @@ PanelWindow {
 				anchors.top: parent.top
 				anchors.margins: 8
 				icon: "folder"
+				tooltip: "Open folder"
 				implicitWidth: 44
 				implicitHeight: pickerField.height
 				onClicked: win.menuKind = "addfolder"
@@ -501,6 +502,7 @@ PanelWindow {
 				anchors.topMargin: 8
 				anchors.rightMargin: 4
 				icon: "widgets"
+				tooltip: "Widgets"
 				implicitWidth: 44
 				implicitHeight: pickerField.height
 				onClicked: win.menuKind = "addwidget"
@@ -608,8 +610,8 @@ PanelWindow {
 				spacing: 8
 				Btn {
 					icon: "arrow_back"
-					implicitWidth: 36
-					implicitHeight: 36
+					tooltip: "Back"
+					compact: true
 					opacity: stack.pathOf(stackModel.folder) !== stack.base ? 1 : 0.4
 					onClicked: if (stack.pathOf(stackModel.folder) !== stack.base)
 						stackModel.folder = stackModel.parentFolder
@@ -619,13 +621,13 @@ PanelWindow {
 					anchors.verticalCenter: parent.verticalCenter
 					text: stack.pathOf(stackModel.folder)
 					elide: Text.ElideLeft
-					font.pixelSize: 12
+					role: "label"
 					color: Theme.surfaceVariantFg
 				}
 				Btn {
 					icon: "folder"
-					implicitWidth: 36
-					implicitHeight: 36
+					tooltip: "Open folder"
+					compact: true
 					onClicked: {
 						Dock.openPath(stack.pathOf(stackModel.folder));
 						win.closeMenu();
@@ -633,11 +635,10 @@ PanelWindow {
 				}
 			}
 
-			Txt {
+			EmptyState {
 				visible: stackModel.count === 0
-				anchors.centerIn: parent
-				text: "Empty folder"
-				color: Theme.surfaceVariantFg
+				icon: "folder"
+				title: "Empty folder"
 			}
 
 			ListView {
@@ -720,7 +721,7 @@ PanelWindow {
 					verticalAlignment: Text.AlignVCenter
 					text: "All widgets are already in the Dock"
 					color: Theme.surfaceVariantFg
-					font.pixelSize: 12
+					role: "label"
 				}
 				Repeater {
 					id: wlist
@@ -845,7 +846,7 @@ PanelWindow {
 				Txt {
 					width: parent.width
 					wrapMode: Text.Wrap
-					font.pixelSize: 12
+					role: "label"
 					color: Theme.surfaceVariantFg
 					text: "Type an icon theme name or an image path, browse for a file, or drop one here."
 				}

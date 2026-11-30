@@ -42,8 +42,8 @@ Rectangle {
 		spacing: 6
 		Btn {
 			icon: "remove"
-			implicitWidth: 34
-			implicitHeight: 34
+			tooltip: "Remove"
+			compact: true
 			iconSize: 18
 			onClicked: stepper.changed(Math.max(stepper.min, stepper.value - stepper.step))
 		}
@@ -57,8 +57,8 @@ Rectangle {
 		}
 		Btn {
 			icon: "add"
-			implicitWidth: 34
-			implicitHeight: 34
+			tooltip: "Add"
+			compact: true
 			iconSize: 18
 			onClicked: stepper.changed(Math.min(stepper.max, stepper.value + stepper.step))
 		}
@@ -79,7 +79,7 @@ Rectangle {
 			}
 			Txt {
 				text: root.def ? root.def.title : ""
-				font.pixelSize: 17
+				role: "title"
 				font.weight: Font.Bold
 				Layout.fillWidth: true
 			}
@@ -87,20 +87,21 @@ Rectangle {
 				visible: root.error !== ""
 				text: root.error
 				color: Theme.error
-				font.pixelSize: 12
+				role: "label"
 			}
 			Btn {
 				icon: "delete"
 				label: "Remove"
 				variant: 3
-				implicitHeight: 34
+				compact: true
+				confirm: true
 				onClicked: HomeLayout.remove(HomeLayout.selected)
 			}
 			Btn {
 				icon: "check"
 				label: "Done"
 				variant: 1
-				implicitHeight: 34
+				compact: true
 				onClicked: HomeLayout.panel = ""
 			}
 		}
@@ -174,7 +175,7 @@ Rectangle {
 								model: row.field.kind === "choice" ? row.field.options : []
 								Btn {
 									required property string modelData
-									implicitHeight: 34
+									compact: true
 									label: modelData
 									toggleable: true
 									toggled: row.current === modelData
@@ -201,8 +202,7 @@ Rectangle {
 								model: row.field.kind === "icon" ? WidgetTypes.iconChoices : []
 								Btn {
 									required property string modelData
-									implicitWidth: 36
-									implicitHeight: 36
+									compact: true
 									icon: modelData
 									iconSize: 20
 									toggleable: true

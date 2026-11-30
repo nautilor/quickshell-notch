@@ -138,10 +138,10 @@ Rectangle {
 			spacing: 6
 			Btn {
 				icon: "arrow_back"
+				tooltip: "Back"
 				variant: 2
 				iconSize: 18
-				implicitWidth: 34
-				implicitHeight: 34
+				compact: true
 				onClicked: root.closed()
 			}
 			Txt {
@@ -149,18 +149,23 @@ Rectangle {
 				text: root.isWifi ? "Wi-Fi" : "Bluetooth"
 				font.weight: Font.Bold
 			}
+			LoadingIndicator {
+				running: root.isWifi ? Networking.wifiEnabled : (root.adapter !== null && root.adapter.enabled && root.adapter.discovering)
+				size: 16
+				color: Theme.surfaceVariantFg
+			}
 			Txt {
 				visible: root.isWifi ? Networking.wifiEnabled : (root.adapter !== null && root.adapter.enabled && root.adapter.discovering)
 				text: "Scanning…"
-				font.pixelSize: 11
+				role: "label"
 				color: Theme.surfaceVariantFg
 			}
 			Btn {
 				icon: "open_in_new"
+				tooltip: "Open"
 				variant: 2
 				iconSize: 18
-				implicitWidth: 34
-				implicitHeight: 34
+				compact: true
 				onClicked: {
 					NetCtl.show(root.kind);
 					root.closed();
@@ -213,7 +218,7 @@ Rectangle {
 					anchors.top: parent.top
 					width: parent.width
 					height: 38
-					radius: Theme.r(19)
+					radius: Theme.radiusSmall
 					color: row.on ? Theme.primaryContainer : Theme.surfaceFg
 					opacity: row.on ? 1 : (area.containsMouse ? 0.1 : 0)
 				}
@@ -245,7 +250,7 @@ Rectangle {
 						}
 						Txt {
 							width: parent.width
-							font.pixelSize: 11
+							role: "label"
 							opacity: 0.8
 							color: row.on ? Theme.primaryContainerFg : Theme.surfaceVariantFg
 							elide: Text.ElideRight
@@ -260,19 +265,11 @@ Rectangle {
 						size: 16
 						color: row.on ? Theme.primaryContainerFg : Theme.surfaceVariantFg
 					}
-					Icon {
-						visible: row.busy
+					LoadingIndicator {
+						running: row.busy
 						anchors.verticalCenter: parent.verticalCenter
-						name: "refresh"
 						size: 16
 						color: row.on ? Theme.primaryContainerFg : Theme.surfaceVariantFg
-						RotationAnimator on rotation {
-							running: row.busy
-							from: 0
-							to: 360
-							duration: 900
-							loops: Animation.Infinite
-						}
 					}
 				}
 

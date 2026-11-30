@@ -12,6 +12,25 @@ Item {
 	implicitWidth: Theme.switchW
 	implicitHeight: Theme.switchH
 
+	opacity: enabled ? 1 : 0.38
+	activeFocusOnTab: true
+	Accessible.role: Accessible.CheckBox
+	Accessible.checked: checked
+	Accessible.onToggleAction: toggled(!checked)
+	Accessible.onPressAction: toggled(!checked)
+	Keys.onReturnPressed: toggled(!checked)
+	Keys.onSpacePressed: toggled(!checked)
+
+	Rectangle {
+		anchors.fill: parent
+		anchors.margins: -3
+		radius: height / 2
+		color: "transparent"
+		border.width: 2
+		border.color: Theme.primary
+		visible: root.activeFocus
+	}
+
 	Rectangle {
 		anchors.fill: parent
 		radius: height / 2

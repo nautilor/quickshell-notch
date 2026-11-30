@@ -22,7 +22,7 @@ Rectangle {
 			visible: root.c.title !== ""
 			width: parent.width
 			text: root.c.title
-			font.pixelSize: 12
+			role: "label"
 			font.weight: Font.Bold
 			color: Theme.primary
 		}

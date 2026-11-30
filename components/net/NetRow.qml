@@ -20,11 +20,20 @@ Item {
 
 	implicitHeight: 48
 
+	// shape carries the state: a pill at rest and on hover, a squarer rounded rectangle when connected,
+	// squarer still while pressed (same rule as Btn)
 	Rectangle {
 		anchors.fill: parent
-		radius: Theme.r(16)
+		radius: area.pressed ? Theme.radiusInner : root.active ? Theme.radiusSmall : Theme.pillRadius(height)
 		color: root.active ? Theme.primaryContainer : Theme.surfaceFg
 		opacity: root.active ? 1 : (area.containsMouse && root.clickable ? 0.08 : 0)
+		Behavior on radius {
+			SpringAnimation {
+				spring: Theme.springBouncy
+				damping: Theme.dampBouncy
+				epsilon: 0.25
+			}
+		}
 	}
 
 	MouseArea {
@@ -61,23 +70,15 @@ Item {
 				Layout.fillWidth: true
 				visible: root.subtitle !== ""
 				text: root.subtitle
-				font.pixelSize: 12
+				role: "label"
 				opacity: 0.8
 				color: root.active ? Theme.primaryContainerFg : Theme.surfaceVariantFg
 			}
 		}
-		Icon {
-			visible: root.busy
-			name: "refresh"
+		LoadingIndicator {
+			running: root.busy
 			size: 18
 			color: root.active ? Theme.primaryContainerFg : Theme.surfaceVariantFg
-			RotationAnimator on rotation {
-				running: root.busy
-				from: 0
-				to: 360
-				duration: 900
-				loops: Animation.Infinite
-			}
 		}
 		RowLayout {
 			id: slot

@@ -234,7 +234,7 @@ PanelWindow {
 			opacity: 1
 			Behavior on opacity {
 				NumberAnimation {
-					duration: 130
+					duration: Theme.durMicro
 				}
 			}
 			Behavior on slide {
@@ -281,7 +281,7 @@ PanelWindow {
 			opacity: win.moving || win.barIdle ? 0 : 1
 			Behavior on opacity {
 				NumberAnimation {
-					duration: 130
+					duration: Theme.durMicro
 				}
 			}
 

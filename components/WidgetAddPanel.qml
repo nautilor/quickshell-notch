@@ -24,7 +24,7 @@ Rectangle {
 			Layout.fillWidth: true
 			Txt {
 				text: "Add a widget"
-				font.pixelSize: 17
+				role: "title"
 				font.weight: Font.Bold
 				Layout.fillWidth: true
 			}
@@ -32,14 +32,14 @@ Rectangle {
 				visible: HomeLayout.message !== ""
 				text: HomeLayout.message
 				color: Theme.error
-				font.pixelSize: 12
+				role: "label"
 			}
 			Btn {
 				icon: "close"
+				tooltip: "Close"
 				variant: 2
 				iconSize: 18
-				implicitWidth: 34
-				implicitHeight: 34
+				compact: true
 				onClicked: {
 					HomeLayout.panel = "";
 					HomeLayout.message = "";
@@ -68,7 +68,7 @@ Rectangle {
 						readonly property var def: WidgetTypes.types[modelData]
 						width: (flow.width - 16) / 3
 						height: 66
-						radius: Theme.r(20)
+						radius: Theme.radiusMedium
 						color: Theme.surfaceContainer
 
 						Rectangle {
@@ -81,7 +81,7 @@ Rectangle {
 							id: badge
 							width: 40
 							height: 40
-							radius: Theme.r(14)
+							radius: Theme.radiusSmall
 							color: Theme.primaryContainer
 							anchors.left: parent.left
 							anchors.leftMargin: 12
@@ -108,7 +108,7 @@ Rectangle {
 							Txt {
 								width: parent.width
 								text: card.def.desc
-								font.pixelSize: 10
+								role: "label"
 								color: Theme.surfaceVariantFg
 							}
 						}

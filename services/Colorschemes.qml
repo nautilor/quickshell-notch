@@ -64,6 +64,7 @@ Singleton {
 			errorFg: on(error),
 			errorContainer: mix(bg, error, 0.35),
 			errorContainerFg: mix(error, fg, 0.75),
+			success: json.success ? Qt.color(json.success) : Qt.color("#7bd88f"),
 			surfaceFg: fg,
 			surfaceVariantFg: mix(fg, bg, 0.25),
 			outline: mix(bg, fg, 0.4),

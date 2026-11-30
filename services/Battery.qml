@@ -15,7 +15,7 @@ Singleton {
 	readonly property bool full: present && (device.state === UPowerDeviceState.FullyCharged || (charging && percent >= 99))
 	readonly property bool low: present && !charging && percent <= 20
 	// green while charging, accent when full, red when low, neutral otherwise
-	readonly property color color: full ? Theme.primary : charging ? "#7bd88f" : low ? Theme.error : Theme.surfaceVariantFg
+	readonly property color color: full ? Theme.primary : charging ? Theme.success : low ? Theme.error : Theme.surfaceVariantFg
 	readonly property string icon: {
 		if (full)
 			return "battery_full";
