@@ -3,8 +3,8 @@
 	"background": "#110d19",
 	"foreground": "#e9e6f1",
 	"primary": "#c7a8fe",
-	"secondary": "#9dc7fe",
-	"tertiary": "#fe9fa6",
+	"secondary": "#bbcbe0",
+	"tertiary": "#fede9f",
 	"error": "#ffb4ab",
 	"accents": [
 		"#f2d855",
@@ -34,7 +34,7 @@
 			"fg": "#fea760",
 			"bold": true
 		},
-		"constructor": "#fe9fa6",
+		"constructor": "#fede9f",
 		"exception": "#ffb4ab",
 		"function": "#9dc7fe",
 		"function_builtin": {
@@ -50,7 +50,7 @@
 			"fg": "#c7a8fe",
 			"bold": true
 		},
-		"keyword_import": "#fe9fa6",
+		"keyword_import": "#fede9f",
 		"keyword_operator": "#c7a8fe",
 		"keyword_return": {
 			"fg": "#c7a8fe",
@@ -82,9 +82,9 @@
 		"tag": "#c7a8fe",
 		"tag_attribute": "#fea760",
 		"tag_delimiter": "#ada7bb",
-		"type": "#fe9fa6",
+		"type": "#fede9f",
 		"type_builtin": {
-			"fg": "#fe9fa6",
+			"fg": "#fede9f",
 			"italic": true
 		},
 		"variable": "#e9e6f1",

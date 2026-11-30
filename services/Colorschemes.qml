@@ -52,7 +52,7 @@ Singleton {
 			surfaceContainerHighest: mix(bg, fg, 0.15),
 			primary: primary,
 			primaryFg: on(primary),
-			primaryContainer: mix(bg, primary, 0.3),
+			primaryContainer: mix(bg, primary, 0.38),
 			primaryContainerFg: mix(primary, fg, 0.75),
 			secondaryContainer: mix(bg, secondary, 0.22),
 			secondaryContainerFg: mix(secondary, fg, 0.75),
@@ -67,7 +67,9 @@ Singleton {
 			success: json.success ? Qt.color(json.success) : Qt.color("#7bd88f"),
 			surfaceFg: fg,
 			surfaceVariantFg: mix(fg, bg, 0.25),
-			outline: mix(bg, fg, 0.4),
+			outline: mix(bg, fg, 0.48),
+			// outline is for borders (3:1); captions and placeholders need a text-contrast grey (4.5:1)
+			outlineText: mix(bg, fg, 0.62),
 			outlineVariant: mix(bg, fg, 0.18)
 		};
 		for (const k in p) {

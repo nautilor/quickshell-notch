@@ -50,7 +50,7 @@ Rectangle {
 		visible: root.editing && tray.children.length <= 1
 		anchors.centerIn: parent
 		text: "tray"
-		color: Theme.outline
+		color: Theme.outlineText
 		role: "label"
 	}
 }

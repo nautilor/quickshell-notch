@@ -155,7 +155,7 @@ Item {
 					Txt {
 						text: root.player ? root.fmt(root.player.position) : ""
 						role: "label"
-						color: Theme.outline
+						color: Theme.outlineText
 					}
 					Item {
 						Layout.fillWidth: true
@@ -189,7 +189,7 @@ Item {
 					Txt {
 						text: root.player ? root.fmt(root.player.length) : ""
 						role: "label"
-						color: Theme.outline
+						color: Theme.outlineText
 					}
 				}
 				Item {

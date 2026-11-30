@@ -44,6 +44,7 @@ The look is Material 3 Expressive: very rounded shapes, tonal colour, big touch-
   - `tertiary`: calendar and "ambient" state (next-event card, caffeine).
   - `error`: destructive or alarming (power off, delete, muted mic, low battery, critical notification).
   - Battery uses its own scale: green while charging, `primary` when full, `error` when low, neutral otherwise.
+- **Text greys.** `outline` (borders, 3:1) and `outlineText` (captions, placeholders, 4.5:1) are separate roles. Never use `outline` for text. Generated schemes also keep `secondary` a muted companion and `error` clearly apart in hue from `primary` and `tertiary` (the bundled Expressive schemes keep at least 25°), so status colours stay distinguishable.
 - **Beyond roles.** `success` (charging, valid) and `scrim` (the dim layer behind modal windows) are theme tokens, as are `glassFill` / `glassStroke` for the recoloured Dock tiles. Colour schemes may supply `success`; otherwise a default green is used.
 - **Dark only.** There is no light theme. A black notch on a light wallpaper still looks intentional, and a second theme would double the testing.
 

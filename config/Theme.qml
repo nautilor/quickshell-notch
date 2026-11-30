@@ -55,6 +55,7 @@ Singleton {
 	// overlay tints for icons/glass on arbitrary backgrounds (dock)
 	readonly property color glassFill: Qt.rgba(1, 1, 1, 0.16)
 	readonly property color glassStroke: Qt.rgba(1, 1, 1, 0.28)
+	readonly property color outlineText: pal ? (pal.outlineText ?? Qt.alpha(pal.surfaceVariantFg, 0.8)) : tone(0.08, 0.62)
 	readonly property color outline: pal ? pal.outline : tone(0.08, 0.48)
 	readonly property color outlineVariant: pal ? pal.outlineVariant : tone(0.1, 0.25)
 

@@ -229,7 +229,7 @@ Item {
 					visible: BarLayout.items(zoneCol.modelData).length === 0
 					anchors.centerIn: parent
 					text: "empty"
-					color: Theme.outline
+					color: Theme.outlineText
 					role: "label"
 				}
 				Flow {

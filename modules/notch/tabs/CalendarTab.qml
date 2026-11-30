@@ -181,7 +181,7 @@ Item {
 					anchors.rightMargin: 8
 					text: "all‑day"
 					role: "label"
-					color: Theme.outline
+					color: Theme.outlineText
 				}
 			}
 			Repeater {
@@ -258,7 +258,7 @@ Item {
 								visible: index > 0
 								text: Settings.use24h ? String(index).padStart(2, "0") + ":00" : (index % 12 === 0 ? 12 : index % 12) + (index < 12 ? " AM" : " PM")
 								role: "label"
-								color: Theme.outline
+								color: Theme.outlineText
 							}
 							Rectangle {
 								x: root.gutter
@@ -573,7 +573,7 @@ Item {
 					Txt {
 						width: parent.width
 						text: root.selectedEvent ? root.selectedEvent.calendar : ""
-						color: Theme.outline
+						color: Theme.outlineText
 						role: "label"
 					}
 				}

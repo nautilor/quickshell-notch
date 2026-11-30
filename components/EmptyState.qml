@@ -32,7 +32,7 @@ Column {
 		horizontalAlignment: Text.AlignHCenter
 		text: root.hint
 		role: "label"
-		color: Theme.outline
+		color: Theme.outlineText
 		wrapMode: Text.WordWrap
 		elide: Text.ElideNone
 	}

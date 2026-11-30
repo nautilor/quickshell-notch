@@ -50,7 +50,7 @@ Rectangle {
 		Txt {
 			visible: input.text === "" && !input.preeditText
 			text: root.placeholder
-			color: Theme.outline
+			color: Theme.outlineText
 			role: "title"
 			anchors.verticalCenter: parent.verticalCenter
 		}

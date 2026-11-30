@@ -118,7 +118,7 @@ Rectangle {
 					Layout.preferredWidth: 0
 					text: root.player ? root.player.identity : ""
 					role: "label"
-					color: Theme.outline
+					color: Theme.outlineText
 				}
 			}
 		}
@@ -149,7 +149,7 @@ Rectangle {
 			Txt {
 				text: root.player ? root.fmt(root.player.position) : ""
 				role: "label"
-				color: Theme.outline
+				color: Theme.outlineText
 			}
 			Item {
 				Layout.fillWidth: true
@@ -205,7 +205,7 @@ Rectangle {
 			Txt {
 				text: root.player && root.player.lengthSupported ? root.fmt(root.player.length) : ""
 				role: "label"
-				color: Theme.outline
+				color: Theme.outlineText
 			}
 		}
 	}
