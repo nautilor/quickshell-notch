@@ -1,0 +1,96 @@
+{
+	"name": "Expressive Moss",
+	"background": "#0a120c",
+	"foreground": "#dfe8da",
+	"primary": "#8cbf73",
+	"secondary": "#c4a679",
+	"tertiary": "#4fcfae",
+	"error": "#ffb4ab",
+	"accents": [
+		"#e6cf6a",
+		"#eba46a",
+		"#7fdc93",
+		"#7fd9cb",
+		"#92b8dc",
+		"#e79db0"
+	],
+	"roles_source": "original: Material 3 Expressive inspired (OKLCH tonal palette, hue 140, muted forest)",
+	"roles": {
+		"attribute": "#eba46a",
+		"boolean": {
+			"fg": "#eba46a",
+			"bold": true
+		},
+		"comment": {
+			"fg": "#667a65",
+			"italic": true
+		},
+		"conditional": {
+			"fg": "#8cbf73",
+			"bold": true
+		},
+		"constant": "#eba46a",
+		"constant_builtin": {
+			"fg": "#eba46a",
+			"bold": true
+		},
+		"constructor": "#4fcfae",
+		"exception": "#ffb4ab",
+		"function": "#dcc07a",
+		"function_builtin": {
+			"fg": "#dcc07a",
+			"bold": true
+		},
+		"function_call": "#dcc07a",
+		"keyword": {
+			"fg": "#8cbf73",
+			"bold": true
+		},
+		"keyword_function": {
+			"fg": "#8cbf73",
+			"bold": true
+		},
+		"keyword_import": "#4fcfae",
+		"keyword_operator": "#8cbf73",
+		"keyword_return": {
+			"fg": "#8cbf73",
+			"bold": true
+		},
+		"label": "#e6cf6a",
+		"loop": {
+			"fg": "#8cbf73",
+			"bold": true
+		},
+		"macro": "#e79db0",
+		"method": "#dcc07a",
+		"method_call": "#dcc07a",
+		"module": "#e6cf6a",
+		"number": "#eba46a",
+		"operator": "#9fb09b",
+		"parameter": {
+			"fg": "#e3d3b0",
+			"italic": true
+		},
+		"preproc": "#e79db0",
+		"property": "#7fd9cb",
+		"punctuation_bracket": "#9fb09b",
+		"punctuation_delimiter": "#9fb09b",
+		"punctuation_special": "#8cbf73",
+		"regexp": "#7fd9cb",
+		"string": "#7fdc93",
+		"string_escape": "#7fd9cb",
+		"tag": "#8cbf73",
+		"tag_attribute": "#eba46a",
+		"tag_delimiter": "#9fb09b",
+		"type": "#4fcfae",
+		"type_builtin": {
+			"fg": "#4fcfae",
+			"italic": true
+		},
+		"variable": "#dfe8da",
+		"variable_builtin": {
+			"fg": "#8cbf73",
+			"italic": true
+		}
+	}
+}
