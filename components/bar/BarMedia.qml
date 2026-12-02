@@ -46,7 +46,8 @@ BarCapsule {
 		}
 	}
 
-	visible: Media.playing || c.alwaysShow
+	readonly property bool shown: Media.playing || c.alwaysShow
+	visible: shown
 	padding: 4
 	hoverable: true
 	hovered: infoMouse.containsMouse
@@ -70,7 +71,7 @@ BarCapsule {
 					visible: source != ""
 					width: 24
 					height: 24
-					radius: Media.playing ? 12 : 8
+					radius: 12
 					anchors.verticalCenter: parent.verticalCenter
 					source: root.player ? root.player.trackArtUrl : ""
 				}
@@ -79,13 +80,6 @@ BarCapsule {
 					width: Math.min(implicitWidth, 220)
 					text: root.player ? (root.player.trackTitle + (root.player.trackArtist ? " · " + root.player.trackArtist : "")) : ""
 					role: "label"
-					anchors.verticalCenter: parent.verticalCenter
-				}
-				Icon {
-					visible: root.c.alwaysShow && !Media.playing
-					name: "music_note"
-					size: 18
-					color: Theme.surfaceVariantFg
 					anchors.verticalCenter: parent.verticalCenter
 				}
 			}

@@ -7,7 +7,8 @@ import qs.components
 BarCapsule {
 	id: root
 	property var cfg: ({})
-	visible: Recorder.recording || Caffeine.active || Mic.muted || Settings.dnd
+	readonly property bool shown: Recorder.recording || Caffeine.active || Mic.muted || Settings.dnd
+	visible: shown
 	padding: 11
 
 	Row {

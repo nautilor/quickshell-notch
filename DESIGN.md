@@ -32,7 +32,7 @@ The look is Material 3 Expressive: very rounded shapes, tonal colour, big touch-
 
 ## UI styles
 
-`services/UiStyles.qml` bundles shape scale, press scale, switch and slider kinds, type scale, title weight, spring and duration factors, font stack and optionally a palette. Five styles ship: Expressive (default), Material 3, macOS, GNOME and Windows 11. `Theme` exposes everything, so components never read a style directly. A colour scheme or wallpaper colours (Matugen) override a style's own palette, and the accent hue only applies to styles marked `accentable`. Everything below describes the Expressive style; other styles change values, not structure.
+`services/UiStyles.qml` bundles shape scale, press scale, switch and slider kinds, type scale, title weight, spring and duration factors, font stack and optionally a palette. Four styles ship: Expressive (default), macOS, GNOME and Windows 11. `Theme` exposes everything, so components never read a style directly. A colour scheme or wallpaper colours (Matugen) override a style's own palette, and the accent hue only applies to styles marked `accentable`. Everything below describes the Expressive style; other styles change values, not structure.
 
 ## Colour
 

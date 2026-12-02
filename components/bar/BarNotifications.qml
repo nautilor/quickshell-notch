@@ -9,7 +9,8 @@ Rectangle {
 	property var cfg: ({})
 	readonly property var c: BarLayout.resolve("notifications", cfg)
 
-	visible: Notifs.count > 0 || c.alwaysShow
+	readonly property bool shown: Notifs.count > 0 || c.alwaysShow
+	visible: shown
 	implicitWidth: Notifs.count > 0 ? Math.max(32, countRow.implicitWidth + 20) : 32
 	implicitHeight: 32
 	width: implicitWidth

@@ -10,7 +10,8 @@ BarCapsule {
 	property var cfg: ({})
 	readonly property var c: BarLayout.resolve("tray", cfg)
 	readonly property real cell: Math.min(c.size, 26)
-	visible: SystemTray.items.values.length > 0
+	readonly property bool shown: SystemTray.items.values.length > 0
+	visible: shown
 	padding: 4
 
 	Row {

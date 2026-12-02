@@ -18,6 +18,7 @@ Item {
 			Loader {
 				required property var modelData
 				anchors.verticalCenter: parent.verticalCenter
+				visible: item ? (item.shown !== undefined ? item.shown : true) : false
 				source: BarLayout.types[modelData.type] ? BarLayout.types[modelData.type].source : ""
 				onLoaded: item.cfg = modelData.cfg || {}
 			}

@@ -24,18 +24,6 @@ Singleton {
 			fonts: []
 		},
 		{
-			id: "material",
-			name: "Material 3",
-			blurb: "Calm Material You · rounded, gentle motion",
-			json: null,
-			shape: 0.75, pill: true, ctl: 12, border: 0, press: 0.98, accentable: true,
-			sw: [52, 32], swIcons: true, swInset: 4, swWhiteKnob: false,
-			slider: "pill", track: 4, knob: 0,
-			text: [12, 14, 16, 22], titleWeight: Font.Medium,
-			spring: 4.5, damp: 0.62, springSoft: 5, dampSoft: 0.75, dur: 1.0,
-			fonts: ["Roboto Flex", "Roboto", "Google Sans"]
-		},
-		{
 			// values from the macOS 27 UI kit (dark): window #1e1e1e, blue #0091ff, labels white 85/55/25 %
 			id: "macos",
 			name: "macOS",

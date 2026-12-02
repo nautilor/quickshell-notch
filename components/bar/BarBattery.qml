@@ -8,7 +8,8 @@ BarCapsule {
 	property var cfg: ({})
 	readonly property var c: BarLayout.resolve("battery", cfg)
 
-	visible: Battery.present
+	readonly property bool shown: Battery.present
+	visible: shown
 	padding: 10
 	Row {
 		spacing: 3
