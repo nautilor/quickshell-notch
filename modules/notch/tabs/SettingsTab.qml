@@ -497,6 +497,25 @@ Item {
 					}
 				}
 				SettingRow {
+					title: "Snowfall"
+					subtitle: "Let it snow over every screen"
+					Switch {
+						checked: Settings.snow
+						onToggled: v => Settings.snow = v
+					}
+				}
+				SettingRow {
+					visible: Settings.snow
+					title: "Snow amount"
+					subtitle: Settings.snowAmount + " flakes per screen"
+					WavySlider {
+						Layout.preferredWidth: 180
+						wavy: false
+						value: (Settings.snowAmount - 20) / 280
+						onMoved: v => Settings.snowAmount = Math.round((20 + v * 280) / 10) * 10
+					}
+				}
+				SettingRow {
 					title: "Date on Home tab"
 					subtitle: "Show the date next to the clock in the header"
 					Switch {

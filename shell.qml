@@ -5,6 +5,7 @@ import qs.modules.corner
 import qs.modules.dock
 import qs.modules.lock
 import qs.modules.net
+import qs.modules.snow
 import qs.services
 import qs.config
 
@@ -31,6 +32,12 @@ ShellRoot {
 		model: !(Settings.fullBar && !Settings.autohide) ? [] : Settings.allScreens ? Quickshell.screens : [Quickshell.screens.find(s => s.name === Settings.screenName) ?? Quickshell.screens[0]]
 
 		BarReserve {}
+	}
+
+	Variants {
+		model: Settings.snow ? Quickshell.screens : []
+
+		Snow {}
 	}
 
 	Variants {

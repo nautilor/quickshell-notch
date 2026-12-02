@@ -27,6 +27,8 @@ Singleton {
 	property alias homeStyle: adapter.homeStyle
 	property alias homeOnHover: adapter.homeOnHover
 	property alias screenCorners: adapter.screenCorners
+	property alias snow: adapter.snow
+	property alias snowAmount: adapter.snowAmount
 	property alias cornerRadius: adapter.cornerRadius
 	property alias autohide: adapter.autohide
 	property alias fullBar: adapter.fullBar
@@ -193,6 +195,8 @@ Singleton {
 			property string homeStyle: "grid"
 			property bool homeOnHover: true
 			property bool screenCorners: true
+			property bool snow: false
+			property int snowAmount: 80
 			property real cornerRadius: 20
 			property bool autohide: false
 			// idle notch stretches along the whole edge as a bar; it still opens as a notch
