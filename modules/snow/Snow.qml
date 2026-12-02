@@ -23,52 +23,52 @@ PanelWindow {
 	WlrLayershell.namespace: "notch-snow"
 	WlrLayershell.layer: WlrLayer.Overlay
 
+	// flakes are placed relative to the window, which has no size yet when it first appears
 	Repeater {
-		model: Settings.snowAmount
+		model: root.width > 0 && root.height > 0 ? Settings.snowAmount : 0
 
 		Rectangle {
 			id: flake
 
 			readonly property real size: 2 + Math.random() * 4
-			readonly property real startX: Math.random() * root.width
+			readonly property real baseX: Math.random()
 			readonly property real drift: (Math.random() - 0.5) * 80
 			readonly property int fall: 7000 + Math.random() * 9000
+			// fall progress 0..1; starts at a random height so flakes fill the screen at once
+			property real t: Math.random()
+			property real sway: 0
 
 			width: size
 			height: size
 			radius: size / 2
 			color: "white"
 			opacity: 0.4 + size / 6 * 0.5
-			x: startX
-			y: progress * root.height
+			x: baseX * root.width + sway
+			y: t * (root.height + size) - size
 
-			// first fall starts at a random height so flakes fill the screen at once
-			readonly property real progress: Math.random()
-
-			SequentialAnimation on y {
+			SequentialAnimation on t {
 				NumberAnimation {
-					from: flake.progress * root.height
-					to: root.height
-					duration: flake.fall * (1 - flake.progress)
+					to: 1
+					duration: flake.fall * (1 - flake.t)
 				}
 				SequentialAnimation {
 					loops: Animation.Infinite
 					NumberAnimation {
-						from: -flake.size
-						to: root.height
+						from: 0
+						to: 1
 						duration: flake.fall
 					}
 				}
 			}
-			SequentialAnimation on x {
+			SequentialAnimation on sway {
 				loops: Animation.Infinite
 				NumberAnimation {
-					to: flake.startX + flake.drift
+					to: flake.drift
 					duration: 2500 + Math.random() * 2000
 					easing.type: Easing.InOutSine
 				}
 				NumberAnimation {
-					to: flake.startX - flake.drift
+					to: -flake.drift
 					duration: 2500 + Math.random() * 2000
 					easing.type: Easing.InOutSine
 				}
