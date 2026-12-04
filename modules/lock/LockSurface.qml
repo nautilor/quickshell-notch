@@ -12,6 +12,7 @@ WlSessionLockSurface {
 		anchors.fill: parent
 		wallpaper: Settings.lockWallpaper
 		avatar: Settings.lockAvatar
+		layout: Settings.lockLayout
 		name: LockCtl.fullName
 		buffer: LockCtl.buffer
 		busy: LockCtl.busy

@@ -1,0 +1,225 @@
+import QtQuick
+import Quickshell
+import qs.config
+import qs.components
+
+// Lock screen clock. style: twotone | plain | stacked | small | analog
+Item {
+	id: root
+
+	property string style: "twotone"
+	property bool showDate: true
+
+	width: loader.item ? loader.item.width : 0
+	height: loader.item ? loader.item.height : 0
+
+	// Google Sans Flex, rounded axis maxed (bundled, so it also works on the greeter)
+	FontLoader {
+		id: clockFont
+		source: Qt.resolvedUrl("../fonts/GoogleSansFlex.ttf")
+	}
+	SystemClock {
+		id: clock
+		precision: SystemClock.Minutes
+	}
+
+	readonly property string hh: Qt.formatTime(clock.date, Settings.use24h ? "HH" : "h")
+	readonly property string mm: Qt.formatTime(clock.date, "mm")
+	readonly property string dateText: Qt.formatDate(clock.date, "dddd, d MMMM")
+	readonly property string family: clockFont.status === FontLoader.Ready ? clockFont.name : Theme.font
+
+	Loader {
+		id: loader
+		sourceComponent: root.style === "plain" ? plain : root.style === "stacked" ? stacked : root.style === "small" ? small : root.style === "analog" ? analog : twotone
+	}
+
+	// first hour digit and last minute digit share one colour, the other two digits (and the colon) the second
+	Component {
+		id: twotone
+		Column {
+			spacing: 4
+			Row {
+				id: timeRow
+				anchors.horizontalCenter: parent.horizontalCenter
+				readonly property var glyphs: {
+					const out = [];
+					for (let i = 0; i < root.hh.length; i++)
+						out.push({ t: root.hh[i], c: (root.hh.length === 1 || i === 0) ? Theme.tertiaryContainerFg : Theme.primaryContainerFg });
+					out.push({ t: ":", c: Theme.primaryContainerFg });
+					out.push({ t: root.mm[0], c: Theme.primaryContainerFg });
+					out.push({ t: root.mm[1], c: Theme.tertiaryContainerFg });
+					return out;
+				}
+				Repeater {
+					model: timeRow.glyphs
+					Txt {
+						required property var modelData
+						text: modelData.t
+						color: modelData.c
+						elide: Text.ElideNone
+						font.family: root.family
+						font.pixelSize: 180
+						font.variableAxes: ({ "wght": 800, "ROND": 100, "wdth": 100, "opsz": 72 })
+					}
+				}
+			}
+			Txt {
+				visible: root.showDate
+				anchors.horizontalCenter: parent.horizontalCenter
+				text: root.dateText
+				font.pixelSize: 24
+				color: Theme.primaryContainerFg
+			}
+		}
+	}
+
+	Component {
+		id: plain
+		Column {
+			spacing: 0
+			Txt {
+				anchors.horizontalCenter: parent.horizontalCenter
+				text: root.hh + ":" + root.mm
+				elide: Text.ElideNone
+				font.family: root.family
+				font.pixelSize: 150
+				color: Theme.surfaceFg
+				font.variableAxes: ({ "wght": 300, "ROND": 0, "wdth": 100, "opsz": 72 })
+			}
+			Txt {
+				visible: root.showDate
+				anchors.horizontalCenter: parent.horizontalCenter
+				text: root.dateText
+				font.pixelSize: 22
+				color: Theme.surfaceVariantFg
+			}
+		}
+	}
+
+	Component {
+		id: stacked
+		Column {
+			spacing: -30
+			Txt {
+				anchors.horizontalCenter: parent.horizontalCenter
+				text: root.hh
+				elide: Text.ElideNone
+				font.family: root.family
+				font.pixelSize: 210
+				color: Theme.primaryContainerFg
+				font.variableAxes: ({ "wght": 800, "ROND": 100, "wdth": 100, "opsz": 72 })
+			}
+			Txt {
+				anchors.horizontalCenter: parent.horizontalCenter
+				text: root.mm
+				elide: Text.ElideNone
+				font.family: root.family
+				font.pixelSize: 210
+				color: Theme.tertiaryContainerFg
+				font.variableAxes: ({ "wght": 800, "ROND": 100, "wdth": 100, "opsz": 72 })
+			}
+			Item {
+				visible: root.showDate
+				width: 1
+				height: 40
+				Txt {
+					anchors.centerIn: parent
+					text: root.dateText
+					font.pixelSize: 22
+					color: Theme.surfaceVariantFg
+				}
+			}
+		}
+	}
+
+	Component {
+		id: small
+		Column {
+			spacing: 2
+			Txt {
+				anchors.horizontalCenter: parent.horizontalCenter
+				text: root.hh + ":" + root.mm
+				elide: Text.ElideNone
+				font.family: root.family
+				font.pixelSize: 72
+				color: Theme.primaryContainerFg
+				font.variableAxes: ({ "wght": 700, "ROND": 100, "wdth": 100, "opsz": 72 })
+			}
+			Txt {
+				visible: root.showDate
+				anchors.horizontalCenter: parent.horizontalCenter
+				text: root.dateText
+				font.pixelSize: 18
+				color: Theme.surfaceVariantFg
+			}
+		}
+	}
+
+	Component {
+		id: analog
+		Column {
+			spacing: 14
+			Rectangle {
+				id: face
+				width: 240
+				height: 240
+				radius: 120
+				color: Qt.alpha(Theme.surfaceContainer, 0.88)
+				anchors.horizontalCenter: parent.horizontalCenter
+				readonly property real hourAngle: ((clock.date.getHours() % 12) + clock.date.getMinutes() / 60) * 30
+				readonly property real minuteAngle: clock.date.getMinutes() * 6
+				Repeater {
+					model: 12
+					Rectangle {
+						required property int index
+						width: index % 3 === 0 ? 5 : 3
+						height: index % 3 === 0 ? 16 : 10
+						radius: width / 2
+						color: index % 3 === 0 ? Theme.primary : Theme.outline
+						x: face.width / 2 - width / 2
+						y: 12
+						transform: Rotation {
+							origin.x: width / 2
+							origin.y: face.height / 2 - 12
+							angle: index * 30
+						}
+					}
+				}
+				Rectangle {
+					width: 10
+					height: 64
+					radius: 5
+					color: Theme.tertiaryContainerFg
+					x: face.width / 2 - 5
+					y: face.height / 2 - 64
+					transformOrigin: Item.Bottom
+					rotation: face.hourAngle
+				}
+				Rectangle {
+					width: 7
+					height: 94
+					radius: 3.5
+					color: Theme.primaryContainerFg
+					x: face.width / 2 - 3.5
+					y: face.height / 2 - 94
+					transformOrigin: Item.Bottom
+					rotation: face.minuteAngle
+				}
+				Rectangle {
+					width: 16
+					height: 16
+					radius: 8
+					color: Theme.primary
+					anchors.centerIn: parent
+				}
+			}
+			Txt {
+				visible: root.showDate
+				anchors.horizontalCenter: parent.horizontalCenter
+				text: root.dateText
+				font.pixelSize: 20
+				color: Theme.primaryContainerFg
+			}
+		}
+	}
+}

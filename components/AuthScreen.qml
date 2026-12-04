@@ -22,30 +22,21 @@ Item {
 	property int failures: 0
 	property bool showPower: true
 	// extra rows inside the card, under the password field
-	default property alias extra: extraSlot.data
+	default property alias extra: scene.extra
+	// element positions and styles (see LockLayout); empty = defaults
+	property var layout: ({})
 
 	signal edited(string text)
 	signal submitted
 
 	readonly property bool hasWallpaper: wallpaper !== ""
 
-	// Google Sans Flex, rounded axis maxed for the big clock (bundled, so it also works on the greeter)
-	FontLoader {
-		id: clockFont
-		source: Qt.resolvedUrl("../fonts/GoogleSansFlex.ttf")
-	}
-	readonly property bool hasAvatar: avatar !== ""
 	readonly property bool keyboardFocused: kb.activeFocus
-	// shrink everything on small screens
+	// shrink the bottom row on small screens
 	readonly property real fit: Math.min(1, height / 820, width / 460)
 
 	function focusInput() {
 		kb.forceActiveFocus();
-	}
-
-	SystemClock {
-		id: clock
-		precision: SystemClock.Minutes
 	}
 
 
@@ -120,226 +111,20 @@ Item {
 		color: root.hasWallpaper ? Qt.alpha(Theme.notchSolid, 0.35) : Theme.notchSolid
 	}
 
-	// ---- clock ----
-	Column {
-		id: clockCol
-		scale: root.fit
-		anchors.horizontalCenter: parent.horizontalCenter
-		anchors.verticalCenter: parent.verticalCenter
-		anchors.verticalCenterOffset: -parent.height * 0.2
-		spacing: 4
-
-		// Two-tone clock: first hour digit and last minute digit share one color, the
-		// other two digits (and the colon) share the second.
-		Row {
-			id: timeRow
-			anchors.horizontalCenter: parent.horizontalCenter
-			readonly property color toneA: Theme.tertiaryContainerFg
-			readonly property color toneB: Theme.primaryContainerFg
-			readonly property string hh: Qt.formatTime(clock.date, Settings.use24h ? "HH" : "h")
-			readonly property string mm: Qt.formatTime(clock.date, "mm")
-			// [{t: char, c: color}] : hour digits, colon, minute digits
-			readonly property var glyphs: {
-				const out = [];
-				for (let i = 0; i < hh.length; i++)
-					out.push({t: hh[i], c: (hh.length === 1 || i === 0) ? toneA : toneB});
-				out.push({t: ":", c: toneB});
-				out.push({t: mm[0], c: toneB});
-				out.push({t: mm[1], c: toneA});
-				return out;
-			}
-
-			Repeater {
-				model: timeRow.glyphs
-				Txt {
-					required property var modelData
-					text: modelData.t
-					color: modelData.c
-					elide: Text.ElideNone
-					font.family: clockFont.status === FontLoader.Ready ? clockFont.name : Theme.font
-					font.pixelSize: Math.min(root.height * 0.2, 180)
-					font.variableAxes: ({"wght": 800, "ROND": 100, "wdth": 100, "opsz": 72})
-				}
-			}
-		}
-		Txt {
-			anchors.horizontalCenter: parent.horizontalCenter
-			text: Qt.formatDate(clock.date, "dddd, d MMMM")
-			font.pixelSize: 24
-			color: Theme.primaryContainerFg
-		}
-	}
-
-	// ---- card ----
-	Rectangle {
-		id: card
-		width: 400
-		height: cardCol.implicitHeight + 48
-		radius: Theme.radiusLarge + 8
-		color: Qt.alpha(Theme.surfaceContainer, 0.88)
-		anchors.horizontalCenter: parent.horizontalCenter
-		anchors.top: clockCol.bottom
-		anchors.topMargin: 36 * root.fit
-		transformOrigin: Item.Top
-
-		property real shake: 0
-		scale: root.fit
-		transform: Translate {
-			x: card.shake
-		}
-		Connections {
-			target: root
-			function onFailuresChanged() {
-				shakeAnim.restart();
-			}
-		}
-		SequentialAnimation {
-			id: shakeAnim
-			NumberAnimation { target: card; property: "shake"; to: -18; duration: 55 }
-			NumberAnimation { target: card; property: "shake"; to: 16; duration: 80 }
-			NumberAnimation { target: card; property: "shake"; to: -10; duration: 70 }
-			NumberAnimation { target: card; property: "shake"; to: 6; duration: 60 }
-			NumberAnimation { target: card; property: "shake"; to: 0; duration: 50 }
-		}
-
-		Column {
-			id: cardCol
-			anchors.fill: parent
-			anchors.margins: 24
-			spacing: 16
-
-			// avatar: round, squares up while typing
-			Item {
-				anchors.horizontalCenter: parent.horizontalCenter
-				width: 96
-				height: 96
-				Rectangle {
-					id: avatar
-					anchors.fill: parent
-					radius: root.busy ? 20 : root.buffer.length > 0 ? 32 : 48
-					color: Theme.primaryContainer
-					clip: true
-					Behavior on radius {
-						SpringAnimation {
-							spring: Theme.springBouncy
-							damping: Theme.dampBouncy
-							epsilon: 0.25
-						}
-					}
-					Txt {
-						anchors.centerIn: parent
-						visible: !root.hasAvatar || avatarImg.status !== Image.Ready
-						text: root.name.charAt(0).toUpperCase()
-						font.pixelSize: 44
-						font.weight: Font.Medium
-						color: Theme.primaryContainerFg
-					}
-					RoundedImage {
-						id: avatarImg
-						anchors.fill: parent
-						visible: root.hasAvatar
-						source: root.hasAvatar ? "file://" + root.avatar : ""
-						radius: avatar.radius
-					}
-				}
-			}
-
-			Txt {
-				anchors.horizontalCenter: parent.horizontalCenter
-				text: root.name
-				role: "headline"
-				font.weight: Font.Medium
-			}
-
-			// password field + unlock button
-			Row {
-				spacing: 10
-				anchors.horizontalCenter: parent.horizontalCenter
-
-				Rectangle {
-					id: field
-					width: 292
-					height: 56
-					radius: height / 2
-					color: Theme.surfaceContainerHigh
-					border.width: 2
-					border.color: root.error !== "" ? Theme.error : root.buffer.length > 0 ? Theme.primary : "transparent"
-					Behavior on border.color {
-						ColorAnimation { duration: Theme.durShort }
-					}
-
-					Txt {
-						anchors.centerIn: parent
-						visible: root.buffer.length === 0
-						text: root.busy ? "Checking…" : root.prompt
-						color: Theme.surfaceVariantFg
-					}
-					Row {
-						anchors.centerIn: parent
-						spacing: 6
-						Repeater {
-							model: Math.min(root.buffer.length, 18)
-							Rectangle {
-								width: 12
-								height: 12
-								radius: Theme.radiusInner
-								color: Theme.primary
-								scale: 0
-								Component.onCompleted: scale = 1
-								Behavior on scale {
-									SpringAnimation {
-										spring: Theme.springBouncy
-										damping: Theme.dampBouncy
-										epsilon: 0.01
-									}
-								}
-							}
-						}
-					}
-				}
-
-				Btn {
-					width: 56
-					height: 56
-					implicitWidth: 56
-					implicitHeight: 56
-					variant: 1
-					icon: root.busy ? "sync" : "arrow_forward"
-					iconSize: 24
-					busy: root.busy
-					onClicked: root.submitted()
-				}
-			}
-
-			Txt {
-				anchors.horizontalCenter: parent.horizontalCenter
-				visible: root.error === "" && !kb.activeFocus
-				text: "Waiting for keyboard focus. Click anywhere or move the mouse."
-				color: Theme.surfaceVariantFg
-				role: "label"
-				width: parent.width
-				horizontalAlignment: Text.AlignHCenter
-				wrapMode: Text.WordWrap
-			}
-
-			Txt {
-				anchors.horizontalCenter: parent.horizontalCenter
-				visible: root.error !== ""
-				text: root.error
-				color: Theme.error
-				role: "body"
-				width: parent.width
-				horizontalAlignment: Text.AlignHCenter
-				wrapMode: Text.WordWrap
-				elide: Text.ElideNone
-			}
-
-			Column {
-				id: extraSlot
-				anchors.horizontalCenter: parent.horizontalCenter
-				spacing: 10
-			}
-		}
+	// ---- clock, password and widgets, placed on the snapping grid ----
+	LockScene {
+		id: scene
+		anchors.fill: parent
+		layout: root.layout
+		name: root.name
+		avatar: root.avatar
+		prompt: root.prompt
+		buffer: root.buffer
+		busy: root.busy
+		error: root.error
+		failures: root.failures
+		waiting: !kb.activeFocus
+		onSubmitted: root.submitted()
 	}
 
 	// ---- bottom: battery and session actions ----

@@ -1,0 +1,204 @@
+import QtQuick
+import qs.config
+import qs.components
+
+// Lock screen password element: avatar, name, password field and unlock button.
+// style: card | pill | minimal. The parent owns the typing and the authentication.
+Item {
+	id: root
+
+	property string style: "card"
+	property string name
+	property string avatar
+	property string prompt: "Password"
+	property string buffer
+	property bool busy: false
+	property string error
+	property int failures: 0
+	// the keyboard has no focus yet
+	property bool waiting: false
+	// extra rows under the field (greeter: user and session pickers)
+	default property alias extra: extraSlot.data
+
+	signal submitted
+
+	readonly property bool hasAvatar: avatar !== ""
+	readonly property bool isCard: style === "card"
+	readonly property bool isPill: style === "pill"
+	readonly property bool isMinimal: style === "minimal"
+	readonly property real pad: isCard ? 24 : 0
+
+	width: isCard ? 400 : isPill ? 380 : 340
+	height: col.implicitHeight + pad * 2
+
+	property real shake: 0
+	transform: Translate {
+		x: root.shake
+	}
+	onFailuresChanged: shakeAnim.restart()
+	SequentialAnimation {
+		id: shakeAnim
+		NumberAnimation { target: root; property: "shake"; to: -18; duration: 55 }
+		NumberAnimation { target: root; property: "shake"; to: 16; duration: 80 }
+		NumberAnimation { target: root; property: "shake"; to: -10; duration: 70 }
+		NumberAnimation { target: root; property: "shake"; to: 6; duration: 60 }
+		NumberAnimation { target: root; property: "shake"; to: 0; duration: 50 }
+	}
+
+	Rectangle {
+		anchors.fill: parent
+		visible: root.isCard
+		radius: Theme.radiusLarge + 8
+		color: Qt.alpha(Theme.surfaceContainer, 0.88)
+	}
+
+	Column {
+		id: col
+		x: root.pad
+		y: root.pad
+		width: root.width - root.pad * 2
+		spacing: 16
+
+		// avatar: round, squares up while typing
+		Item {
+			visible: !root.isPill
+			anchors.horizontalCenter: parent.horizontalCenter
+			width: root.isMinimal ? 72 : 96
+			height: width
+			Rectangle {
+				id: avatarBox
+				anchors.fill: parent
+				radius: root.busy ? width * 0.2 : root.buffer.length > 0 ? width * 0.33 : width / 2
+				color: Theme.primaryContainer
+				clip: true
+				Behavior on radius {
+					SpringAnimation {
+						spring: Theme.springBouncy
+						damping: Theme.dampBouncy
+						epsilon: 0.25
+					}
+				}
+				Txt {
+					anchors.centerIn: parent
+					visible: !root.hasAvatar || avatarImg.status !== Image.Ready
+					text: root.name.charAt(0).toUpperCase()
+					font.pixelSize: parent.width * 0.46
+					font.weight: Font.Medium
+					color: Theme.primaryContainerFg
+				}
+				RoundedImage {
+					id: avatarImg
+					anchors.fill: parent
+					visible: root.hasAvatar
+					source: root.hasAvatar ? "file://" + root.avatar : ""
+					radius: avatarBox.radius
+				}
+			}
+		}
+
+		Txt {
+			visible: !root.isPill
+			anchors.horizontalCenter: parent.horizontalCenter
+			text: root.name
+			role: "headline"
+			font.weight: Font.Medium
+		}
+
+		// password field + unlock button
+		Row {
+			spacing: 10
+			anchors.horizontalCenter: parent.horizontalCenter
+
+			Rectangle {
+				id: field
+				width: root.isMinimal ? 250 : 292
+				height: 56
+				radius: root.isMinimal ? 0 : height / 2
+				color: root.isMinimal ? "transparent" : Theme.surfaceContainerHigh
+				border.width: root.isMinimal ? 0 : 2
+				border.color: root.error !== "" ? Theme.error : root.buffer.length > 0 ? Theme.primary : "transparent"
+				Behavior on border.color {
+					ColorAnimation { duration: Theme.durShort }
+				}
+				// minimal: underline instead of a box
+				Rectangle {
+					visible: root.isMinimal
+					anchors.bottom: parent.bottom
+					width: parent.width
+					height: 3
+					radius: 1.5
+					color: root.error !== "" ? Theme.error : root.buffer.length > 0 ? Theme.primary : Theme.outline
+				}
+				Txt {
+					anchors.centerIn: parent
+					visible: root.buffer.length === 0
+					text: root.busy ? "Checking…" : root.prompt
+					color: Theme.surfaceVariantFg
+				}
+				Row {
+					anchors.centerIn: parent
+					spacing: 6
+					Repeater {
+						model: Math.min(root.buffer.length, 18)
+						Rectangle {
+							width: 12
+							height: 12
+							radius: Theme.radiusInner
+							color: Theme.primary
+							scale: 0
+							Component.onCompleted: scale = 1
+							Behavior on scale {
+								SpringAnimation {
+									spring: Theme.springBouncy
+									damping: Theme.dampBouncy
+									epsilon: 0.01
+								}
+							}
+						}
+					}
+				}
+			}
+
+			Btn {
+				width: 56
+				height: 56
+				implicitWidth: 56
+				implicitHeight: 56
+				variant: root.isMinimal ? 2 : 1
+				icon: root.busy ? "sync" : "arrow_forward"
+				iconSize: 24
+				busy: root.busy
+				onClicked: root.submitted()
+			}
+		}
+
+		Txt {
+			anchors.horizontalCenter: parent.horizontalCenter
+			visible: root.error === "" && root.waiting
+			text: "Waiting for keyboard focus. Click anywhere or move the mouse."
+			color: Theme.surfaceVariantFg
+			role: "label"
+			width: parent.width
+			horizontalAlignment: Text.AlignHCenter
+			wrapMode: Text.WordWrap
+		}
+
+		Txt {
+			anchors.horizontalCenter: parent.horizontalCenter
+			visible: root.error !== ""
+			text: root.error
+			color: Theme.error
+			role: "body"
+			width: parent.width
+			horizontalAlignment: Text.AlignHCenter
+			wrapMode: Text.WordWrap
+			elide: Text.ElideNone
+		}
+
+		Column {
+			id: extraSlot
+			anchors.horizontalCenter: parent.horizontalCenter
+			spacing: 10
+		}
+	}
+}

@@ -21,6 +21,9 @@ Singleton {
 	property alias lockPamDir: adapter.lockPamDir
 	property alias lockWallpaper: adapter.lockWallpaper
 	property alias lockAvatar: adapter.lockAvatar
+	property alias lockLayout: adapter.lockLayout
+	property alias weatherLocation: adapter.weatherLocation
+	property alias weatherFahrenheit: adapter.weatherFahrenheit
 	property alias hoverOpen: adapter.hoverOpen
 	property alias dnd: adapter.dnd
 	property alias homeLayout: adapter.homeLayout
@@ -187,6 +190,11 @@ Singleton {
 			property string lockPamDir: ""
 			property string lockWallpaper: ""
 			property string lockAvatar: ""
+			// lock screen elements: {clock|auth|weather|media|events: {on, x, y, style, scale, ...}}; empty = defaults (see LockLayout)
+			property var lockLayout: ({})
+			// weather widget: place name, or empty to guess from the IP address
+			property string weatherLocation: ""
+			property bool weatherFahrenheit: false
 			property bool hoverOpen: true
 			property bool dnd: false
 			// customised Home dashboard: {v: 1, items: [...]}; empty = built-in default

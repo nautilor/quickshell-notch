@@ -8,7 +8,7 @@ Item {
 	id: root
 
 	property int page: 0
-	readonly property var pages: [{ name: "Appearance", icon: "brightness_7" }, { name: "Notch", icon: "tune" }, { name: "Notifications", icon: "notifications" }, { name: "Date & time", icon: "schedule" }, { name: "Calendar", icon: "calendar_month" }, { name: "Dock", icon: "apps" }, { name: "Wallpaper", icon: "image" }, { name: "Placement", icon: "place" }, { name: "Bar", icon: "web_asset" }, { name: "Presets", icon: "bookmark" }]
+	readonly property var pages: [{ name: "Appearance", icon: "brightness_7" }, { name: "Notch", icon: "tune" }, { name: "Notifications", icon: "notifications" }, { name: "Date & time", icon: "schedule" }, { name: "Calendar", icon: "calendar_month" }, { name: "Dock", icon: "apps" }, { name: "Wallpaper", icon: "image" }, { name: "Placement", icon: "place" }, { name: "Bar", icon: "web_asset" }, { name: "Lock screen", icon: "lock" }, { name: "Presets", icon: "bookmark" }]
 
 	Component.onCompleted: {
 		Colorschemes.reload();
@@ -1219,9 +1219,16 @@ Item {
 				}
 			}
 
+			Loader {
+				Layout.fillWidth: true
+				active: root.page === 9
+				visible: active
+				sourceComponent: LockEditor {}
+			}
+
 			ColumnLayout {
 				Layout.fillWidth: true
-				visible: root.page === 9
+				visible: root.page === 10
 				spacing: 8
 
 				SectionLabel {

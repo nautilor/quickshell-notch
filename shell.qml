@@ -35,6 +35,12 @@ ShellRoot {
 	}
 
 	Variants {
+		model: Quickshell.screens
+
+		LockEditorWindow {}
+	}
+
+	Variants {
 		model: Settings.snow ? Quickshell.screens : []
 
 		Snow {}
