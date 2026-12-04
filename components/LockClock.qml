@@ -120,6 +120,7 @@ Item {
 			}
 			Item {
 				visible: root.showDate
+				anchors.horizontalCenter: parent.horizontalCenter
 				width: 1
 				height: 40
 				Txt {

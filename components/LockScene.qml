@@ -26,7 +26,7 @@ Item {
 	// extra rows inside the password element (greeter pickers)
 	default property alias extra: auth.extra
 
-	signal moved(string id, int x, int y)
+	signal moved(string id, real x, real y)
 	signal picked(string id)
 	signal submitted
 
@@ -35,16 +35,50 @@ Item {
 	// shrink everything on small screens
 	readonly property real fit: Math.min(1, height / 820, width / 460)
 
+	// Snap one axis. p: centre in grid units, half: half the element size, max: grid size.
+	// The centre snaps to the fine step; an edge that lands near a grid line sticks to it instead.
+	function snapAxis(p, half, max) {
+		if (half * 2 >= max)
+			return max / 2;
+		const step = LockLayout.step, stick = 0.15;
+		const snap = v => Math.round(v / step) * step;
+		const lo = half, hi = max - half;
+		let best = Math.max(lo, Math.min(hi, snap(p)));
+		let bd = stick;
+		for (const c of [snap(p - half) + half, snap(p + half) - half]) {
+			const d = Math.abs(c - p);
+			if (d < bd && c >= lo - 1e-6 && c <= hi + 1e-6) {
+				best = c;
+				bd = d;
+			}
+		}
+		return Math.round(best * 100) / 100;
+	}
+
 	function moveTo(id, cx, cy, w, h) {
-		const hw = w / 2 / cellW, hh = h / 2 / cellH;
-		let gx = Math.round(cx / cellW), gy = Math.round(cy / cellH);
-		const minX = Math.ceil(hw), maxX = Math.floor(LockLayout.cols - hw);
-		const minY = Math.ceil(hh), maxY = Math.floor(LockLayout.rows - hh);
-		gx = minX <= maxX ? Math.max(minX, Math.min(maxX, gx)) : Math.round(LockLayout.cols / 2);
-		gy = minY <= maxY ? Math.max(minY, Math.min(maxY, gy)) : Math.round(LockLayout.rows / 2);
+		const gx = snapAxis(cx / cellW, w / 2 / cellW, LockLayout.cols);
+		const gy = snapAxis(cy / cellH, h / 2 / cellH, LockLayout.rows);
 		const cur = LockLayout.resolve(layout, id);
 		if (cur.x !== gx || cur.y !== gy)
 			moved(id, gx, gy);
+	}
+
+	// centre guides
+	Rectangle {
+		visible: root.editing
+		x: root.width / 2 - width / 2
+		width: 2 * root.handleScale
+		height: root.height
+		color: Theme.primary
+		opacity: 0.25
+	}
+	Rectangle {
+		visible: root.editing
+		y: root.height / 2 - height / 2
+		height: 2 * root.handleScale
+		width: root.width
+		color: Theme.primary
+		opacity: 0.25
 	}
 
 	// grid points

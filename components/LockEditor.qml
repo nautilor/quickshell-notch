@@ -99,6 +99,67 @@ GridLayout {
 		Layout.alignment: Qt.AlignTop
 		spacing: 8
 
+	SectionLabel {
+		text: "Presets"
+	}
+	Flow {
+		Layout.fillWidth: true
+		spacing: 8
+		Repeater {
+			model: LockLayout.presets
+			Rectangle {
+				id: pc
+				required property var modelData
+				width: 116
+				height: 98
+				radius: Theme.radiusMedium
+				color: pcArea.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh
+
+				// thumbnail: each element as a block at its place on the grid
+				Rectangle {
+					id: thumb
+					x: 8
+					y: 8
+					width: parent.width - 16
+					height: width * 9 / 16
+					radius: 6
+					color: Theme.notchSolid
+					clip: true
+					Repeater {
+						model: LockLayout.order
+						Rectangle {
+							required property string modelData
+							readonly property var c: LockLayout.resolve(LockLayout.presetLayout(pc.modelData.id), modelData)
+							readonly property var fp: LockLayout.footprint(modelData, c.style)
+							visible: modelData === "auth" || c.on
+							width: fp[0] * c.scale / LockLayout.cols * thumb.width
+							height: fp[1] * c.scale / LockLayout.rows * thumb.height
+							x: c.x / LockLayout.cols * thumb.width - width / 2
+							y: c.y / LockLayout.rows * thumb.height - height / 2
+							radius: 2
+							color: modelData === "clock" ? Theme.primary : modelData === "auth" ? Theme.outline : modelData === "weather" ? Theme.secondary : modelData === "media" ? Theme.tertiary : Theme.tertiaryContainerFg
+							opacity: 0.9
+						}
+					}
+				}
+				Txt {
+					anchors.bottom: parent.bottom
+					anchors.bottomMargin: 6
+					anchors.horizontalCenter: parent.horizontalCenter
+					text: pc.modelData.name
+					role: "label"
+				}
+				MouseArea {
+					id: pcArea
+					anchors.fill: parent
+					hoverEnabled: true
+					cursorShape: Qt.PointingHandCursor
+					onClicked: LockLayout.applyPreset(pc.modelData.id)
+				}
+			}
+		}
+	}
+
 	// which element the options below belong to
 	Flow {
 		Layout.fillWidth: true
