@@ -50,8 +50,14 @@ Item {
 
 	Component.onCompleted: {
 		Gcal.today = new Date();
-		Gcal.refresh();
 		Qt.callLater(scrollToNow);
+	}
+
+	// fetch after the open animation settles so the result does not rebuild the grid mid-transition
+	Timer {
+		interval: 450
+		running: true
+		onTriggered: Gcal.refresh(false)
 	}
 
 	// ---- week view ----

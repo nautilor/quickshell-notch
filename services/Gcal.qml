@@ -20,6 +20,8 @@ Singleton {
 	property date weekStart: startOfWeek(today)
 	property var events: []      // local + Google, dates already parsed
 	property var remoteEvents: []
+	property string lastEventsText: ""
+	property string lastUpcomingText: ""
 	property var remoteUpcoming: []
 	property bool reauth: false     // token exists but lacks write access
 	property var calendars: []      // writable calendars, local first
@@ -143,12 +145,12 @@ Singleton {
 	// ---- navigation ----
 	function shiftWeek(n) {
 		weekStart = addDays(weekStart, 7 * n);
-		refresh();
+		refresh(false);
 	}
 	function goToday() {
 		today = new Date();
 		weekStart = startOfWeek(today);
-		refresh();
+		refresh(false);
 	}
 
 	// ---- editing ----
@@ -202,13 +204,17 @@ Singleton {
 	}
 
 	// ---- backend ----
-	function refresh() {
-		rebuild();
-		if (authState !== "ready")
+	// week = only the visible week (tab open / navigation); upcoming list is refreshed by timer and status check
+	function refresh(withUpcoming) {
+		if (authState !== "ready") {
+			rebuild();
 			return;
+		}
 		loading = true;
 		eventsProc.command = ["python3", script, "events", iso(addDays(weekStart, -1)), iso(addDays(weekStart, 8))];
 		eventsProc.running = true;
+		if (withUpcoming === false)
+			return;
 		const now = new Date();
 		upcomingProc.command = ["python3", script, "events", iso(addDays(now, -1)), iso(addDays(now, 8))];
 		upcomingProc.running = true;
@@ -292,11 +298,15 @@ Singleton {
 		stdout: StdioCollector {
 			onStreamFinished: {
 				root.loading = false;
+				// identical payload: skip rebuild so the open week view is not torn down and recreated
+				if (text === root.lastEventsText && root.error === "")
+					return;
 				try {
 					const r = JSON.parse(text);
 					if (r.error)
 						return root.handleError(r);
 					root.error = "";
+					root.lastEventsText = text;
 					root.remoteEvents = r.events.map(root.parseEvent);
 					root.remoteCalendars = r.calendars || [];
 					root.rebuild();
@@ -311,10 +321,13 @@ Singleton {
 		id: upcomingProc
 		stdout: StdioCollector {
 			onStreamFinished: {
+				if (text === root.lastUpcomingText)
+					return;
 				try {
 					const r = JSON.parse(text);
 					if (r.error)
 						return;
+					root.lastUpcomingText = text;
 					const now = new Date();
 					root.remoteUpcoming = r.events.map(root.parseEvent).filter(ev => ev.e > now);
 					root.rebuild();
