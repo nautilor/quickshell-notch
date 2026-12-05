@@ -23,6 +23,8 @@ Item {
 	property bool showPower: true
 	// extra rows inside the card, under the password field
 	default property alias extra: scene.extra
+	// extra controls in the bottom row, after the power buttons (greeter: session picker)
+	property alias actions: actionSlot.data
 	// element positions and styles (see LockLayout); empty = defaults
 	property var layout: ({})
 
@@ -181,6 +183,10 @@ Item {
 			iconSize: 20
 			variant: 3
 			onClicked: PowerActions.poweroff()
+		}
+		Row {
+			id: actionSlot
+			visible: children.length > 0
 		}
 	}
 }

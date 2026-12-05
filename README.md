@@ -293,7 +293,7 @@ The notch includes an Expressive Material lock screen (`modules/lock/`) that rep
 Limits: password only (no fingerprint or other PAM prompts), no keyboard layout or caps-lock indicator, no notifications on the lock screen.
 
 ## Login screen (greetd)
-`greeter.qml` is the same Expressive Material look as a login screen for [greetd](https://sr.ht/~kennylevinsen/greetd/): blurred wallpaper, clock, the user's avatar and name, a password field, a session picker listing every session with a `.desktop` file in `wayland-sessions` (Hyprland, niri, ...), a user picker when there is more than one user, and Sleep, Restart and Power off. It remembers the last user and session. Wrong passwords shake the card and show greetd's message; extra PAM questions (a one-time code) appear as a new prompt.
+`greeter.qml` is the same Expressive Material look as a login screen for [greetd](https://sr.ht/~kennylevinsen/greetd/): blurred wallpaper, clock, the user's avatar and name, a password field, a session drop-down next to Power off listing every session with a `.desktop` file in `wayland-sessions` (Hyprland, niri, ...), a user picker when there is more than one user, and Sleep, Restart and Power off. It remembers the last user and session. Wrong passwords shake the card and show greetd's message; extra PAM questions (a one-time code) appear as a new prompt.
 
 ![Login screen](docs/screenshots/greeter.png)
 

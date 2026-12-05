@@ -45,8 +45,15 @@ ShellRoot {
 					GreeterCtl.error = "";
 				}
 				onSubmitted: GreeterCtl.submit()
+				actions: SessionMenu {
+					visible: GreeterCtl.sessions.length > 1
+					sessions: GreeterCtl.sessions
+					current: GreeterCtl.sessionIndex
+					onSelected: index => GreeterCtl.selectSession(index)
+					onDismissed: auth.focusInput()
+				}
 
-				// pick another user, and the session to start
+				// pick another user
 				Row {
 					visible: GreeterCtl.users.length > 1
 					spacing: 8
@@ -61,31 +68,6 @@ ShellRoot {
 							implicitHeight: 36
 							onClicked: {
 								GreeterCtl.selectUser(modelData.name);
-								auth.focusInput();
-							}
-						}
-					}
-				}
-				// every installed session, one per row
-				Column {
-					visible: GreeterCtl.sessions.length > 1
-					anchors.horizontalCenter: parent.horizontalCenter
-					spacing: 4
-					Repeater {
-						model: GreeterCtl.sessions
-						Btn {
-							required property var modelData
-							required property int index
-							anchors.horizontalCenter: parent.horizontalCenter
-							width: 280
-							icon: "monitor"
-							label: modelData.name
-							iconSize: 18
-							implicitHeight: 36
-							toggleable: true
-							toggled: GreeterCtl.session.name === modelData.name
-							onClicked: {
-								GreeterCtl.selectSession(index);
 								auth.focusInput();
 							}
 						}
