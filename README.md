@@ -1,6 +1,6 @@
 # quickshell-notch
 
-A [Boring Notch](https://github.com/TheBoredTeam/boring.notch)-style island for Hyprland, written in [Quickshell](https://quickshell.org). It sits at the top of the screen, shows live activity while idle, and expands into a small control centre. Styled after Material 3 Expressive: shape-morphing buttons, spring animations, tonal colours generated from one accent hue, JetBrainsMono Nerd Font text and its Material Design Icons glyphs.
+A [Boring Notch](https://github.com/TheBoredTeam/boring.notch)-style island for Hyprland and niri, written in [Quickshell](https://quickshell.org). It sits at the top of the screen, shows live activity while idle, and expands into a small control centre. Styled after Material 3 Expressive: shape-morphing buttons, spring animations, tonal colours generated from one accent hue, JetBrainsMono Nerd Font text and its Material Design Icons glyphs.
 
 ![Home tab](docs/screenshots/home.png)
 
@@ -22,15 +22,30 @@ A [Boring Notch](https://github.com/TheBoredTeam/boring.notch)-style island for 
 The reasoning behind the look and behaviour is in [DESIGN.md](DESIGN.md).
 
 ## Install and run
-Requirements: Quickshell 0.3+, Hyprland, `wf-recorder` + `ffmpeg` (screen recording), PipeWire, UPower, power-profiles-daemon, NetworkManager, BlueZ, `brightnessctl`, `awww` + ImageMagick (wallpaper picker and wallpaper colours), `clipse` + `wl-clipboard`, `systemd` (for caffeine and power actions), `hyprlock`, Python 3, and the JetBrainsMono Nerd Font.
+Requirements: Quickshell 0.3+, Hyprland or niri (niri also needs the [qml-niri](https://github.com/imiric/qml-niri) plugin, see [niri](#niri)), `wf-recorder` + `ffmpeg` (screen recording), PipeWire, UPower, power-profiles-daemon, NetworkManager, BlueZ, `brightnessctl`, `awww` + ImageMagick (wallpaper picker and wallpaper colours), `clipse` + `wl-clipboard`, `systemd` (for caffeine and power actions), `hyprlock`, Python 3, and the JetBrainsMono Nerd Font.
 
 Run: `./run.sh` (or `quickshell $(pwd)`).
 Only one notification daemon can run: stop other shells/daemons (mako, dunst, your old quickshell config) first.
 
+### niri
+The compositor is detected at startup (`NIRI_SOCKET` / `HYPRLAND_INSTANCE_SIGNATURE`; with both set, `XDG_CURRENT_DESKTOP` decides), so the same config runs on both.
+
+niri needs [qml-niri](https://github.com/imiric/qml-niri), which provides `import Niri`. It is not needed on Hyprland.
+- **NixOS / flake:** add `qml-niri.url = "github:imiric/qml-niri/main"` to your inputs and install `qml-niri.packages.<system>.quickshell` (Quickshell with the plugin included) instead of the plain `quickshell` package.
+- **From source:** `git clone https://github.com/imiric/qml-niri && cd qml-niri && just build && sudo just install`.
+
+Start the shell from `config.kdl` with `spawn-at-startup "quickshell"` (or the path to `run.sh`).
+
+What differs on niri:
+- Workspaces are per monitor: each bar shows the workspaces of its own screen, numbered by position.
+- Screen recording offers whole screens only (niri does not report where tiled windows are).
+- Dock window previews show titles without thumbnails.
+- Clicking outside the open notch closes it, but that click does not reach the window underneath, and clicks on other monitors do not close it.
+
 ## Tour
 
 ### Idle notch
-The closed notch is a small pill that shows live information: the active Hyprland workspace (the chip bounces when you switch), album art and an equaliser while music plays, an optional clock, and indicators for caffeine, muted microphone, do-not-disturb, unread notifications and battery.
+The closed notch is a small pill that shows live information: the active workspace (the chip bounces when you switch), album art and an equaliser while music plays, an optional clock, and indicators for caffeine, muted microphone, do-not-disturb, unread notifications and battery.
 
 ![Idle notch](docs/screenshots/idle.png)
 
@@ -278,7 +293,7 @@ The notch includes an Expressive Material lock screen (`modules/lock/`) that rep
 Limits: password only (no fingerprint or other PAM prompts), no keyboard layout or caps-lock indicator, no notifications on the lock screen.
 
 ## Login screen (greetd)
-`greeter.qml` is the same Expressive Material look as a login screen for [greetd](https://sr.ht/~kennylevinsen/greetd/): blurred wallpaper, clock, the user's avatar and name, a password field, a session picker (Hyprland, or any session with a `.desktop` file in `wayland-sessions`), a user picker when there is more than one user, and Sleep, Restart and Power off. It remembers the last user and session. Wrong passwords shake the card and show greetd's message; extra PAM questions (a one-time code) appear as a new prompt.
+`greeter.qml` is the same Expressive Material look as a login screen for [greetd](https://sr.ht/~kennylevinsen/greetd/): blurred wallpaper, clock, the user's avatar and name, a password field, a session picker listing every session with a `.desktop` file in `wayland-sessions` (Hyprland, niri, ...), a user picker when there is more than one user, and Sleep, Restart and Power off. It remembers the last user and session. Wrong passwords shake the card and show greetd's message; extra PAM questions (a one-time code) appear as a new prompt.
 
 ![Login screen](docs/screenshots/greeter.png)
 
@@ -297,6 +312,7 @@ Settings live in `/etc/quickshell-notch/greeter.json` (or the file named by `$QS
 | `user` | User selected when nothing is remembered |
 | `session` | Session name selected when nothing is remembered |
 | `sessions` | `[{ "name": "Hyprland", "command": "start-hyprland" }]`, to skip scanning `wayland-sessions` |
+| `sessionDirs` | Extra `share` directories to scan for `wayland-sessions` |
 | `avatars` | `{ "alice": "/etc/quickshell-notch/alice.png" }`; otherwise `/var/lib/AccountsService/icons/<user>`, then the first letter of the name |
 | `use24h` | 24-hour clock |
 | `env` | Environment for the session, default `["XDG_SESSION_TYPE=wayland"]` |
@@ -375,7 +391,7 @@ The repo is a flake that exports the greeter as a NixOS module, so you reference
    ```
 4. If something is wrong, pick the previous generation in the boot menu. That brings back your old login screen.
 
-Module options: `enable`, `src` (the repo, default is the flake itself), `wallpaper` (default `assets/wallpaper.png`), `avatars` (`{ user = path; }`), `hue`, `user`, `session`.
+Module options: `enable`, `src` (the repo, default is the flake itself), `wallpaper` (default `assets/wallpaper.png`), `avatars` (`{ user = path; }`), `hue`, `user`, `session`, `sessions` (default empty: every session enabled in NixOS, e.g. with `programs.niri.enable = true`).
 
 Without the flake: `imports = [ /path/to/quickshell-notch/greeter/nixos.nix ];` works the same, with `src` pointing at the repo.
 
@@ -432,6 +448,17 @@ Take the files of one accent folder and put them together by hand:
 Limits: dark only, GTK 3 and 4 rely on adw-gtk3, Qt widgets keep KvFlat's shapes with the new colours, and apps that draw their own colours (Electron, Firefox) are not themed.
 
 ## Keybinds and IPC
+niri (`config.kdl`):
+```kdl
+binds {
+    Mod+Space { spawn "qs" "ipc" "call" "notch" "launcher"; }
+    Mod+V     { spawn "qs" "ipc" "call" "notch" "clipboard"; }
+    Mod+Escape { spawn "qs" "ipc" "call" "notch" "power"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "qs" "ipc" "call" "notch" "mic"; }
+}
+```
+
+Hyprland:
 ```
 bind = SUPER, Space,  exec, qs ipc call notch launcher
 bind = SUPER, V,      exec, qs ipc call notch clipboard
@@ -464,6 +491,7 @@ Opened this way the notch stays until you press Escape, click outside, or toggle
 - `greeter.qml`, `services/GreeterCtl.qml`, `greeter/`: the greetd login screen, its state and its example configs (Hyprland Lua and classic, greetd, NixOS module).
 - `components/AuthScreen.qml`: the card, clock and password field shared by the lock screen and the login screen.
 - `modules/lock/`: the lock screen (`LockScreen` session lock, `LockSurface` per-screen UI); `services/LockCtl` holds its state and the PAM conversation.
+- `services/Compositor.qml`, `services/compositor/`: compositor detection and the Hyprland and niri backends.
 - `services/`: singletons for the notch state, notifications, media, audio, brightness, battery, caffeine, mic, clipboard (clipse), apps, Google Calendar, power actions and on-screen messages.
 - `components/`: reusable widgets (buttons, switches, text fields, icons, rounded images, media card, workspace row, quick toggles, tray, event editor...).
 - `modules/notch/`: the notch window, its shape, idle/peek/message content and the tabs.

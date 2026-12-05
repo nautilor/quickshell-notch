@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell.Hyprland
 import qs.config
 import qs.services
 import qs.components
@@ -8,7 +7,7 @@ import qs.components
 Rectangle {
 	id: chip
 	property var cfg: ({})
-	readonly property var workspace: Hyprland.focusedWorkspace
+	readonly property string workspace: Compositor.focusedWorkspaceLabel
 
 	width: Math.max(32, wsText.implicitWidth + 18)
 	height: 32
@@ -18,14 +17,14 @@ Rectangle {
 	Txt {
 		id: wsText
 		anchors.centerIn: parent
-		text: chip.workspace ? (chip.workspace.name || chip.workspace.id) : "–"
+		text: chip.workspace
 		color: Theme.primaryContainerFg
 		role: "body"
 		font.weight: Font.Bold
 	}
 	Connections {
-		target: Hyprland
-		function onFocusedWorkspaceChanged() {
+		target: Compositor
+		function onFocusedWorkspaceKeyChanged() {
 			bump.restart();
 		}
 	}
@@ -48,6 +47,6 @@ Rectangle {
 	}
 	MouseArea {
 		anchors.fill: parent
-		onWheel: w => Hypr.focusWorkspace(w.angleDelta.y > 0 ? "e-1" : "e+1")
+		onWheel: w => Compositor.focusRelative(w.angleDelta.y > 0 ? -1 : 1)
 	}
 }

@@ -24,7 +24,7 @@ Singleton {
 			"workspaces": {
 				title: "Workspaces",
 				icon: "apps",
-				desc: "Hyprland workspace switcher",
+				desc: "Workspace switcher",
 				source: src("WorkspacesWidget"),
 				w: 3, h: 1, minW: 2, minH: 1, maxW: 8, maxH: 1,
 				schema: []

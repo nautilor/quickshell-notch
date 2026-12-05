@@ -3,7 +3,6 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Hyprland
 import Quickshell.Networking
 import qs.services
 
@@ -19,7 +18,7 @@ Singleton {
 	property string screen: ""
 
 	function show(kind) {
-		screen = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : "";
+		screen = Compositor.focusedScreen;
 		page = kind === "bluetooth" ? "bluetooth" : "wifi";
 		HomeLayout.connect = "";
 		NotchCtl.close();

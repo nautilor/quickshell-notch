@@ -472,7 +472,7 @@ Item {
 				}
 				SettingRow {
 					title: "Transparency"
-					subtitle: Math.round(Settings.surfaceOpacity * 100) + "% opaque · lower it, then add a Hyprland layerrule to blur (see README)"
+					subtitle: Math.round(Settings.surfaceOpacity * 100) + "% opaque · lower it, then add a compositor blur layer rule (see README)"
 					WavySlider {
 						Layout.preferredWidth: 180
 						wavy: false

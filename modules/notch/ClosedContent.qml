@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Hyprland
 import qs.config
 import qs.services
 import qs.components
@@ -17,7 +16,7 @@ Item {
 	implicitWidth: 2 * side + gap + 20
 	implicitHeight: 34
 
-	readonly property var workspace: Hyprland.focusedWorkspace
+	readonly property string workspace: Compositor.focusedWorkspaceLabel
 	readonly property var player: Media.player
 
 	Txt {
@@ -57,7 +56,7 @@ Item {
 			Txt {
 				id: wsText
 				anchors.centerIn: parent
-				text: root.workspace ? (root.workspace.name || root.workspace.id) : "–"
+				text: root.workspace
 				color: Theme.primaryContainerFg
 				role: "body"
 				font.weight: Font.Bold
@@ -65,8 +64,8 @@ Item {
 
 			// bump on workspace change
 			Connections {
-				target: Hyprland
-				function onFocusedWorkspaceChanged() {
+				target: Compositor
+				function onFocusedWorkspaceKeyChanged() {
 					bump.restart();
 				}
 			}

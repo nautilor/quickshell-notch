@@ -8,9 +8,9 @@ let
   # the whole repo is copied to the Nix store so the greeter user can read it
   src = builtins.path { path = cfg.src; name = "quickshell-notch"; };
   greeterJson = pkgs.writeText "greeter.json" (builtins.toJSON {
-    inherit (cfg) hue user session;
-    # Hyprland must be started through start-hyprland, a bare Hyprland exits at once
-    sessions = [ { name = "Hyprland"; command = "${pkgs.hyprland}/bin/start-hyprland"; } ];
+    inherit (cfg) hue user session sessions;
+    # every session NixOS knows about (programs.hyprland, programs.niri, ...) is offered on the login screen
+    sessionDirs = [ "${config.services.displayManager.sessionData.desktops}/share" ];
     wallpaper = if cfg.wallpaper == null then "" else "${cfg.wallpaper}";
     avatars = lib.mapAttrs (_: p: "${p}") cfg.avatars;
   });
@@ -34,6 +34,11 @@ in
     hue = lib.mkOption { type = lib.types.float; default = 0.53; description = "Accent hue, 0 to 1."; };
     user = lib.mkOption { type = lib.types.str; default = ""; description = "User selected at first start."; };
     session = lib.mkOption { type = lib.types.str; default = "Hyprland"; description = "Session name selected at first start."; };
+    sessions = lib.mkOption {
+      type = lib.types.listOf (lib.types.attrsOf lib.types.str);
+      default = [ ];
+      description = "Fixed session list, e.g. [ { name = \"Niri\"; command = \"niri-session\"; } ]. Empty: every installed session.";
+    };
   };
 
   config = lib.mkIf cfg.enable {

@@ -19,7 +19,7 @@ Singleton {
 	// ---- users and sessions ----
 	// [{name, full}]
 	property var users: []
-	// [{name, command}]
+	// [{name, command, desktop}]
 	property var sessions: [{ name: "Hyprland", command: "start-hyprland" }]
 	property string user: ""
 	property int sessionIndex: 0
@@ -50,8 +50,9 @@ Singleton {
 		reset();
 	}
 
-	function nextSession() {
-		sessionIndex = (sessionIndex + 1) % sessions.length;
+	function selectSession(index) {
+		if (!busy)
+			sessionIndex = index;
 	}
 
 	function reset() {
@@ -117,6 +118,10 @@ Singleton {
 		function onReadyToLaunch() {
 			root.saveState();
 			const env = (root.config.env || ["XDG_SESSION_TYPE=wayland"]).slice();
+			// tell the session which desktop it is, from DesktopNames= of its .desktop file
+			const names = (root.session.desktop || "").split(";").filter(n => n !== "");
+			if (names.length > 0 && !env.some(e => e.startsWith("XDG_CURRENT_DESKTOP=")))
+				env.push("XDG_CURRENT_DESKTOP=" + names.join(":"), "XDG_SESSION_DESKTOP=" + names[0]);
 			// greetd joins the argument list with spaces and runs it as `/bin/sh -c "<profile>; exec <args>"`,
 			// so the whole command goes in as ONE argument that is already shell syntax. Its output is
 			// written to a file in the user's home so a failing session can be diagnosed.
@@ -176,7 +181,9 @@ Singleton {
 			if (Array.isArray(root.config.sessions) && root.config.sessions.length > 0)
 				root.sessions = root.config.sessions;
 			root.applyDefaults();
+			scan.running = true;
 		}
+		onLoadFailed: scan.running = true
 	}
 
 	FileView {
@@ -204,15 +211,23 @@ Singleton {
 		}
 	}
 
-	// installed Wayland sessions
+	// installed Wayland sessions: config.sessionDirs (share directories) first, then the usual places.
+	// The first entry of a name wins; hidden entries are skipped.
+	readonly property string scanScript: "{ printf '%s\\n' \"$@\"; echo \"$XDG_DATA_DIRS\" | tr ':' '\\n'; printf '%s\\n' /run/current-system/sw/share /usr/local/share /usr/share; } |"
+		+ " while read -r d; do for f in \"$d\"/wayland-sessions/*.desktop; do [ -f \"$f\" ] && awk '"
+		+ "/^\\[/ { main = ($0 == \"[Desktop Entry]\") } "
+		+ "main { i = index($0, \"=\"); if (i) v[substr($0, 1, i - 1)] = substr($0, i + 1) } "
+		+ "END { if (v[\"Name\"] != \"\" && v[\"Exec\"] != \"\" && v[\"Hidden\"] != \"true\" && v[\"NoDisplay\"] != \"true\") print v[\"Name\"] \"\\t\" v[\"Exec\"] \"\\t\" v[\"DesktopNames\"] }"
+		+ "' \"$f\"; done; done | awk -F '\\t' '!seen[$1]++'"
+
 	Process {
-		running: true
-		command: ["sh", "-c", "for d in $(echo \"$XDG_DATA_DIRS\" | tr ':' ' ') /run/current-system/sw/share /usr/local/share /usr/share; do for f in \"$d\"/wayland-sessions/*.desktop; do [ -f \"$f\" ] || continue; n=$(sed -n 's/^Name=//p' \"$f\" | head -1); e=$(sed -n 's/^Exec=//p' \"$f\" | head -1); echo \"$n|$e\"; done; done | awk '!seen[$0]++'"]
+		id: scan
+		command: ["sh", "-c", root.scanScript, "sh"].concat(root.config.sessionDirs || [])
 		stdout: StdioCollector {
 			onStreamFinished: {
-				const list = text.trim().split("\n").filter(l => l.includes("|")).map(l => {
-					const i = l.indexOf("|");
-					return { name: l.slice(0, i), command: l.slice(i + 1) };
+				const list = text.split("\n").filter(l => l.includes("\t")).map(l => {
+					const p = l.split("\t");
+					return { name: p[0], command: p[1], desktop: p[2] || "" };
 				});
 				if (list.length > 0 && !(Array.isArray(root.config.sessions) && root.config.sessions.length > 0))
 					root.sessions = list;

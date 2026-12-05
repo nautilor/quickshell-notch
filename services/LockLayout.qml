@@ -2,7 +2,6 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import qs.config
 
 // What is on the lock screen and where. Every element sits on a snapping grid (cols x rows); x / y are the
@@ -153,7 +152,7 @@ Singleton {
 	property string editorScreen: ""
 
 	function openEditor() {
-		editorScreen = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : "";
+		editorScreen = Compositor.focusedScreen;
 		NotchCtl.close();
 		editorOpen = true;
 	}

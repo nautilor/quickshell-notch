@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Hyprland
 import qs.config
 import qs.services
 import qs.components
@@ -10,10 +9,11 @@ import qs.components
 Item {
 	id: root
 
+	// window geometry is only available from Hyprland; niri does not report it for tiled windows
 	readonly property var modes: [
 		{ id: "screens", icon: "monitor", title: "Screens", sub: "One or more" },
 		{ id: "window", icon: "web_asset", title: "Window", sub: "A visible window" }
-	]
+	].filter(m => m.id !== "window" || Compositor.isHyprland)
 
 	function clock(s) {
 		const p = n => (n < 10 ? "0" : "") + n;
@@ -28,8 +28,8 @@ Item {
 	}
 
 	Component.onCompleted: {
-		if (Recorder.selectedScreens.length === 0 && Hyprland.focusedMonitor)
-			Recorder.selectedScreens = [Hyprland.focusedMonitor.name];
+		if (Recorder.selectedScreens.length === 0 && Compositor.focusedScreen !== "")
+			Recorder.selectedScreens = [Compositor.focusedScreen];
 		Recorder.refreshWindows();
 	}
 

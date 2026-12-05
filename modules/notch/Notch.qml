@@ -66,6 +66,9 @@ PanelWindow {
 		Region {
 			item: barHit
 		}
+		Region {
+			item: outside
+		}
 	}
 
 	WlrLayershell.namespace: "notch"
@@ -199,10 +202,27 @@ PanelWindow {
 				armTimer.restart();
 		}
 	}
-	HyprlandFocusGrab {
-		windows: [win]
-		active: win.grabArmed && win.isOpen && NotchCtl.sticky
-		onCleared: NotchCtl.close()
+	readonly property bool dismissable: grabArmed && isOpen && NotchCtl.sticky
+	LazyLoader {
+		active: Compositor.isHyprland
+
+		HyprlandFocusGrab {
+			windows: [win]
+			active: win.dismissable
+			onCleared: NotchCtl.close()
+		}
+	}
+	// other compositors have no focus grab: while open, the whole screen takes input and a click outside closes
+	Item {
+		id: outside
+		width: !Compositor.isHyprland && win.dismissable ? win.width : 0
+		height: width > 0 ? win.height : 0
+
+		MouseArea {
+			anchors.fill: parent
+			acceptedButtons: Qt.AllButtons
+			onClicked: NotchCtl.close()
+		}
 	}
 
 	FocusScope {
@@ -390,6 +410,14 @@ PanelWindow {
 						y: 0
 					}
 				}
+			}
+
+			// swallow clicks on empty parts of the open notch
+			MouseArea {
+				anchors.fill: parent
+				enabled: outside.width > 0
+				acceptedButtons: Qt.AllButtons
+				z: -1
 			}
 
 			// content area (inside the ears)

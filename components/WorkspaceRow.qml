@@ -1,10 +1,10 @@
 import QtQuick
-import Quickshell.Hyprland
+import Quickshell
 import qs.config
 import qs.services
 import qs.components
 
-// Hyprland workspaces; the active one is a wide pill.
+// Workspaces of the running compositor; the active one is a wide pill.
 Row {
 	id: root
 
@@ -15,37 +15,22 @@ Row {
 	readonly property real inactiveW: Math.max(14, Math.min(pillHeight, (maxWidth - pillHeight * 1.6 - spacing * (count - 1)) / Math.max(1, count - 1)))
 	// only show focused, visible-on-a-monitor and occupied workspaces
 	property bool filtered: false
-	readonly property var ids: {
-		if (filtered) {
-			const set = new Set();
-			if (Hyprland.focusedWorkspace && Hyprland.focusedWorkspace.id > 0)
-				set.add(Hyprland.focusedWorkspace.id);
-			for (const m of Hyprland.monitors.values)
-				if (m.activeWorkspace && m.activeWorkspace.id > 0)
-					set.add(m.activeWorkspace.id);
-			for (const t of Hyprland.toplevels.values)
-				if (t.workspace && t.workspace.id > 0)
-					set.add(t.workspace.id);
-			return Array.from(set).sort((a, b) => a - b);
-		}
-		let m = 5;
-		for (const w of Hyprland.workspaces.values)
-			m = Math.max(m, w.id);
-		const n = Math.min(m, 10);
-		return Array.from({ length: n }, (_, i) => i + 1);
-	}
-	readonly property int count: ids.length
-	readonly property int activeId: Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : -1
+	// niri keeps workspaces per output, so the row follows the screen it is on
+	readonly property string screenName: QsWindow.window?.screen?.name ?? ""
+	readonly property var list: Compositor.workspaces(screenName, filtered)
+	// the delegates are only rebuilt when the set of workspaces changes, so state changes still animate
+	readonly property string keys: list.map(w => w.key).join(",")
+	readonly property int count: list.length
 
 	Repeater {
-		model: root.ids
+		model: root.keys === "" ? [] : root.keys.split(",")
 
 		Rectangle {
 			id: pill
-			required property int modelData
-			readonly property int wsId: modelData
-			readonly property bool active: root.activeId === wsId
-			readonly property bool occupied: Hyprland.workspaces.values.some(w => w.id === wsId)
+			required property string modelData
+			readonly property var ws: root.list.find(w => w.key === modelData) ?? null
+			readonly property bool active: ws?.active ?? false
+			readonly property bool occupied: ws?.occupied ?? false
 
 			height: root.pillHeight
 			width: active ? root.pillHeight * 1.6 : root.pillHeight
@@ -75,7 +60,7 @@ Row {
 
 			Txt {
 				anchors.centerIn: parent
-				text: pill.wsId
+				text: pill.ws?.label ?? ""
 				role: "body"
 				font.weight: pill.active ? Font.Bold : Font.Medium
 				color: pill.active ? Theme.primaryFg : pill.occupied ? Theme.secondaryContainerFg : Theme.surfaceVariantFg
@@ -84,7 +69,7 @@ Row {
 			MouseArea {
 				anchors.fill: parent
 				cursorShape: Qt.PointingHandCursor
-				onClicked: Hypr.focusWorkspace(pill.wsId)
+				onClicked: Compositor.focusWorkspace(pill.modelData)
 			}
 		}
 	}

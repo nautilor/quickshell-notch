@@ -307,7 +307,8 @@ PanelWindow {
 			id: preview
 			visible: win.previewShown
 			readonly property real cardW: 200
-			readonly property real cardH: 125
+			// niri cannot capture single windows through this protocol: the cards are just the titles
+			readonly property real cardH: Compositor.isNiri ? 0 : 125
 			readonly property int perLine: Math.max(1, Math.min(win.previewWindows.length, Math.floor(((win.vertical ? root.width - win.thickness - 40 : root.width - 32) - 12) / (cardW + 8))))
 			width: perLine * (cardW + 8) - 8 + 24
 			height: Math.ceil(win.previewWindows.length / perLine) * (cardH + 28 + 8) - 8 + 24
@@ -355,6 +356,7 @@ PanelWindow {
 						// last good frame (kept in Dock.thumbs): shown when the window can't be captured right now, e.g. an
 						// off-screen column of the scrolling layout
 						Image {
+							visible: !Compositor.isNiri
 							anchors.left: parent.left
 	anchors.right: parent.right
 	anchors.top: cardTitle.bottom
@@ -374,7 +376,8 @@ PanelWindow {
 	anchors.bottom: parent.bottom
 	anchors.margins: 6
 	anchors.topMargin: 4
-							captureSource: card.modelData
+							visible: !Compositor.isNiri
+							captureSource: Compositor.isNiri ? null : card.modelData
 							live: true
 							opacity: hasContent ? 1 : 0
 							constraintSize: Qt.size(preview.cardW * 2, preview.cardH * 2)

@@ -2,7 +2,6 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import qs.config
 
 // Shared notch state; driven by hover, clicks and IPC.
@@ -35,7 +34,7 @@ Singleton {
 
 	function show(name, scr) {
 		// with a single notch there is nothing to pick; otherwise open on the screen the user is working on
-		screen = !Settings.allScreens ? "" : (scr || (Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : ""));
+		screen = !Settings.allScreens ? "" : (scr || Compositor.focusedScreen);
 		openedAs = name && tabs.indexOf(name) >= 0 ? name : "";
 		if (openedAs !== "")
 			tab = name;

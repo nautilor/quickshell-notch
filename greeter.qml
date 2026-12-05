@@ -66,14 +66,30 @@ ShellRoot {
 						}
 					}
 				}
-				Btn {
+				// every installed session, one per row
+				Column {
 					visible: GreeterCtl.sessions.length > 1
-					icon: "monitor"
-					label: GreeterCtl.session.name
-					iconSize: 18
-					implicitHeight: 36
-					variant: 2
-					onClicked: GreeterCtl.nextSession()
+					anchors.horizontalCenter: parent.horizontalCenter
+					spacing: 4
+					Repeater {
+						model: GreeterCtl.sessions
+						Btn {
+							required property var modelData
+							required property int index
+							anchors.horizontalCenter: parent.horizontalCenter
+							width: 280
+							icon: "monitor"
+							label: modelData.name
+							iconSize: 18
+							implicitHeight: 36
+							toggleable: true
+							toggled: GreeterCtl.session.name === modelData.name
+							onClicked: {
+								GreeterCtl.selectSession(index);
+								auth.focusInput();
+							}
+						}
+					}
 				}
 				Txt {
 					visible: !Greetd.available

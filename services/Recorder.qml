@@ -185,7 +185,8 @@ Singleton {
 	}
 
 	function refreshWindows() {
-		lister.running = true;
+		if (Compositor.isHyprland)
+			lister.running = true;
 	}
 
 	Process {
