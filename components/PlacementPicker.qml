@@ -66,10 +66,11 @@ Column {
 		spacing: 8
 		visible: root.value !== ""
 		Repeater {
-			model: [{ id: "start", name: root.vertical ? "Top" : "Left" }, { id: "center", name: "Center" }, { id: "end", name: root.vertical ? "Bottom" : "Right" }]
+			model: [{ id: "start", name: root.vertical ? "Top corner" : "Left corner" }, { id: "center", name: "Center" }, { id: "end", name: root.vertical ? "Bottom corner" : "Right corner" }]
 			Chip {
 				required property var modelData
 				label: modelData.name
+				width: 120
 				current: root.align === modelData.id
 				onClicked: root.picked(root.edge + ":" + modelData.id)
 			}

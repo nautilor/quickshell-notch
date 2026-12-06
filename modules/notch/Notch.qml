@@ -40,6 +40,10 @@ PanelWindow {
 		}
 	}
 	readonly property bool vertical: edge === "left" || edge === "right"
+	// "start" / "end" put the notch in a corner, attached to both of its screen edges
+	readonly property bool corner: align !== "center"
+	readonly property bool cornerRight: edge === "right" || (!vertical && align === "end")
+	readonly property bool cornerBottom: edge === "bottom" || (vertical && align === "end")
 	// full-bar mode: the bar is always there, popups (home, launcher, OSD, notifications) hang below it
 	readonly property bool fullBar: Settings.fullBar
 	// idle in full-bar mode: the notch itself is not shown, only the bar
@@ -121,18 +125,18 @@ PanelWindow {
 			return vertical ? closedView.implicitWidth : closedView.implicitHeight;
 		}
 	}
-	// the ears sit at both ends of the edge the notch hangs from
-	readonly property real targetW: moving ? (vertical ? 4 : 80) : vertical ? contentW : contentW + 2 * topR
-	readonly property real targetH: moving ? (vertical ? 80 : 4) : vertical ? contentH + 2 * topR : contentH
+	// the ears sit at both ends of the edge the notch hangs from; in a corner there is one on each attached edge
+	readonly property real targetW: moving ? (vertical ? 4 : 80) : corner ? contentW + topR : vertical ? contentW : contentW + 2 * topR
+	readonly property real targetH: moving ? (vertical ? 80 : 4) : corner ? contentH + topR : vertical ? contentH + 2 * topR : contentH
 	readonly property real topR: moving || barIdle ? 0 : Theme.r(mode === "open" ? 24 : mode === "idle" ? 8 : 16)
 	readonly property real botR: moving || barIdle ? 0 : Theme.r(mode === "open" ? 34 : mode === "idle" ? 14 : 26)
 
-	// position along the edge for an item of the given size
+	// position along the edge for an item of the given size; in a corner it also clears a bar on the other edge
 	function alongX(w) {
-		return align === "start" ? 0 : align === "end" ? width - w : (width - w) / 2;
+		return align === "start" ? (fullBar && barEdge === "left" ? Settings.barHeight : 0) : align === "end" ? width - w - (fullBar && barEdge === "right" ? Settings.barHeight : 0) : (width - w) / 2;
 	}
 	function alongY(h) {
-		return align === "start" ? 0 : align === "end" ? height - h : (height - h) / 2;
+		return align === "start" ? (fullBar && barEdge === "top" ? Settings.barHeight : 0) : align === "end" ? height - h - (fullBar && barEdge === "bottom" ? Settings.barHeight : 0) : (height - h) / 2;
 	}
 
 	// ---- open/close by hover ----
@@ -293,7 +297,7 @@ PanelWindow {
 		Item {
 			id: stage
 			// how far the notch is pushed off its edge while autohidden
-			property real slide: win.hidden ? 4 - (win.vertical ? width : height) : 0
+			property real slide: win.hidden ? 4 - (win.vertical ? width : height) + (win.corner ? tr : 0) : 0
 			x: win.edge === "left" ? slide + win.barOff : win.edge === "right" ? win.width - width - slide - win.barOff : win.alongX(width)
 			y: win.edge === "top" ? slide + win.barOff : win.edge === "bottom" ? win.height - height - slide - win.barOff : win.alongY(height)
 			width: win.targetW
@@ -346,16 +350,21 @@ PanelWindow {
 			}
 
 			// notch silhouette: concave ears where it meets the screen edge, rounded far corners.
-			// Drawn as a top notch in a (lw x lh) frame, then mapped onto the chosen edge.
+			// Drawn as a top notch (or a top-left corner notch) in a (lw x lh) frame, then mapped onto the chosen edge.
 			Shape {
 				id: silhouette
 				readonly property real lw: win.vertical ? stage.height : stage.width
 				readonly property real lh: win.vertical ? stage.width : stage.height
+				// depth of the body; in a corner the ear on the side edge reaches past it
+				readonly property real depth: win.corner ? lh - stage.tr : lh
+				// the end corner is the start corner mirrored along the edge
+				readonly property matrix4x4 mirror: win.align === "end" ? Qt.matrix4x4(-1, 0, 0, lw, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) : Qt.matrix4x4()
+				readonly property matrix4x4 onEdge: win.edge === "bottom" ? Qt.matrix4x4(1, 0, 0, 0, 0, -1, 0, lh, 0, 0, 1, 0, 0, 0, 0, 1) : win.edge === "left" ? Qt.matrix4x4(0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) : win.edge === "right" ? Qt.matrix4x4(0, -1, 0, lh, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) : Qt.matrix4x4()
 				width: lw
 				height: lh
 				transformOrigin: Item.TopLeft
 				transform: Matrix4x4 {
-					matrix: win.edge === "bottom" ? Qt.matrix4x4(1, 0, 0, 0, 0, -1, 0, silhouette.lh, 0, 0, 1, 0, 0, 0, 0, 1) : win.edge === "left" ? Qt.matrix4x4(0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) : win.edge === "right" ? Qt.matrix4x4(0, -1, 0, silhouette.lh, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) : Qt.matrix4x4(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+					matrix: silhouette.onEdge.times(silhouette.mirror)
 				}
 				preferredRendererType: Shape.CurveRenderer
 
@@ -365,31 +374,35 @@ PanelWindow {
 					startX: 0
 					startY: 0
 
+					PathLine {
+						x: 0
+						y: win.corner ? silhouette.lh : 0
+					}
 					PathArc {
 						x: stage.tr
-						y: stage.tr
+						y: win.corner ? silhouette.depth : stage.tr
 						radiusX: stage.tr
 						radiusY: stage.tr
 						direction: PathArc.Clockwise
 					}
 					PathLine {
 						x: stage.tr
-						y: silhouette.lh - stage.br
+						y: win.corner ? silhouette.depth : silhouette.depth - stage.br
 					}
 					PathArc {
-						x: stage.tr + stage.br
-						y: silhouette.lh
-						radiusX: stage.br
-						radiusY: stage.br
+						x: win.corner ? stage.tr : stage.tr + stage.br
+						y: silhouette.depth
+						radiusX: win.corner ? 0 : stage.br
+						radiusY: win.corner ? 0 : stage.br
 						direction: PathArc.Counterclockwise
 					}
 					PathLine {
 						x: silhouette.lw - stage.tr - stage.br
-						y: silhouette.lh
+						y: silhouette.depth
 					}
 					PathArc {
 						x: silhouette.lw - stage.tr
-						y: silhouette.lh - stage.br
+						y: silhouette.depth - stage.br
 						radiusX: stage.br
 						radiusY: stage.br
 						direction: PathArc.Counterclockwise
@@ -423,10 +436,10 @@ PanelWindow {
 			// content area (inside the ears)
 			Item {
 				id: content
-				x: win.vertical ? 0 : stage.tr
-				y: win.vertical ? stage.tr : 0
-				width: win.vertical ? stage.width : stage.width - 2 * stage.tr
-				height: win.vertical ? stage.height - 2 * stage.tr : stage.height
+				x: win.corner ? (win.cornerRight ? stage.tr : 0) : win.vertical ? 0 : stage.tr
+				y: win.corner ? (win.cornerBottom ? stage.tr : 0) : win.vertical ? stage.tr : 0
+				width: win.corner ? stage.width - stage.tr : win.vertical ? stage.width : stage.width - 2 * stage.tr
+				height: win.corner ? stage.height - stage.tr : win.vertical ? stage.height - 2 * stage.tr : stage.height
 				clip: true
 
 				ClosedContent {

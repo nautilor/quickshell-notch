@@ -87,7 +87,7 @@ Singleton {
 		const side = { top: "Top", bottom: "Bottom", left: "Left", right: "Right" }[edge];
 		const vertical = edge === "left" || edge === "right";
 		const al = align === "start" ? (vertical ? "top" : "left") : align === "end" ? (vertical ? "bottom" : "right") : "";
-		return al === "" ? side : side + " · " + al;
+		return al === "" ? side : side + " · " + al + " corner";
 	}
 
 	function setPlacement(ctx, value) {
@@ -135,7 +135,7 @@ Singleton {
 			property real hue: 0.53
 			// screen edge the notch is attached to: "top" | "bottom" | "left" | "right"
 			property string notchEdge: "top"
-			// position along that edge: "start" (left / top), "center" or "end" (right / bottom)
+			// position along that edge: "start" (left / top corner), "center" or "end" (right / bottom corner)
 			property string notchAlign: "center"
 			// where the notch opens for a tab or the notification popup ("edge:align"); missing = same as the notch
 			// keys: tab ids (apps, clipboard, calendar, notifications, power, record, settings) and "popup"

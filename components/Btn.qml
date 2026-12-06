@@ -18,7 +18,7 @@ Item {
 	property bool busy: false
 	// smaller control (36 px) for dense rows; icon-only compact buttons are square
 	property bool compact: false
-	// hover text for icon-only buttons; also used as the accessible name
+	// accessible name of icon-only buttons (not shown on hover)
 	property string tooltip
 	// two-step action: the first press arms it (error colours, "Tap to confirm"), a second press within
 	// Theme.confirmWindow runs it. Use for anything that cannot be undone.
@@ -243,13 +243,9 @@ Item {
 		visible: root.activeFocus
 	}
 
-	Timer {
-		id: tipDelay
-		interval: 500
-		running: mouse.containsMouse && root.tooltip !== ""
-	}
+	// icon-only buttons cannot show confirmLabel, so an armed one explains itself in a bubble
 	Rectangle {
-		visible: root.tooltip !== "" && ((mouse.containsMouse && !tipDelay.running) || (root.arming && root.iconOnly))
+		visible: root.arming && root.iconOnly
 		z: 100
 		anchors.horizontalCenter: parent.horizontalCenter
 		y: -height - 6
@@ -261,7 +257,7 @@ Item {
 			id: tipText
 			anchors.centerIn: parent
 			role: "label"
-			text: root.arming ? "Click again to confirm" : root.tooltip
+			text: "Click again to confirm"
 			color: Theme.notchSolid
 		}
 	}

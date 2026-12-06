@@ -11,6 +11,7 @@ The look is Material 3 Expressive: very rounded shapes, tonal colour, big touch-
 ## The shape
 
 - **Notch silhouette.** Concave "ears" at the top corners flow into the screen edge, and the bottom corners are rounded. The silhouette is one path (`Notch.qml`), recomputed from width, height and two radii, so every size is the same shape and not a scaled picture.
+- **Corners.** Aligned to the end of an edge, the notch merges into the screen corner: it is flush with both sides, has one ear on each, and keeps a single rounded corner facing the screen.
 - **Radii follow the state.** Idle uses small radii (top 8, bottom 14), so it reads as a pill. Messages and notifications use medium ones (16 / 26). The open notch uses large ones (24 / 34), which echo the rounded cards inside it.
 - **Near-black fill.** The notch colour is a barely tinted black (`tone(0.12, 0.035)`), not pure black. It stays dark enough to merge with a hardware notch or a dark bezel, while still belonging to the palette.
 - **Click-through window.** The layer-shell window is larger than any state (960 × 620) and uses an input mask, so the empty area never blocks clicks. The mask is the shape plus a few forgiving pixels.
@@ -103,9 +104,9 @@ The look is Material 3 Expressive: very rounded shapes, tonal colour, big touch-
 - **Open on Home.** Hovering always lands on Home (optional), because the same place every time builds muscle memory. Keybinds go straight to the tab they name.
 - **Pin.** The pin button keeps the notch open. Keyboard and IPC opens are sticky, and a click outside or Escape closes them.
 - **Keyboard first where typing happens.** Apps and Clipboard focus their search field on open, with arrows to move and Enter to choose. The Power tab has arrow, Tab, Enter, Space and 1–4 shortcuts, with a visible focus ring.
-- **Confirm destructive actions.** Anything that cannot be undone uses one pattern: `Btn { confirm: true }`. The first press turns the button red and shows "Tap to confirm" (icon-only buttons show a tooltip), a second press within `Theme.confirmWindow` (3 s) runs it. Used for Power (log out, reboot, power off), Dock "Empty Trash", clipboard Clear, calendar event delete, forgetting Wi-Fi and Bluetooth networks, and removing a widget.
+- **Confirm destructive actions.** Anything that cannot be undone uses one pattern: `Btn { confirm: true }`. The first press turns the button red and shows "Tap to confirm" (icon-only buttons show a "Click again to confirm" bubble), a second press within `Theme.confirmWindow` (3 s) runs it. Used for Power (log out, reboot, power off), Dock "Empty Trash", clipboard Clear, calendar event delete, forgetting Wi-Fi and Bluetooth networks, and removing a widget.
 - **Empty states.** `EmptyState { icon, title, hint }` for every empty list or unavailable page, so wording and layout match.
-- **Icon-only buttons** set `tooltip`, which is shown after 500 ms of hover and used as the accessible name. Buttons, switches and tiles take keyboard focus with Tab (ring), Enter or Space, and dim to 38% when disabled.
+- **Icon-only buttons** set `tooltip`, which is used as the accessible name only; nothing pops up on hover. Buttons, switches and tiles take keyboard focus with Tab (ring), Enter or Space, and dim to 38% when disabled.
 - **Two ways to dismiss a notification.** The eye-off button hides the peek but keeps the notification in the list. The bin removes it completely. A peek does not time out while the pointer is on it.
 - **Autohide.** The idle notch slides almost out of view and leaves a 6 px strip, so the top edge is still a hover target.
 - **Custom messages.** The caffeine and microphone texts are user-written, because a status message is more useful when it says what the user meant.

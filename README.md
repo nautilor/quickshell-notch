@@ -154,7 +154,7 @@ Caffeine, microphone, volume and brightness changes show in the notch. The caffe
 - Custom icons per app or folder: right click → Change icon (`dockIcons` in `settings.json`).
 
 **Placement**
-- Settings → Placement: notch edge and alignment, plus a separate edge and alignment for each tab and the notification popup when opened by a shortcut (`notchEdge`, `notchAlign`, `placements` in `settings.json`).
+- Settings → Placement: notch edge and alignment, plus a separate edge and alignment for each tab and the notification popup when opened by a shortcut (`notchEdge`, `notchAlign`, `placements` in `settings.json`). The two ends of an edge are the screen corners (for example Top + Right corner): there the notch is attached to both sides.
 
 **Home tab (customisable)**
 - The Home dashboard is a grid of widgets. Press the pencil in the header to edit: drag a widget to move it, drag its corner handle to resize it, use the gear to configure it or the cross to remove it. Dropping onto an occupied spot: hold still for a moment and the widget underneath swaps places with yours (when it fits) or the others shuffle aside to the nearest free space; the preview turns green when it works and stays red when it can't. **Add** opens the widget catalogue and **Reset** restores the default layout. The layout is saved in `settings.json`.
