@@ -52,7 +52,15 @@ Singleton {
 	}
 
 	function show(path) {
-		Quickshell.execDetached(["sh", "-c", 'command -v awww >/dev/null || exit 1; pgrep -x awww-daemon >/dev/null || { awww-daemon & disown; sleep 0.4; }; awww img "$1" --transition-type=fade --transition-duration=0.5', "sh", path]);
+		Quickshell.execDetached(["sh", "-c", 'command -v awww >/dev/null || exit 1; awww query >/dev/null 2>&1 || { awww-daemon & disown; sleep 0.4; }; awww img "$1" --transition-type=fade --transition-duration=0.5', "sh", path]);
+		if (Compositor.isNiri)
+			showOverview(path);
+	}
+
+	// niri overview backdrop: a blurred, dimmed copy on a second awww daemon (namespace "overview"),
+	// which a niri layer-rule places within the backdrop
+	function showOverview(path) {
+		Quickshell.execDetached(["sh", "-c", 'command -v awww >/dev/null && command -v magick >/dev/null || exit 1; d="${XDG_CACHE_HOME:-$HOME/.cache}/quickshell-notch/overview"; mkdir -p "$d"; out="$d/$(stat -Lc "%n %Y" "$1" | cksum | cut -d" " -f1).jpg"; [ -f "$out" ] || { magick "$1[0]" -resize "960x960^>" -blur 0x10 -fill black -colorize 25% "$out.$$.jpg" && mv "$out.$$.jpg" "$out"; } || exit 1; awww query --namespace overview >/dev/null 2>&1 || { awww-daemon --namespace overview & disown; sleep 0.4; }; awww img --namespace overview "$out" --transition-type=fade --transition-duration=0.5', "sh", path]);
 	}
 
 	// ---- colours ----

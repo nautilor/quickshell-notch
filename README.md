@@ -42,6 +42,18 @@ What differs on niri:
 - Dock window previews show titles without thumbnails.
 - Clicking outside the open notch closes it, but that click does not reach the window underneath, and clicks on other monitors do not close it.
 
+#### Blurred overview backdrop
+On niri, every wallpaper change also sets a blurred, dimmed copy on a second `awww` daemon (namespace `overview`, needs ImageMagick). To show it behind the overview, add to the niri config:
+
+```kdl
+spawn-at-startup "awww-daemon" "--namespace" "overview"
+
+layer-rule {
+    match namespace="^awww-daemonoverview$"
+    place-within-backdrop true
+}
+```
+
 ## Tour
 
 ### Idle notch
