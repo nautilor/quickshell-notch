@@ -232,7 +232,7 @@ Caffeine, microphone, volume and brightness changes show in the notch. The caffe
 - Keyboard: Left/Right (or Tab) to move, Enter or Space to activate, 1 to 4 to jump straight to an action.
 
 ## Settings
-Open the Settings tab. Everything is saved to `~/.config/quickshell-notch/settings.json`.
+Open the Settings tab. Everything is saved to `~/.config/quickshell-notch/settings.json`. App launch counts (used to rank search results) are kept apart in `~/.local/state/quickshell-notch/state.json`, so launching apps does not touch the settings file.
 
 | Setting | What it does |
 | --- | --- |

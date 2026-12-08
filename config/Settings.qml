@@ -5,10 +5,13 @@ import Quickshell
 import Quickshell.Io
 
 // Persistent user settings, stored as JSON in ~/.config/quickshell-notch/settings.json.
+// Usage data goes to ~/.local/state/quickshell-notch/state.json, so that settings.json only changes
+// when a setting does (it may be tracked in dotfiles).
 Singleton {
 	id: root
 
 	readonly property string configDir: Quickshell.env("HOME") + "/.config/quickshell-notch"
+	readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/quickshell-notch"
 
 	property alias hue: adapter.hue
 	property alias colorscheme: adapter.colorscheme
@@ -74,7 +77,7 @@ Singleton {
 	property alias matugen: adapter.matugen
 	property alias recordDir: adapter.recordDir
 	property alias recordEncoder: adapter.recordEncoder
-	property alias launchCounts: adapter.launchCounts
+	property alias launchCounts: stateAdapter.launchCounts
 
 	// "edge:align" the notch sits at when it opens for `ctx` (a tab id, "popup", or "" for the notch itself)
 	function placementFor(ctx) {
@@ -100,10 +103,13 @@ Singleton {
 	}
 
 	property bool dirReady: false
+	// launch counts used to live in settings.json: read from there once to seed state.json
+	property bool settingsRead: false
+	property var legacyCounts: ({})
 
 	Process {
 		running: true
-		command: ["mkdir", "-p", root.configDir]
+		command: ["mkdir", "-p", root.configDir, root.stateDir]
 		onExited: root.dirReady = true
 	}
 
@@ -124,9 +130,18 @@ Singleton {
 				reload();
 		}
 		onAdapterUpdated: writeTimer.restart()
+		onLoaded: {
+			if (root.settingsRead)
+				return;
+			try {
+				root.legacyCounts = JSON.parse(text()).launchCounts || {};
+			} catch (e) {}
+			root.settingsRead = true;
+		}
 		onLoadFailed: error => {
 			if (error === FileViewError.FileNotFound)
 				writeAdapter();
+			root.settingsRead = true;
 		}
 
 		adapter: JsonAdapter {
@@ -230,6 +245,23 @@ Singleton {
 			property string recordDir: ""
 			// screen recording encoder: "auto" (NVENC on NVIDIA GPUs, else CPU) or "cpu"
 			property string recordEncoder: "auto"
+		}
+	}
+
+	FileView {
+		// after settings.json, so the old counts are known if state.json has to be created
+		path: root.settingsRead ? root.stateDir + "/state.json" : ""
+		onAdapterUpdated: writeAdapter()
+		onLoadFailed: error => {
+			if (error === FileViewError.FileNotFound) {
+				stateAdapter.launchCounts = root.legacyCounts;
+				writeAdapter();
+			}
+		}
+
+		adapter: JsonAdapter {
+			id: stateAdapter
+
 			property var launchCounts: ({})
 		}
 	}
