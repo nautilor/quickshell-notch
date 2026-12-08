@@ -27,6 +27,36 @@ Requirements: Quickshell 0.3+, Hyprland or niri (niri also needs the [qml-niri](
 Run: `./run.sh` (or `quickshell $(pwd)`).
 Only one notification daemon can run: stop other shells/daemons (mako, dunst, your old quickshell config) first.
 
+### Install in `~/.config/quickshell`
+This makes the shell your default Quickshell config, so a plain `quickshell` starts it.
+
+**With Home Manager and the flake.** The flake exports `homeManagerModules.shell`, which symlinks the shell to `~/.config/quickshell`.
+1. Add the repo as an input of your flake and pass `inputs` to Home Manager, for example with `extraSpecialArgs = { inherit inputs; };`:
+   ```nix
+   inputs.quickshell-notch.url = "github:nautilor/quickshell-notch";
+   ```
+2. Import the module and enable it:
+   ```nix
+   { inputs, ... }: {
+     imports = [ inputs.quickshell-notch.homeManagerModules.shell ];
+
+     programs.quickshellNotch = {
+       enable = true;
+       # path = "/home/you/src/quickshell-notch"; # link to your own checkout instead
+     };
+   }
+   ```
+3. Move any existing `~/.config/quickshell` out of the way, then rebuild (`home-manager switch --flake .#you`, or `nixos-rebuild switch` when Home Manager is a NixOS module).
+
+Without `path`, the link points to a read-only copy in the Nix store: update it with `nix flake update quickshell-notch` and rebuild. With `path` (an absolute path, as a string), it points to your checkout and edits apply without a rebuild.
+
+The module only creates the link. Install Quickshell and the other requirements yourself.
+
+**Without Nix.** From the repo folder, with no existing `~/.config/quickshell`:
+```sh
+mkdir -p ~/.config && ln -sT "$(pwd)" ~/.config/quickshell
+```
+
 ### niri
 The compositor is detected at startup (`NIRI_SOCKET` / `HYPRLAND_INSTANCE_SIGNATURE`; with both set, `XDG_CURRENT_DESKTOP` decides), so the same config runs on both.
 
@@ -498,7 +528,8 @@ Opened this way the notch stays until you press Escape, click outside, or toggle
 - `shell.qml`: entry point, creates the notches, screen corners and IPC handler.
 - `colorschemes/`: bundled colour scheme JSON files (user ones live in `~/.config/quickshell-notch/colorschemes/`).
 - `config/`: `Settings` (persisted settings), `Theme` (colours, shapes, motion), `Glyphs` (icon name to Nerd Font code point).
-- `flake.nix`: exports the login screen as a NixOS module (`nixosModules.greeter`), the GTK/Qt theme as a Home Manager module (`homeManagerModules.theme`) and `lib.mkTheme`.
+- `flake.nix`: exports the login screen as a NixOS module (`nixosModules.greeter`), the shell and the GTK/Qt theme as Home Manager modules (`homeManagerModules.shell`, `homeManagerModules.theme`) and `lib.mkTheme`.
+- `shell/home-manager.nix`: the Home Manager module that links the shell to `~/.config/quickshell`.
 - `theme/`: one folder per accent colour with the GTK and Kvantum files, plus `default.nix` (assembles a theme) and `home-manager.nix`.
 - `greeter.qml`, `services/GreeterCtl.qml`, `greeter/`: the greetd login screen, its state and its example configs (Hyprland Lua and classic, greetd, NixOS module).
 - `components/AuthScreen.qml`: the card, clock and password field shared by the lock screen and the login screen.

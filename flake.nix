@@ -6,6 +6,9 @@
     # the GTK 3/4 and Kvantum themes for a given pkgs: lib.mkTheme pkgs { accent = "cyan"; }
     lib.mkTheme = pkgs: { accent ? "cyan" }: import ./theme/default.nix { inherit pkgs accent; };
 
+    # the shell itself in ~/.config/quickshell, for Home Manager
+    homeManagerModules.shell = import ./shell/home-manager.nix self;
+
     # GTK and Qt themes for Home Manager
     homeManagerModules.theme = import ./theme/home-manager.nix self;
 
