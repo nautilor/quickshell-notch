@@ -70,12 +70,59 @@ Singleton {
 		return localStored.map(ev => parseEvent(Object.assign({}, ev, { calendar: "Local", calendarId: localId, canEdit: true, color: localCalendar.color })));
 	}
 
+	// ---- colours: Google's calendar colours are remapped to the nearest hue of the active theme ----
+	function themeAnchors() {
+		const sch = Colorschemes.current ? Colorschemes.current.json : null;
+		const list = [Theme.primary, Theme.tertiary, Theme.error, Theme.success];
+		if (sch && sch.secondary)
+			list.push(Qt.color(sch.secondary));
+		for (const a of (Colorschemes.current ? Colorschemes.current.accents : []))
+			list.push(Qt.color(a));
+		return list;
+	}
+
+	function themed(raw, anchors) {
+		const c = Qt.color(raw);
+		// greys have no hue to match
+		if (c.hsvSaturation < 0.15)
+			return String(Theme.outline);
+		let best = null, bestD = 2;
+		for (const a of anchors) {
+			if (a.hsvSaturation < 0.15)
+				continue;
+			let d = Math.abs(a.hsvHue - c.hsvHue);
+			d = Math.min(d, 1 - d);
+			if (d < bestD) {
+				bestD = d;
+				best = a;
+			}
+		}
+		return String(best ?? raw);
+	}
+
+	function recolor(list, anchors) {
+		const cache = {};
+		return list.map(x => {
+			const k = x.rawColor ?? x.color;
+			cache[k] = cache[k] ?? themed(k, anchors);
+			return Object.assign({}, x, { rawColor: k, color: cache[k] });
+		});
+	}
+
 	function rebuild() {
 		const now = new Date();
 		const local = localParsed();
-		events = remoteEvents.concat(local);
-		calendars = [localCalendar].concat(remoteCalendars);
-		upcoming = remoteUpcoming.concat(local.filter(ev => ev.e > now && ev.s < addDays(now, 8))).sort((a, b) => a.s - b.s);
+		const anchors = themeAnchors();
+		events = recolor(remoteEvents, anchors).concat(local);
+		calendars = [localCalendar].concat(recolor(remoteCalendars, anchors));
+		upcoming = recolor(remoteUpcoming, anchors).concat(local.filter(ev => ev.e > now && ev.s < addDays(now, 8))).sort((a, b) => a.s - b.s);
+	}
+
+	Connections {
+		target: Theme
+		function onPrimaryChanged() { root.rebuild(); }
+		function onTertiaryChanged() { root.rebuild(); }
+		function onErrorChanged() { root.rebuild(); }
 	}
 
 	function saveLocal(d) {
