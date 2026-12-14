@@ -126,7 +126,7 @@ Singleton {
 		return Colorschemes.build("wallpaper", {
 			name: "Wallpaper",
 			background: col(h1, tint, bgL),
-			notch: col(h1, tint * 0.8, notchL),
+			shell: col(h1, tint * 0.8, notchL),
 			foreground: col(h1, grey ? 0.03 : 0.1, 0.92),
 			primary: col(h1, sat, 0.74),
 			secondary: col(h2, grey ? 0.05 : clamp(sat * 0.7, 0.3, 0.6), 0.72),

@@ -45,7 +45,10 @@ Singleton {
 		const error = json.error ? Qt.color(json.error) : Qt.color("#f2b8b5");
 		const on = c => luminance(c) > 0.5 ? bg : fg;
 		const p = {
+			// app background handed to Matugen
 			notch: bg,
+			// bar and notch fill: darker than the app background so the shell stays distinct from apps themed with it
+			shell: mix(bg, Qt.color("#000000"), 0.5),
 			surfaceContainerLow: mix(bg, fg, 0.04),
 			surfaceContainer: mix(bg, fg, 0.07),
 			surfaceContainerHigh: mix(bg, fg, 0.11),
