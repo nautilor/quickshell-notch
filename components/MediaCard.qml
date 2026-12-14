@@ -63,7 +63,7 @@ Rectangle {
 				Layout.preferredHeight: 84
 
 				// expressive: art squares up while paused, rounds off while playing
-				property real corner: Media.playing ? 30 : 18
+				property real corner: Theme.r(Media.playing ? 30 : 18)
 				Behavior on corner {
 					SpringAnimation {
 						spring: Theme.springSoft

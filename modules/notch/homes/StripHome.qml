@@ -63,7 +63,7 @@ Item {
 				Layout.preferredWidth: 88
 				Layout.preferredHeight: 88
 				Layout.alignment: Qt.AlignVCenter
-				property real corner: Media.playing ? 36 : 22
+				property real corner: Theme.r(Media.playing ? 36 : 22)
 				Behavior on corner {
 					SpringAnimation {
 						spring: Theme.springSoft

@@ -10,6 +10,13 @@ import qs.config
 Singleton {
 	id: root
 
+	// bundled Inter (OFL) for Ryoku, so it looks right without installing it system-wide
+	FontLoader {
+		id: inter
+		source: Qt.resolvedUrl("../fonts/Inter.ttf")
+	}
+	readonly property bool bundledReady: inter.status === FontLoader.Ready
+
 	readonly property var styles: [
 		{
 			id: "expressive",
@@ -79,7 +86,7 @@ Singleton {
 		},
 		{
 			// from ryoku-hub Theme.qml: "Greek-noir yakuza". Near-black warm paper, one vermillion accent, gold seams,
-			// SHARP corners, hairline borders, hard offset shadows; Fraunces display, Space Grotesk UI, mono labels.
+			// SHARP corners, hairline borders, hard offset shadows; Inter UI (as in docs.ryoku.dev), JetBrains Mono labels.
 			id: "ryoku",
 			name: "Ryoku",
 			blurb: "Noir paper, vermillion, sharp corners, hard shadows",
@@ -96,8 +103,7 @@ Singleton {
 			text: [11, 14, 17, 26], titleWeight: Font.Medium,
 			spring: 9, damp: 1.0, springSoft: 9, dampSoft: 1.0, dur: 0.8,
 			shadow: 5,
-			fonts: ["Space Grotesk", "Inter"],
-			display: ["Fraunces", "Fraunces 72pt", "Noto Serif"],
+			fonts: ["Inter"],
 			mono: ["JetBrainsMono Nerd Font Propo"]
 		}
 	]
@@ -110,6 +116,7 @@ Singleton {
 	readonly property string monoFont: current.mono ? pickFont(current.mono, "") : ""
 
 	function pickFont(list, fallback) {
+		const ready = bundledReady; // re-pick once the bundled fonts are registered
 		const have = Qt.fontFamilies();
 		for (const f of list) {
 			if (have.indexOf(f) >= 0)
