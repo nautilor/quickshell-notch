@@ -39,13 +39,15 @@ Singleton {
 				background: "#1e1e1e", foreground: "#f5f5f5", primary: "#0091ff", secondary: "#3cd3fe", tertiary: "#6d7cff", error: "#ff4245",
 				notch: "#000000", surfaceContainerLow: "#1e1e1e", surfaceContainer: "#282828", surfaceContainerHigh: "#303030", surfaceContainerHighest: "#3a3a3a",
 				primaryFg: "#ffffff", primaryContainer: "#0a3d75", primaryContainerFg: "#d6e9ff", secondaryContainer: "#303030", secondaryContainerFg: "#f5f5f5",
-				surfaceVariantFg: "#9b9b9b", outline: "#5a5a5a", outlineVariant: "#3a3a3a"
+				surfaceVariantFg: "#9b9b9b", outline: "#5a5a5a", outlineVariant: "#3a3a3a",
+				success: "#32d74b"
 			},
-			shape: 0.85, pill: true, ctl: 6, border: 0, press: 0.98, accentable: false,
+			shape: 0.85, pill: true, ctl: 6, border: 0, press: 0.985, accentable: false,
+			focusW: 3, focusA: 0.5, knobShadow: true, pressDamp: 0.95,
 			sw: [54, 26], swIcons: false, swInset: 2, swWhiteKnob: true,
 			slider: "knob", track: 6, knob: 20,
 			text: [11, 13, 15, 20], titleWeight: Font.DemiBold,
-			spring: 5, damp: 0.58, springSoft: 5.5, dampSoft: 0.7, dur: 1.0,
+			spring: 10, damp: 0.85, springSoft: 10, dampSoft: 0.9, dur: 0.8,
 			fonts: ["SF Pro", "SF Pro Text", "SF Pro Display", "Inter", "Helvetica Neue"]
 		},
 		{
@@ -57,13 +59,15 @@ Singleton {
 				background: "#242424", foreground: "#ffffff", primary: "#3584e4", secondary: "#78aeed", tertiary: "#8ff0a4", error: "#ff7b63",
 				notch: "#1e1e1e", surfaceContainerLow: "#2a2a2a", surfaceContainer: "#303030", surfaceContainerHigh: "#383838", surfaceContainerHighest: "#444444",
 				primaryFg: "#ffffff", primaryContainer: "#1c3f6b", primaryContainerFg: "#d3e5fb", secondaryContainer: "#383838", secondaryContainerFg: "#ffffff",
-				surfaceVariantFg: "#c0bfbc", outline: "#77767b", outlineVariant: "#3d3d3d"
+				surfaceVariantFg: "#c0bfbc", outline: "#77767b", outlineVariant: "#3d3d3d",
+				success: "#8ff0a4"
 			},
 			shape: 0.55, pill: false, ctl: 6, border: 0, press: 0.98, accentable: false,
+			radii: [6, 12, 12, 12], focusW: 2, focusA: 0.5, knobShadow: true, pressDamp: 1.0,
 			sw: [46, 26], swIcons: false, swInset: 3, swWhiteKnob: true,
 			slider: "knob", track: 4, knob: 20,
 			text: [11, 14, 16, 22], titleWeight: Font.Bold,
-			spring: 6, damp: 0.92, springSoft: 6, dampSoft: 0.95, dur: 0.9,
+			spring: 9, damp: 0.95, springSoft: 9, dampSoft: 1.0, dur: 0.8,
 			fonts: ["Adwaita Sans", "Cantarell", "Inter"]
 		},
 		{
@@ -75,13 +79,15 @@ Singleton {
 				background: "#202020", foreground: "#ffffff", primary: "#60cdff", secondary: "#4cc2ff", tertiary: "#c6a1f2", error: "#ff99a4",
 				notch: "#1b1b1b", surfaceContainerLow: "#242424", surfaceContainer: "#2b2b2b", surfaceContainerHigh: "#333333", surfaceContainerHighest: "#3d3d3d",
 				primaryFg: "#000000", primaryContainer: "#0b3d55", primaryContainerFg: "#c9efff", secondaryContainer: "#333333", secondaryContainerFg: "#ffffff",
-				surfaceVariantFg: "#c8c8c8", outline: "#8a8a8a", outlineVariant: "#454545"
+				surfaceVariantFg: "#c8c8c8", outline: "#8a8a8a", outlineVariant: "#454545",
+				success: "#6ccb5f"
 			},
 			shape: 0.5, pill: false, ctl: 4, border: 1, press: 0.99, accentable: false,
+			radii: [4, 8, 8, 8], swHollow: true, focusW: 2, focusC: "#ffffff", pressDamp: 1.0,
 			sw: [40, 20], swIcons: false, swInset: 4, swWhiteKnob: false,
 			slider: "knob", track: 4, knob: 18,
 			text: [12, 14, 16, 20], titleWeight: Font.DemiBold,
-			spring: 8, damp: 1.0, springSoft: 8, dampSoft: 1.0, dur: 0.75,
+			spring: 11, damp: 1.0, springSoft: 11, dampSoft: 1.0, dur: 0.6,
 			fonts: ["Segoe UI Variable", "Segoe UI", "Selawik", "Inter"]
 		},
 		{

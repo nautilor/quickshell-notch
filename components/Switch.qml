@@ -26,15 +26,15 @@ Item {
 		anchors.margins: -3
 		radius: Theme.pillRadius(height)
 		color: "transparent"
-		border.width: 2
-		border.color: Theme.primary
+		border.width: Theme.focusWidth
+		border.color: Theme.focusColor
 		visible: root.activeFocus
 	}
 
 	Rectangle {
 		anchors.fill: parent
 		radius: Theme.pillRadius(height)
-		color: root.checked ? Theme.primary : Theme.surfaceContainerHighest
+		color: root.checked ? Theme.primary : Theme.switchHollow ? "transparent" : Theme.surfaceContainerHighest
 		border.width: root.checked ? 0 : (Theme.fancySwitch ? 2 : Theme.controlBorder)
 		border.color: Theme.outline
 		Behavior on color {
@@ -42,6 +42,16 @@ Item {
 				duration: Theme.durShort
 			}
 		}
+	}
+
+	Rectangle {
+		visible: Theme.knobShadow
+		x: thumb.x
+		y: thumb.y + 1.5
+		width: thumb.width
+		height: thumb.height
+		radius: thumb.radius
+		color: Qt.rgba(0, 0, 0, 0.35)
 	}
 
 	Rectangle {

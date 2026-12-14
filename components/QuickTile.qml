@@ -32,8 +32,8 @@ Item {
 		anchors.margins: -3
 		radius: bg.radius + 3
 		color: "transparent"
-		border.width: 2
-		border.color: Theme.primary
+		border.width: Theme.focusWidth
+		border.color: Theme.focusColor
 		visible: root.activeFocus
 	}
 

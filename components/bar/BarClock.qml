@@ -33,6 +33,8 @@ BarCapsule {
 	}
 	MouseArea {
 		id: mouse
+		// lives on the capsule, not in its content holder: a MouseArea filling the holder pins it to its widest size
+		parent: root
 		anchors.fill: parent
 		hoverEnabled: true
 		cursorShape: Qt.PointingHandCursor

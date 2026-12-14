@@ -16,8 +16,8 @@ Rectangle {
 	implicitHeight: 44
 	radius: Theme.pillRadius(height)
 	color: Theme.surfaceContainerHigh
-	border.width: input.activeFocus ? 2 : Theme.controlBorder
-	border.color: input.activeFocus ? Theme.primary : Theme.outlineVariant
+	border.width: input.activeFocus ? Theme.focusWidth : Theme.controlBorder
+	border.color: input.activeFocus ? Theme.focusColor : Theme.outlineVariant
 
 	Icon {
 		id: leading

@@ -134,17 +134,32 @@ Item {
 		anchors.horizontalCenter: parent.horizontalCenter
 		anchors.bottom: parent.bottom
 		anchors.bottomMargin: 24
-			visible: root.showPower || Battery.present
+		visible: root.showPower || Battery.present
 		scale: root.fit
 		transformOrigin: Item.Bottom
 		spacing: 10
 
-		Rectangle {
+		// same shape language as the Btn next to it: height, radius, fill, outline and hard shadow
+		Item {
 			visible: Battery.present
-			height: 44
-			width: batRow.implicitWidth + 28
-			radius: Theme.pillRadius(height)
-			color: Qt.alpha(Theme.surfaceContainer, 0.88)
+			height: 48
+			width: batRow.implicitWidth + 40
+			Rectangle {
+				visible: Theme.hardShadow > 0
+				x: Theme.hardShadow
+				y: x
+				width: parent.width
+				height: parent.height
+				color: Theme.scrim
+				z: -1
+			}
+			Rectangle {
+				anchors.fill: parent
+				radius: Theme.pillRadius(height)
+				color: Theme.surfaceContainerHigh
+				border.width: Theme.controlBorder
+				border.color: Theme.outlineVariant
+			}
 			Row {
 				id: batRow
 				anchors.centerIn: parent
@@ -152,12 +167,14 @@ Item {
 				Icon {
 					name: Battery.icon
 					size: 20
+					fill: 1
 					color: Battery.color
 					anchors.verticalCenter: parent.verticalCenter
 				}
 				Txt {
 					text: Battery.percent + "%"
 					color: Battery.color
+					font.weight: Font.DemiBold
 					anchors.verticalCenter: parent.verticalCenter
 				}
 			}

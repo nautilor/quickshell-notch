@@ -102,6 +102,15 @@ Item {
 
 	// handle
 	Rectangle {
+		visible: root.knob && Theme.knobShadow
+		x: root.handleX - width / 2
+		y: parent.height / 2 - height / 2 + 1.5
+		width: root.handleW
+		height: root.handleW
+		radius: width / 2
+		color: Qt.rgba(0, 0, 0, 0.35)
+	}
+	Rectangle {
 		x: root.handleX - width / 2
 		width: root.handleW
 		height: root.knob ? root.handleW : root.pressed ? 22 : 20
