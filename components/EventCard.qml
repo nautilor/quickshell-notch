@@ -30,7 +30,7 @@ Rectangle {
 		// scales down in short containers (dock) so it keeps a margin; 40px otherwise
 		width: Math.min(40, root.height - 16)
 		height: width
-		radius: width * 0.35
+		radius: Theme.r(width * 0.35)
 		color: Theme.tertiary
 		anchors.left: parent.left
 		anchors.leftMargin: Math.min(12, (root.height - width) / 2)

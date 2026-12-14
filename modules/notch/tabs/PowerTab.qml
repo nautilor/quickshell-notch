@@ -92,7 +92,7 @@ FocusScope {
 
 				Rectangle {
 					anchors.fill: parent
-					radius: cell.armedNow ? 20 : 48
+					radius: cell.armedNow ? Theme.r(20) : Theme.pillRadius(height)
 					color: cell.armedNow ? Theme.error : cell.modelData.danger ? Theme.errorContainer : Theme.surfaceContainerHigh
 					scale: area.pressed ? 0.95 : 1
 					border.width: cell.focused ? 3 : 0

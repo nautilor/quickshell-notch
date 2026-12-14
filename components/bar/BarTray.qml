@@ -27,7 +27,7 @@ BarCapsule {
 
 			width: root.cell
 			height: root.cell
-			radius: mouse.pressed ? 6 : root.cell / 2
+			radius: mouse.pressed ? Theme.r(6) : Theme.pillRadius(root.cell)
 			color: mouse.containsMouse ? Theme.surfaceContainerHighest : "transparent"
 
 			Image {

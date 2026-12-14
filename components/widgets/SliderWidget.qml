@@ -29,7 +29,7 @@ Item {
 	Rectangle {
 		id: track
 		anchors.fill: parent
-		radius: Math.min(width, height) / 2 > 26 ? 26 : Math.min(width, height) / 2
+		radius: Math.min(26, Theme.pillRadius(Math.min(width, height)))
 		color: Theme.surfaceContainerHigh
 		clip: true
 

@@ -143,7 +143,7 @@ Item {
 			visible: Battery.present
 			height: 44
 			width: batRow.implicitWidth + 28
-			radius: height / 2
+			radius: Theme.pillRadius(height)
 			color: Qt.alpha(Theme.surfaceContainer, 0.88)
 			Row {
 				id: batRow

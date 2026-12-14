@@ -119,7 +119,7 @@ Item {
 
 		implicitHeight: 34
 		implicitWidth: chipRow.implicitWidth + 24
-		radius: selected ? 12 : 17
+		radius: selected ? Theme.r(12) : Theme.pillRadius(height)
 		color: selected ? Theme.primary : chipMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh
 		opacity: editor.dragging && zoneName !== "" && editor.srcZone === zoneName && editor.srcIdx === chipIndex ? 0.3 : 1
 

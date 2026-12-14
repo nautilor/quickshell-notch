@@ -19,7 +19,7 @@ Item {
 			id: chip
 			width: 36
 			height: 36
-			radius: Hud.warn ? 12 : 18
+			radius: Hud.warn ? Theme.r(12) : Theme.r(18)
 			// pops in with an overshoot on every message, so a repeated volume press still reads as feedback
 			Connections {
 				target: Hud

@@ -151,7 +151,7 @@ Item {
 						Rectangle {
 							width: 30
 							height: 30
-							radius: isToday ? 15 : 10
+							radius: isToday ? Theme.r(15) : Theme.r(10)
 							color: isToday ? Theme.primary : "transparent"
 							anchors.horizontalCenter: parent.horizontalCenter
 							Txt {
@@ -482,7 +482,7 @@ Item {
 				}
 				Rectangle {
 					anchors.fill: parent
-					radius: fabArea.pressed ? 12 : 18
+					radius: fabArea.pressed ? Theme.r(12) : Theme.r(18)
 					color: Theme.primaryContainer
 					Behavior on radius {
 						NumberAnimation {

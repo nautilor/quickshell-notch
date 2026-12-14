@@ -6,7 +6,7 @@ Text {
 	property string role: "body"
 
 	color: Theme.surfaceFg
-	font.family: Theme.font
+	font.family: role === "headline" || role === "title" ? Theme.displayFont : role === "label" ? Theme.labelFont : Theme.font
 	font.pixelSize: role === "headline" ? Theme.textHeadline : role === "title" ? Theme.textTitle : role === "label" ? Theme.textLabel : Theme.textBody
 	font.weight: role === "headline" || role === "title" ? Theme.st.titleWeight : Font.Normal
 	elide: Text.ElideRight

@@ -164,7 +164,7 @@ Item {
 							anchors.verticalCenter: parent.verticalCenter
 							width: parent.width
 							height: seek.pressed ? 8 : 4
-							radius: height / 2
+							radius: Theme.pillRadius(height)
 							color: Theme.surfaceContainerHighest
 							Behavior on height {
 								NumberAnimation {
@@ -174,7 +174,7 @@ Item {
 							Rectangle {
 								width: root.player && root.player.length > 0 ? parent.width * Math.min(1, root.player.position / root.player.length) : 0
 								height: parent.height
-								radius: height / 2
+								radius: Theme.pillRadius(height)
 								color: Theme.primary
 							}
 						}
@@ -248,7 +248,7 @@ Item {
 							anchors.centerIn: parent
 							width: Math.min(parent.width - 2, 32)
 							height: parent.height
-							radius: width / 2
+							radius: Theme.pillRadius(width)
 							color: day.today ? Theme.primary : "transparent"
 						}
 						Column {

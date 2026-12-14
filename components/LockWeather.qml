@@ -12,7 +12,7 @@ Rectangle {
 
 	width: compact ? row.implicitWidth + 40 : 300
 	height: compact ? 64 : 150
-	radius: compact ? height / 2 : Theme.radiusLarge
+	radius: compact ? Theme.pillRadius(height) : Theme.radiusLarge
 	color: Qt.alpha(Theme.surfaceContainer, 0.88)
 
 	readonly property string tempText: Weather.ready ? Weather.temp + "°" : "--"

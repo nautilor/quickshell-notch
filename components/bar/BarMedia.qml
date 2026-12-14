@@ -71,7 +71,7 @@ BarCapsule {
 					visible: source != ""
 					width: 24
 					height: 24
-					radius: 12
+					radius: Theme.r(12)
 					anchors.verticalCenter: parent.verticalCenter
 					source: root.player ? root.player.trackArtUrl : ""
 				}

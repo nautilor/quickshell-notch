@@ -22,14 +22,14 @@ Item {
 	Rectangle {
 		visible: root.style === "compact"
 		anchors.fill: parent
-		radius: height / 2
+		radius: Theme.pillRadius(height)
 		color: Qt.alpha(Theme.surfaceContainer, 0.88)
 
 		Rectangle {
 			id: art
 			width: 52
 			height: 52
-			radius: Media.playing ? 26 : 14
+			radius: Media.playing ? Theme.r(26) : Theme.r(14)
 			anchors.left: parent.left
 			anchors.leftMargin: 10
 			anchors.verticalCenter: parent.verticalCenter

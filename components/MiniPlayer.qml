@@ -25,7 +25,7 @@ Rectangle {
 			Layout.preferredHeight: root.height - 14
 			Rectangle {
 				anchors.fill: parent
-				radius: Media.playing ? width / 2 : 10
+				radius: Media.playing ? Theme.pillRadius(width) : Theme.r(10)
 				color: Theme.secondaryContainer
 				Behavior on radius {
 					NumberAnimation {
@@ -42,7 +42,7 @@ Rectangle {
 			}
 			RoundedImage {
 				anchors.fill: parent
-				radius: Media.playing ? width / 2 : 10
+				radius: Media.playing ? Theme.pillRadius(width) : Theme.r(10)
 				source: root.player ? root.player.trackArtUrl : ""
 				visible: status === Image.Ready
 			}

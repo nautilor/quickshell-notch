@@ -144,7 +144,7 @@ Item {
 					readonly property bool picked: Recorder.chosenWindow !== null && Recorder.chosenWindow.geometry === modelData.geometry
 					width: ListView.view.width
 					height: 44
-					radius: picked ? 14 : 22
+					radius: picked ? Theme.r(14) : Theme.r(22)
 					color: picked ? Theme.primaryContainer : Theme.surfaceContainerHigh
 					Behavior on color {
 						ColorAnimation {

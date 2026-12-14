@@ -63,6 +63,11 @@ Singleton {
 	// JetBrainsMono Nerd Font (proportional variant) for text and for the Material Design Icons glyphs
 	readonly property string iconFont: "JetBrainsMono Nerd Font Propo"
 	readonly property string font: UiStyles.font
+	// editorial face for titles/headlines and mono face for labels (Ryoku); fall back to `font`
+	readonly property string displayFont: UiStyles.displayFont !== "" ? UiStyles.displayFont : font
+	readonly property string labelFont: UiStyles.monoFont !== "" ? UiStyles.monoFont : font
+	// hard offset shadow distance in px (0: none)
+	readonly property int hardShadow: st.shadow ?? 0
 
 	// shape scale (multiplied by the style's shape factor)
 	function r(n) {
@@ -77,7 +82,7 @@ Singleton {
 	readonly property int radiusLarge: r(32)
 	readonly property int radiusXLarge: r(40)
 	// connected button groups: big radius on the outer edge, small on the inner edges
-	readonly property int radiusInner: Math.max(3, r(8))
+	readonly property int radiusInner: st.shape > 0 ? Math.max(3, r(8)) : 0
 	// outline width of controls (Fluent-style hairlines)
 	readonly property int controlBorder: st.border
 	readonly property real pressScale: st.press

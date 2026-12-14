@@ -33,7 +33,7 @@ Item {
 		y: tabBar.y - 4
 		width: tabBar.width + 8
 		height: tabBar.height + 8
-		radius: height / 2
+		radius: Theme.pillRadius(height)
 		color: Theme.surfaceContainer
 	}
 
@@ -67,7 +67,7 @@ Item {
 
 				Rectangle {
 					anchors.fill: parent
-					radius: height / 2
+					radius: Theme.pillRadius(height)
 					color: tabItem.current ? Theme.primaryContainer : "transparent"
 					Behavior on color {
 						ColorAnimation {

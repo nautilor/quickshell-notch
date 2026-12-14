@@ -204,7 +204,7 @@ PanelWindow {
 			readonly property real length: (win.vertical ? grid.implicitHeight : grid.implicitWidth) + 16
 			width: win.vertical ? win.thickness : length
 			height: win.vertical ? length : win.thickness
-			radius: Math.min(width, height) * 0.36
+			radius: Theme.st.shape > 0 ? Math.min(width, height) * 0.36 : 0
 			color: Theme.notch
 			border.width: 1
 			border.color: Theme.outlineVariant

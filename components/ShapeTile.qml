@@ -64,7 +64,19 @@ Item {
 		return pts;
 	}
 
+	// styles with square corners (Ryoku) draw a plain rectangle instead of the polar shape
+	readonly property bool sharp: Theme.st.shape === 0
+
+	Rectangle {
+		visible: root.sharp
+		anchors.fill: parent
+		color: root.fillColor
+		border.width: root.strokeWidth
+		border.color: root.strokeColor
+	}
+
 	Shape {
+		visible: !root.sharp
 		anchors.fill: parent
 		preferredRendererType: Shape.CurveRenderer
 		ShapePath {

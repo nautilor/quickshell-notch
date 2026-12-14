@@ -68,7 +68,7 @@ Item {
 			Rectangle {
 				id: avatarBox
 				anchors.fill: parent
-				radius: root.busy ? width * 0.2 : root.buffer.length > 0 ? width * 0.33 : width / 2
+				radius: Theme.st.shape === 0 ? 0 : root.busy ? width * 0.2 : root.buffer.length > 0 ? width * 0.33 : width / 2
 				color: Theme.primaryContainer
 				clip: true
 				Behavior on radius {
@@ -113,7 +113,7 @@ Item {
 				id: field
 				width: root.isMinimal ? 250 : 292
 				height: 56
-				radius: root.isMinimal ? 0 : height / 2
+				radius: root.isMinimal ? 0 : Theme.pillRadius(height)
 				color: root.isMinimal ? "transparent" : Theme.surfaceContainerHigh
 				border.width: root.isMinimal ? 0 : 2
 				border.color: root.error !== "" ? Theme.error : root.buffer.length > 0 ? Theme.primary : "transparent"

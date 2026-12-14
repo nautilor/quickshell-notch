@@ -11,7 +11,7 @@ Rectangle {
 	property bool editing: false
 	readonly property var player: Media.player
 
-	radius: Math.min(width, height) * 0.28
+	radius: Theme.st.shape > 0 ? Math.min(width, height) * 0.28 : 0
 	color: Theme.secondaryContainer
 	clip: true
 

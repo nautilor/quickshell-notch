@@ -24,7 +24,7 @@ Item {
 	Rectangle {
 		anchors.fill: parent
 		anchors.margins: -3
-		radius: height / 2
+		radius: Theme.pillRadius(height)
 		color: "transparent"
 		border.width: 2
 		border.color: Theme.primary
@@ -33,7 +33,7 @@ Item {
 
 	Rectangle {
 		anchors.fill: parent
-		radius: height / 2
+		radius: Theme.pillRadius(height)
 		color: root.checked ? Theme.primary : Theme.surfaceContainerHighest
 		border.width: root.checked ? 0 : (Theme.fancySwitch ? 2 : Theme.controlBorder)
 		border.color: Theme.outline
@@ -51,7 +51,7 @@ Item {
 		property real size: root.checked ? big : small
 		width: mouse.pressed && Theme.fancySwitch ? size + 6 : size
 		height: size
-		radius: height / 2
+		radius: Theme.pillRadius(height)
 		anchors.verticalCenter: parent.verticalCenter
 		x: root.checked ? parent.width - width - (Theme.fancySwitch ? 4 : Theme.switchInset) : (Theme.fancySwitch ? 7 - (size - 18) / 2 : Theme.switchInset)
 		color: Theme.switchWhiteKnob ? "#ffffff" : root.checked ? Theme.primaryFg : Theme.outline

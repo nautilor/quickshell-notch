@@ -37,6 +37,17 @@ Item {
 		visible: root.activeFocus
 	}
 
+	// hard offset shadow (Ryoku style): collapses while pressed
+	Rectangle {
+		visible: Theme.hardShadow > 0 && true
+		x: root.pressed ? 0 : Theme.hardShadow
+		y: x
+		width: parent.width
+		height: parent.height
+		color: Theme.scrim
+		z: -1
+	}
+
 	Rectangle {
 		id: bg
 		anchors.fill: parent

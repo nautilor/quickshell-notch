@@ -231,7 +231,7 @@ Item {
 									anchors.centerIn: parent
 									width: cell.current ? 32 : 26
 									height: width
-									radius: cell.current ? 11 : width / 2
+									radius: cell.current ? Theme.r(11) : Theme.pillRadius(width)
 									color: Qt.hsla(cell.modelData, 0.55, 0.62, 1)
 									border.width: cell.current ? 3 : 0
 									border.color: Theme.surfaceFg
@@ -292,7 +292,7 @@ Item {
 										anchors.centerIn: parent
 										width: scell.current ? 32 : 26
 										height: width
-										radius: scell.current ? 11 : width / 2
+										radius: scell.current ? Theme.r(11) : Theme.pillRadius(width)
 										color: scell.modelData
 										border.width: scell.current ? 3 : 0
 										border.color: Theme.surfaceFg
@@ -903,7 +903,7 @@ Item {
 							required property var modelData
 							width: 32
 							height: 32
-							radius: Settings.dockIconTint === modelData.id ? 10 : 16
+							radius: Settings.dockIconTint === modelData.id ? Theme.r(10) : Theme.r(16)
 							color: modelData.c
 							border.width: Settings.dockIconTint === modelData.id ? 3 : 0
 							border.color: Theme.surfaceFg

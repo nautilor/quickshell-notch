@@ -76,20 +76,46 @@ Singleton {
 			text: [12, 14, 16, 20], titleWeight: Font.DemiBold,
 			spring: 8, damp: 1.0, springSoft: 8, dampSoft: 1.0, dur: 0.75,
 			fonts: ["Segoe UI Variable", "Segoe UI", "Selawik", "Inter"]
+		},
+		{
+			// from ryoku-hub Theme.qml: "Greek-noir yakuza". Near-black warm paper, one vermillion accent, gold seams,
+			// SHARP corners, hairline borders, hard offset shadows; Fraunces display, Space Grotesk UI, mono labels.
+			id: "ryoku",
+			name: "Ryoku",
+			blurb: "Noir paper, vermillion, sharp corners, hard shadows",
+			json: {
+				background: "#16110b", foreground: "#f3ede1", primary: "#e2342a", secondary: "#6e8fb3", tertiary: "#d9a441", error: "#e05a5a",
+				notch: "#0f0c07", surfaceContainerLow: "#140f09", surfaceContainer: "#1b150e", surfaceContainerHigh: "#221a12", surfaceContainerHighest: "#2a2118",
+				primaryFg: "#fbeee2", primaryContainer: "#4a1612", primaryContainerFg: "#fbd9d2", secondaryContainer: "#221a12", secondaryContainerFg: "#e6dccb",
+				tertiaryFg: "#16110b", success: "#7fbf6a",
+				surfaceFg: "#f3ede1", surfaceVariantFg: "#c7bfae", outline: "#8f8770", outlineVariant: "#3a3126"
+			},
+			shape: 0, pill: false, ctl: 0, border: 1, press: 0.99, accentable: true,
+			sw: [44, 22], swIcons: false, swInset: 3, swWhiteKnob: false,
+			slider: "knob", track: 3, knob: 16,
+			text: [11, 14, 17, 26], titleWeight: Font.Medium,
+			spring: 9, damp: 1.0, springSoft: 9, dampSoft: 1.0, dur: 0.8,
+			shadow: 5,
+			fonts: ["Space Grotesk", "Inter"],
+			display: ["Fraunces", "Fraunces 72pt", "Noto Serif"],
+			mono: ["JetBrainsMono Nerd Font Propo"]
 		}
 	]
 
 	readonly property var current: styles.find(s => s.id === Settings.uiStyle) ?? styles[0]
 	readonly property var palette: current.json ? Colorschemes.build(current.id, current.json).palette : null
 	readonly property string font: pickFont(current.fonts)
+	// optional editorial face for titles and a mono face for labels (empty: use `font`)
+	readonly property string displayFont: current.display ? pickFont(current.display, "") : ""
+	readonly property string monoFont: current.mono ? pickFont(current.mono, "") : ""
 
-	function pickFont(list) {
+	function pickFont(list, fallback) {
 		const have = Qt.fontFamilies();
 		for (const f of list) {
 			if (have.indexOf(f) >= 0)
 				return f;
 		}
-		return "JetBrainsMono Nerd Font Propo";
+		return fallback ?? "JetBrainsMono Nerd Font Propo";
 	}
 
 	// small swatch row for the style picker: [surface, primary, secondary, tertiary]
