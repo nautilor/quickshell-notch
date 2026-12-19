@@ -64,7 +64,7 @@ Item {
 		return pts;
 	}
 
-	// styles with square corners (Ryoku) draw a plain rectangle instead of the polar shape
+	// a style with square corners draws a plain rectangle instead of the polar shape
 	readonly property bool sharp: Theme.st.shape === 0
 
 	Rectangle {

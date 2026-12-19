@@ -92,7 +92,7 @@ Item {
 		onTriggered: root.arming = false
 	}
 
-	// hard offset shadow (Ryoku style): collapses while pressed
+	// hard offset shadow (only when the theme sets one): collapses while pressed
 	Rectangle {
 		visible: Theme.hardShadow > 0 && root.variant !== 2
 		x: root.pressed ? 0 : Theme.hardShadow

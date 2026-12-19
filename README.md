@@ -284,8 +284,6 @@ layerrule = ignore_alpha 0.05, match:namespace ^(notch|dock|notch-reserve)$
 ## Colour schemes
 Settings → Colour scheme replaces the accent-derived palette with a fixed one. Bundled: Catppuccin (Mocha, Macchiato, Frappé), Dracula, Gruvbox Dark, Nord, Tokyo Night, Rosé Pine, One Dark, Solarized Dark, Everforest, Kanagawa. Choose **Accent** to go back to the hue-based palette; the Accent colour row only shows while Accent is selected.
 
-Ryoku-inspired schemes: `ryoku` (real brand palette) and the mood schemes `ryoku-pink`, `ryoku-red-autumn`, `ryoku-olive-dusk`. Each has a generated minimal wallpaper in `wallpapers/` (big sun or moon disc over layered, dithered ridges).
-
 Add your own: drop a `.json` file into `~/.config/quickshell-notch/colorschemes/`. It shows up in Settings the next time the Settings tab opens, no restart needed. A file with the same name as a bundled one replaces it. The file name (without `.json`) is the scheme id.
 
 ```json

@@ -64,7 +64,7 @@ Singleton {
 	// JetBrainsMono Nerd Font (proportional variant) for text and for the Material Design Icons glyphs
 	readonly property string iconFont: "JetBrainsMono Nerd Font Propo"
 	readonly property string font: UiStyles.font
-	// editorial face for titles/headlines and mono face for labels (Ryoku); fall back to `font`
+	// editorial face for titles/headlines and mono face for labels; fall back to `font`
 	readonly property string displayFont: UiStyles.displayFont !== "" ? UiStyles.displayFont : font
 	readonly property string labelFont: UiStyles.monoFont !== "" ? UiStyles.monoFont : font
 	// hard offset shadow distance in px (0: none)
@@ -78,27 +78,27 @@ Singleton {
 	function pillRadius(h) {
 		return st.pill ? h / 2 : Math.min(h / 2, st.ctl);
 	}
-	// a style may pin the four steps (st.radii) instead of scaling them (Fluent: 4 / 8 px only)
+	// a style may pin the four steps (st.radii) instead of scaling them
 	readonly property int radiusSmall: st.radii ? st.radii[0] : r(14)
 	readonly property int radiusMedium: st.radii ? st.radii[1] : r(22)
 	readonly property int radiusLarge: st.radii ? st.radii[2] : r(32)
 	readonly property int radiusXLarge: st.radii ? st.radii[3] : r(40)
 	// connected button groups: big radius on the outer edge, small on the inner edges
 	readonly property int radiusInner: st.shape > 0 ? Math.max(3, r(8)) : 0
-	// outline width of controls (Fluent-style hairlines)
+	// outline width of controls
 	readonly property int controlBorder: st.border
 	readonly property real pressScale: st.press
-	// keyboard focus ring: width and opacity of the accent outline (macOS: 3 px at 50 %)
+	// keyboard focus ring: width and opacity of the accent outline
 	readonly property int focusWidth: st.focusW ?? 2
 	readonly property color focusColor: st.focusC ?? Qt.alpha(primary, st.focusA ?? 1)
-	// soft drop shadow under round thumbs (macOS / GNOME knobs)
+	// soft drop shadow under round thumbs
 	readonly property bool knobShadow: st.knobShadow ?? false
 	// switch: size, inset of the thumb, check/close icon that grows on press (Expressive / Material only)
 	readonly property bool fancySwitch: st.swIcons
 	readonly property int switchW: st.sw[0]
 	readonly property int switchH: st.sw[1]
 	readonly property int switchInset: st.swInset
-	// off state is an outlined, unfilled track (Fluent)
+	// off state is an outlined, unfilled track
 	readonly property bool switchHollow: st.swHollow ?? false
 	readonly property bool switchWhiteKnob: st.swWhiteKnob
 	// slider: "wave" (Expressive), "pill" (gapped handle) or "knob" (round thumb, solid track)

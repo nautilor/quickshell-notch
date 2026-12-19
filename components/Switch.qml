@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 
 // Switch sized and shaped by the UI style. Expressive / Material: thumb with a check/close icon that grows on press.
-// Others: a plain round thumb (white for macOS and GNOME, Fluent-style outlined track for Windows 11).
+// Others: a plain round thumb.
 Item {
 	id: root
 

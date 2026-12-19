@@ -37,7 +37,7 @@ Item {
 		visible: root.activeFocus
 	}
 
-	// hard offset shadow (Ryoku style): collapses while pressed
+	// hard offset shadow (only when the theme sets one): collapses while pressed
 	Rectangle {
 		visible: Theme.hardShadow > 0 && true
 		x: root.pressed ? 0 : Theme.hardShadow
