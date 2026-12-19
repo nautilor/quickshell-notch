@@ -41,9 +41,16 @@ Singleton {
 		const p = all[name];
 		if (!p)
 			return;
+		const before = Settings.wallpaper;
 		for (const k of keys) {
 			if (p[k] !== undefined)
 				Settings[k] = JSON.parse(JSON.stringify(p[k]));
+		}
+		// writing the setting alone does not change the desktop background
+		if (Settings.wallpaper !== "" && Settings.wallpaper !== before) {
+			Wallpaper.show(Settings.wallpaper);
+			if (Wallpaper.needsColors)
+				Wallpaper.extract(Settings.wallpaper);
 		}
 		store.active = name;
 	}
