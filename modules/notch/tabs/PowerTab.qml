@@ -91,18 +91,22 @@ FocusScope {
 				Layout.fillHeight: true
 
 				Rectangle {
+					id: tile
 					anchors.fill: parent
-					radius: cell.armedNow ? Theme.r(20) : Theme.pillRadius(height)
+					radius: Theme.pillRadius(height) * (1 - morph) + Theme.r(20) * morph
 					color: cell.armedNow ? Theme.error : cell.modelData.danger ? Theme.errorContainer : Theme.surfaceContainerHigh
 					scale: area.pressed ? 0.95 : 1
 					border.width: cell.focused ? 3 : 0
 					border.color: Theme.primary
 
-					Behavior on radius {
+					// pill <-> square morph; the pill radius follows height directly (the notch grows while opening,
+					// so animating the radius itself made the tiles look square at first)
+					property real morph: cell.armedNow ? 1 : 0
+					Behavior on morph {
 						SpringAnimation {
 							spring: Theme.springBouncy
 							damping: Theme.dampBouncy
-							epsilon: 0.25
+							epsilon: 0.01
 						}
 					}
 					Behavior on color {
