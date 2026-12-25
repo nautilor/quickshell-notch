@@ -1072,6 +1072,14 @@ Item {
 						onClicked: Settings.barHeight = Math.min(72, Settings.barHeight + 2)
 					}
 				}
+				SettingRow {
+					title: "Item backgrounds"
+					subtitle: "Show a pill behind each bar item. Off leaves icons and text bare"
+					Switch {
+						checked: Settings.barPills
+						onToggled: v => Settings.barPills = v
+					}
+				}
 				SectionLabel {
 					text: "Items"
 				}

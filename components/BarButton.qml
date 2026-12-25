@@ -17,7 +17,7 @@ Rectangle {
 	implicitHeight: 32
 	implicitWidth: Math.max(32, row.implicitWidth + (label !== "" ? 24 : 14))
 	radius: mouse.pressed ? Theme.radiusInner : active ? Theme.r(12) : Theme.pillRadius(height)
-	color: active ? Theme.primaryContainer : mouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh
+	color: active ? Theme.primaryContainer : mouse.containsMouse ? Theme.surfaceContainerHighest : Settings.barPills ? Theme.surfaceContainerHigh : "transparent"
 	Behavior on radius {
 		SpringAnimation {
 			spring: Theme.springBouncy

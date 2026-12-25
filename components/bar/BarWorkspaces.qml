@@ -12,5 +12,6 @@ BarCapsule {
 		anchors.verticalCenter: parent.verticalCenter
 		pillHeight: 22
 		filtered: true
+		bare: !Settings.barPills
 	}
 }

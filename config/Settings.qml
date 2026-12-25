@@ -39,6 +39,7 @@ Singleton {
 	property alias fullBar: adapter.fullBar
 	property alias barLayout: adapter.barLayout
 	property alias barHeight: adapter.barHeight
+	property alias barPills: adapter.barPills
 	property alias notifTimeout: adapter.notifTimeout
 	property alias screenName: adapter.screenName
 	property alias allScreens: adapter.allScreens
@@ -225,6 +226,8 @@ Singleton {
 			property var barLayout: ({})
 			// thickness of the full bar in pixels
 			property int barHeight: 44
+			// tonal background pill behind full bar items
+			property bool barPills: true
 			property int notifTimeout: 5000
 			property string screenName: ""
 			property bool allScreens: false

@@ -14,9 +14,9 @@ Rectangle {
 	implicitHeight: 32
 	implicitWidth: holder.childrenRect.width + padding * 2
 	radius: Theme.pillRadius(height)
-	border.width: Theme.controlBorder
+	border.width: Settings.barPills ? Theme.controlBorder : 0
 	border.color: Theme.outlineVariant
-	color: hoverable && hovered ? Theme.surfaceContainerHighest : fill
+	color: hoverable && hovered ? Theme.surfaceContainerHighest : Settings.barPills ? fill : "transparent"
 	Behavior on color {
 		ColorAnimation {
 			duration: Theme.durShort
