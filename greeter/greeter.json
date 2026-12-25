@@ -1,6 +1,9 @@
 {
     "wallpaper": "/etc/quickshell-notch/wallpaper.png",
     "hue": 0.53,
+    "colorscheme": "tokyo-night",
+    "schemeAccent": "",
+    "squareCorners": false,
     "user": "",
     "session": "Hyprland",
     "use24h": true,

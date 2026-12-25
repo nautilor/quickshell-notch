@@ -172,12 +172,11 @@ Singleton {
 			} catch (e) {
 				console.warn("greeter.json: " + e);
 			}
-			if (root.config.hue !== undefined)
-				Settings.hue = root.config.hue;
-			if (root.config.colorscheme !== undefined)
-				Settings.colorscheme = root.config.colorscheme;
-			if (root.config.use24h !== undefined)
-				Settings.use24h = root.config.use24h;
+			// look settings shared with the shell: same names as in settings.json
+			for (const key of ["hue", "colorscheme", "schemeAccent", "surfaceOpacity", "shellDarkness", "squareCorners", "reduceMotion", "use24h"]) {
+				if (root.config[key] !== undefined)
+					Settings[key] = root.config[key];
+			}
 			if (Array.isArray(root.config.sessions) && root.config.sessions.length > 0)
 				root.sessions = root.config.sessions;
 			root.applyDefaults();

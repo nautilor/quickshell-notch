@@ -351,6 +351,9 @@ Settings live in `/etc/quickshell-notch/greeter.json` (or the file named by `$QS
 | `sessions` | `[{ "name": "Hyprland", "command": "start-hyprland" }]`, to skip scanning `wayland-sessions` |
 | `sessionDirs` | Extra `share` directories to scan for `wayland-sessions` |
 | `avatars` | `{ "alice": "/etc/quickshell-notch/alice.png" }`; otherwise `/var/lib/AccountsService/icons/<user>`, then the first letter of the name |
+| `squareCorners` | `true` disables every border radius |
+| `shellDarkness` | 0 to 0.9, how far scheme surfaces are darkened |
+| `reduceMotion` | No bounce or fades |
 | `use24h` | 24-hour clock |
 | `env` | Environment for the session, default `["XDG_SESSION_TYPE=wayland"]` |
 
@@ -411,6 +414,7 @@ The repo is a flake that exports the greeter as a NixOS module, so you reference
                # wallpaper defaults to assets/wallpaper.png of the repo; override with any path:
                # wallpaper = ./wallpaper.png;
                # hue = 0.53;
+               # colorscheme = "tokyo-night"; schemeAccent = "#bb9af7"; squareCorners = true;
              };
              services.displayManager.sddm.enable = false;   # or gdm / lightdm: only one display manager
            })
@@ -428,7 +432,7 @@ The repo is a flake that exports the greeter as a NixOS module, so you reference
    ```
 4. If something is wrong, pick the previous generation in the boot menu. That brings back your old login screen.
 
-Module options: `enable`, `src` (the repo, default is the flake itself), `wallpaper` (default `assets/wallpaper.png`), `avatars` (`{ user = path; }`), `hue`, `user`, `session`, `sessions` (default empty: every session enabled in NixOS, e.g. with `programs.niri.enable = true`).
+Module options: `enable`, `src` (the repo, default is the flake itself), `wallpaper` (default `assets/wallpaper.png`), `avatars` (`{ user = path; }`), `hue`, `colorscheme`, `schemeAccent`, `squareCorners`, `shellDarkness`, `user`, `session`, `sessions` (default empty: every session enabled in NixOS, e.g. with `programs.niri.enable = true`).
 
 Without the flake: `imports = [ /path/to/quickshell-notch/greeter/nixos.nix ];` works the same, with `src` pointing at the repo.
 
