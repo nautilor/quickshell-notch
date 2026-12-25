@@ -403,6 +403,16 @@ Item {
 					}
 				}
 				SettingRow {
+					title: "Shell darkness"
+					subtitle: Math.round(Settings.shellDarkness * 100) + "% · how much darker the bar and notch are than the colour scheme background"
+					WavySlider {
+						Layout.preferredWidth: 180
+						wavy: false
+						value: Settings.shellDarkness / 0.9
+						onMoved: v => Settings.shellDarkness = Math.round(v * 0.9 * 20) / 20
+					}
+				}
+				SettingRow {
 					title: "Reduce motion"
 					subtitle: "No bounce or fades, changes are instant"
 					Switch {

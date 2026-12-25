@@ -17,6 +17,7 @@ Singleton {
 	property alias colorscheme: adapter.colorscheme
 	property alias schemeAccent: adapter.schemeAccent
 	property alias surfaceOpacity: adapter.surfaceOpacity
+	property alias shellDarkness: adapter.shellDarkness
 	property alias reduceMotion: adapter.reduceMotion
 	property alias builtinLock: adapter.builtinLock
 	property alias lockPam: adapter.lockPam
@@ -196,6 +197,8 @@ Singleton {
 			property string schemeAccent: ""
 			// 0.2 - 1: opacity of the notch, bar and dock surfaces; below 1 they can be blurred with a Hyprland layerrule
 			property real surfaceOpacity: 1.0
+			// 0 - 0.9: how far the bar and notch fill of a colour scheme is darkened toward black, so they stand out from apps using the scheme's background
+			property real shellDarkness: 0.5
 			// no springs, overshoot or fades: state changes are instant
 			property bool reduceMotion: false
 			// built-in lock screen: used by the Power tab and `notch lock`
