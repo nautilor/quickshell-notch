@@ -74,19 +74,19 @@ Singleton {
 
 	// shape scale (multiplied by the style's shape factor)
 	function r(n) {
-		return Math.round(n * st.shape);
+		return Settings.squareCorners ? 0 : Math.round(n * st.shape);
 	}
 	// radius for a control of height h: a full pill, or a rounded rectangle in styles without pills
 	function pillRadius(h) {
-		return st.pill ? h / 2 : Math.min(h / 2, st.ctl);
+		return Settings.squareCorners ? 0 : st.pill ? h / 2 : Math.min(h / 2, st.ctl);
 	}
 	// a style may pin the four steps (st.radii) instead of scaling them
-	readonly property int radiusSmall: st.radii ? st.radii[0] : r(14)
-	readonly property int radiusMedium: st.radii ? st.radii[1] : r(22)
-	readonly property int radiusLarge: st.radii ? st.radii[2] : r(32)
-	readonly property int radiusXLarge: st.radii ? st.radii[3] : r(40)
+	readonly property int radiusSmall: Settings.squareCorners ? 0 : st.radii ? st.radii[0] : r(14)
+	readonly property int radiusMedium: Settings.squareCorners ? 0 : st.radii ? st.radii[1] : r(22)
+	readonly property int radiusLarge: Settings.squareCorners ? 0 : st.radii ? st.radii[2] : r(32)
+	readonly property int radiusXLarge: Settings.squareCorners ? 0 : st.radii ? st.radii[3] : r(40)
 	// connected button groups: big radius on the outer edge, small on the inner edges
-	readonly property int radiusInner: st.shape > 0 ? Math.max(3, r(8)) : 0
+	readonly property int radiusInner: st.shape > 0 && !Settings.squareCorners ? Math.max(3, r(8)) : 0
 	// outline width of controls
 	readonly property int controlBorder: st.border
 	readonly property real pressScale: st.press

@@ -19,6 +19,7 @@ Singleton {
 	property alias surfaceOpacity: adapter.surfaceOpacity
 	property alias shellDarkness: adapter.shellDarkness
 	property alias reduceMotion: adapter.reduceMotion
+	property alias squareCorners: adapter.squareCorners
 	property alias builtinLock: adapter.builtinLock
 	property alias lockPam: adapter.lockPam
 	property alias lockPamDir: adapter.lockPamDir
@@ -201,6 +202,8 @@ Singleton {
 			property real shellDarkness: 0.5
 			// no springs, overshoot or fades: state changes are instant
 			property bool reduceMotion: false
+			// square off every border radius (notch, bar, dock, controls)
+			property bool squareCorners: false
 			// built-in lock screen: used by the Power tab and `notch lock`
 			property bool builtinLock: true
 			// PAM service used to check the password (must exist in /etc/pam.d)

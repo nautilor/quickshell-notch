@@ -421,6 +421,14 @@ Item {
 					}
 				}
 				SettingRow {
+					title: "Square corners"
+					subtitle: "Disable the border radius on the notch, bar, dock and controls"
+					Switch {
+						checked: Settings.squareCorners
+						onToggled: v => Settings.squareCorners = v
+					}
+				}
+				SettingRow {
 					title: "Rounded screen corners"
 					subtitle: "Round every corner of every screen"
 					Switch {
