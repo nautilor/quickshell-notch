@@ -5,7 +5,6 @@ import qs.components
 
 BarCapsule {
 	id: root
-	property var cfg: ({})
 	readonly property var c: BarLayout.resolve("battery", cfg)
 
 	readonly property bool shown: Battery.present
@@ -18,7 +17,7 @@ BarCapsule {
 			name: Battery.icon
 			size: 18
 			fill: 1
-			color: Battery.color
+			color: root.fgOr(Battery.color)
 			anchors.verticalCenter: parent.verticalCenter
 		}
 		Txt {
@@ -26,7 +25,7 @@ BarCapsule {
 			text: Battery.percent + "%"
 			role: "body"
 			font.weight: Font.DemiBold
-			color: Battery.color
+			color: root.fgOr(Battery.color)
 			elide: Text.ElideNone
 			anchors.verticalCenter: parent.verticalCenter
 		}

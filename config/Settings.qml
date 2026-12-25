@@ -40,6 +40,9 @@ Singleton {
 	property alias barLayout: adapter.barLayout
 	property alias barHeight: adapter.barHeight
 	property alias barPills: adapter.barPills
+	property alias barGap: adapter.barGap
+	// gap between full bar items in pixels (auto: 8 with pills, 2 without)
+	readonly property int barGapEff: barGap >= 0 ? barGap : barPills ? 8 : 2
 	property alias notifTimeout: adapter.notifTimeout
 	property alias screenName: adapter.screenName
 	property alias allScreens: adapter.allScreens
@@ -228,6 +231,8 @@ Singleton {
 			property int barHeight: 44
 			// tonal background pill behind full bar items
 			property bool barPills: true
+			// gap between full bar items in pixels; -1 = automatic
+			property int barGap: -1
 			property int notifTimeout: 5000
 			property string screenName: ""
 			property bool allScreens: false

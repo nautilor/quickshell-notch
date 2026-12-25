@@ -6,7 +6,6 @@ import qs.components
 // Recording, caffeine, muted microphone and do-not-disturb indicators.
 BarCapsule {
 	id: root
-	property var cfg: ({})
 	readonly property bool shown: Recorder.recording || Caffeine.active || Mic.muted || Settings.dnd
 	visible: shown
 	padding: 11
@@ -20,7 +19,7 @@ BarCapsule {
 		name: "fiber_manual_record"
 		size: 18
 		fill: 1
-		color: Theme.error
+		color: root.fgOr(Theme.error)
 		anchors.verticalCenter: parent.verticalCenter
 	}
 	Icon {
@@ -28,7 +27,7 @@ BarCapsule {
 		name: "coffee"
 		size: 18
 		fill: 1
-		color: Theme.tertiary
+		color: root.fgOr(Theme.tertiary)
 		anchors.verticalCenter: parent.verticalCenter
 	}
 	Icon {
@@ -36,7 +35,7 @@ BarCapsule {
 		name: "mic_off"
 		size: 18
 		fill: 1
-		color: Theme.error
+		color: root.fgOr(Theme.error)
 		anchors.verticalCenter: parent.verticalCenter
 	}
 	Icon {
@@ -44,7 +43,7 @@ BarCapsule {
 		name: "notifications_off"
 		size: 18
 		fill: 1
-		color: Theme.surfaceVariantFg
+		color: root.fgOr(Theme.surfaceVariantFg)
 		anchors.verticalCenter: parent.verticalCenter
 	}
 }

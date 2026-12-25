@@ -12,7 +12,7 @@ Item {
 	component Zone: Row {
 		id: zone
 		required property string name
-		spacing: 8
+		spacing: Settings.barGapEff
 		Repeater {
 			model: BarLayout.items(zone.name)
 			Loader {

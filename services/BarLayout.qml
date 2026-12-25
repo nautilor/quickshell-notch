@@ -19,7 +19,7 @@ Singleton {
 
 	readonly property var types: ({
 			"workspace": { title: "Workspace", icon: "dashboard", desc: "Current workspace number", source: src("BarWorkspace"), schema: [] },
-			"workspaces": { title: "Workspaces", icon: "apps", desc: "Focused, visible and occupied workspaces", source: src("BarWorkspaces"), schema: [] },
+			"workspaces": { title: "Workspaces", icon: "apps", desc: "Focused, visible and occupied workspaces", source: src("BarWorkspaces"), schema: [], colors: ["bg"] },
 			"media": {
 				title: "Media", icon: "music_note", desc: "Cover art and controls of the playing track", source: src("BarMedia"),
 				schema: [
@@ -41,7 +41,8 @@ Singleton {
 				title: "System tray", icon: "tray", desc: "Tray icons; right click for the app menu", source: src("BarTray"),
 				schema: [
 					{ key: "size", label: "Icon button size", kind: "choice", options: [22, 26, 30], def: 26 }
-				]
+				],
+				colors: ["bg"]
 			},
 			"battery": {
 				title: "Battery", icon: "battery_full", desc: "Charge level", source: src("BarBattery"),
@@ -56,7 +57,7 @@ Singleton {
 				title: "Notifications", icon: "notifications", desc: "Unread count; click opens the list", source: src("BarNotifications"),
 				schema: [{ key: "alwaysShow", label: "Show with no notifications", kind: "bool", def: false }]
 			},
-			"visualizer": { title: "Visualizer", icon: "music_note", desc: "Equalizer bars while music plays", source: src("BarVisualizer"), schema: [] },
+			"visualizer": { title: "Visualizer", icon: "music_note", desc: "Equalizer bars while music plays", source: src("BarVisualizer"), schema: [], colors: ["fg"] },
 			"toggle": {
 				title: "Quick toggle", icon: "tune", desc: "Wi-Fi, Bluetooth, caffeine, microphone or do not disturb", source: src("BarToggle"),
 				schema: [{ key: "kind", label: "Toggle", kind: "choice", options: ["wifi", "bluetooth", "caffeine", "mic", "dnd"], def: "wifi" }]
@@ -79,6 +80,33 @@ Singleton {
 			}
 		})
 
+	// Per-item colours: cfg.bg / cfg.fg hold a Theme role name, so they follow the selected colour scheme.
+	// "" = the default look, "none" = transparent. Types may limit them with `colors` (default: both).
+	readonly property var bgRoles: ["none", "surfaceContainer", "surfaceContainerHigh", "surfaceContainerHighest", "primary", "primaryContainer", "secondaryContainer", "tertiary", "tertiaryContainer", "errorContainer"]
+	readonly property var fgRoles: ["surfaceFg", "surfaceVariantFg", "outline", "primary", "primaryFg", "primaryContainerFg", "secondaryContainerFg", "tertiary", "tertiaryContainerFg", "error", "success"]
+	readonly property var colorFields: ({
+			bg: { key: "bg", label: "Background", kind: "color", roles: bgRoles },
+			fg: { key: "fg", label: "Foreground", kind: "color", roles: fgRoles }
+		})
+
+	// schema shown in the editor: the type's own fields plus its colour fields
+	function fieldsOf(type) {
+		const t = types[type];
+		if (!t)
+			return [];
+		return t.schema.concat((t.colors || ["bg", "fg"]).map(k => colorFields[k]));
+	}
+
+	// colour of a stored role name, or fallback when unset
+	function role(name, fallback) {
+		if (!name)
+			return fallback;
+		if (name === "none")
+			return "transparent";
+		const c = Theme[name];
+		return c !== undefined ? c : fallback;
+	}
+
 	readonly property var order: ["workspace", "workspaces", "media", "clock", "tray", "battery", "volume", "status", "notifications", "visualizer", "toggle", "shortcut", "command"]
 
 	// what the bar showed before it was customisable
@@ -99,7 +127,7 @@ Singleton {
 
 	// config with schema defaults filled in
 	function resolve(type, cfg) {
-		const out = {};
+		const out = { bg: "", fg: "" };
 		const t = types[type];
 		if (t)
 			for (const f of t.schema)

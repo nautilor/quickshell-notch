@@ -19,6 +19,8 @@ Singleton {
 
 	// surface opacity (Settings): the notch takes it as is, cards on top fade less so text stays readable
 	readonly property real opacity: Math.max(0.2, Math.min(1, Settings.surfaceOpacity))
+	// foreground alpha of a hovered item that has no background to highlight
+	readonly property real hoverAlpha: 0.6
 	readonly property real cardOpacity: 1 - (1 - opacity) * 0.55
 
 	// surfaces (the notch itself stays near-black so it merges with the screen edge); colour schemes give it a darker

@@ -8,14 +8,14 @@ import qs.components
 Row {
 	id: root
 
-	spacing: 4
+	spacing: bare ? 0 : 4
 	property real pillHeight: 28
 	// shrink inactive pills so the row never exceeds this width
 	property real maxWidth: 100000
 	readonly property real inactiveW: Math.max(14, Math.min(pillHeight, (maxWidth - pillHeight * 1.6 - spacing * (count - 1)) / Math.max(1, count - 1)))
 	// only show focused, visible-on-a-monitor and occupied workspaces
 	property bool filtered: false
-	// no background on empty and occupied workspaces (only the active one keeps its fill)
+	// no background on empty and occupied workspaces (the active one is shown by a primary-coloured number)
 	property bool bare: false
 	// niri keeps workspaces per output, so the row follows the screen it is on
 	readonly property string screenName: QsWindow.window?.screen?.name ?? ""
@@ -38,7 +38,7 @@ Row {
 			width: active ? root.pillHeight * 1.6 : root.pillHeight
 			// shape carries the state, colour only reinforces it: empty = circle, occupied = rounded square, active = wide pill
 			radius: Theme.st.pill ? (active ? root.pillHeight * 0.43 : occupied ? root.pillHeight * 0.3 : root.pillHeight / 2) : Theme.pillRadius(root.pillHeight)
-			color: active ? Theme.primary : root.bare ? "transparent" : occupied ? Theme.secondaryContainer : Theme.surfaceContainerHigh
+			color: root.bare ? "transparent" : active ? Theme.primary : occupied ? Theme.secondaryContainer : Theme.surfaceContainerHigh
 
 			Behavior on width {
 				SpringAnimation {
@@ -65,7 +65,7 @@ Row {
 				text: pill.ws?.label ?? ""
 				role: "body"
 				font.weight: pill.active ? Font.Bold : Font.Medium
-				color: pill.active ? Theme.primaryFg : pill.occupied ? (root.bare ? Theme.surfaceFg : Theme.secondaryContainerFg) : root.bare ? Theme.outline : Theme.surfaceVariantFg
+				color: pill.active ? (root.bare ? Theme.primary : Theme.primaryFg) : pill.occupied ? (root.bare ? Theme.surfaceFg : Theme.secondaryContainerFg) : root.bare ? Theme.outline : Theme.surfaceVariantFg
 			}
 
 			MouseArea {

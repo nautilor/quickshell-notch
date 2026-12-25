@@ -7,7 +7,6 @@ import qs.components
 // Tray icons: left click activates, middle click secondary action, right click shows the app menu.
 BarCapsule {
 	id: root
-	property var cfg: ({})
 	readonly property var c: BarLayout.resolve("tray", cfg)
 	readonly property real cell: Math.min(c.size, 26)
 	readonly property bool shown: SystemTray.items.values.length > 0
@@ -28,9 +27,10 @@ BarCapsule {
 			width: root.cell
 			height: root.cell
 			radius: mouse.pressed ? Theme.r(6) : Theme.pillRadius(root.cell)
-			color: mouse.containsMouse ? Theme.surfaceContainerHighest : "transparent"
+			color: mouse.containsMouse && Settings.barPills && !root.customBg ? Theme.surfaceContainerHighest : "transparent"
 
 			Image {
+				opacity: mouse.containsMouse && !(Settings.barPills && !root.customBg) ? Theme.hoverAlpha : 1
 				anchors.centerIn: parent
 				width: Math.round(root.cell * 0.7)
 				height: width

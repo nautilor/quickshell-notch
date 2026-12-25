@@ -1080,6 +1080,39 @@ Item {
 						onToggled: v => Settings.barPills = v
 					}
 				}
+				SettingRow {
+					title: "Item gap"
+					subtitle: "Space between bar items in pixels. Auto is wider with backgrounds, tighter without"
+					Btn {
+						label: "Auto"
+						compact: true
+						toggleable: true
+						toggled: Settings.barGap < 0
+						onClicked: Settings.barGap = -1
+					}
+					Btn {
+						icon: "remove"
+						tooltip: "Remove"
+						compact: true
+						iconSize: 18
+						onClicked: Settings.barGap = Math.max(0, Settings.barGapEff - 1)
+					}
+					Txt {
+						width: 44
+						height: 34
+						horizontalAlignment: Text.AlignHCenter
+						verticalAlignment: Text.AlignVCenter
+						text: Settings.barGapEff
+						font.weight: Font.Bold
+					}
+					Btn {
+						icon: "add"
+						tooltip: "Add"
+						compact: true
+						iconSize: 18
+						onClicked: Settings.barGap = Math.min(40, Settings.barGapEff + 1)
+					}
+				}
 				SectionLabel {
 					text: "Items"
 				}

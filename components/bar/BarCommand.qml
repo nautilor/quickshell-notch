@@ -5,7 +5,6 @@ import qs.components
 
 // Runs a shell command.
 BarButton {
-	property var cfg: ({})
 	readonly property var c: BarLayout.resolve("command", cfg)
 	icon: c.icon
 	label: c.label

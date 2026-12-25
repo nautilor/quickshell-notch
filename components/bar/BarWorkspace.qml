@@ -9,16 +9,18 @@ Rectangle {
 	property var cfg: ({})
 	readonly property string workspace: Compositor.focusedWorkspaceLabel
 
-	width: Math.max(32, wsText.implicitWidth + 18)
+	readonly property bool tight: !Settings.barPills && !c.bg
+	width: tight ? Math.max(20, wsText.implicitWidth + 8) : Math.max(32, wsText.implicitWidth + 18)
 	height: 32
 	radius: Theme.radiusSmall
-	color: Theme.primaryContainer
+	readonly property var c: BarLayout.resolve("workspace", cfg)
+	color: BarLayout.role(c.bg, Settings.barPills ? Theme.primaryContainer : "transparent")
 
 	Txt {
 		id: wsText
 		anchors.centerIn: parent
 		text: chip.workspace
-		color: Theme.primaryContainerFg
+		color: BarLayout.role(chip.c.fg, Settings.barPills ? Theme.primaryContainerFg : Theme.surfaceFg)
 		role: "body"
 		font.weight: Font.Bold
 	}

@@ -342,7 +342,7 @@ Item {
 			}
 
 			Repeater {
-				model: root.selDef ? root.selDef.schema : []
+				model: root.selItem ? BarLayout.fieldsOf(root.selItem.type) : []
 
 				SettingRow {
 					id: row
@@ -383,6 +383,45 @@ Item {
 						}
 					}
 					Flow {
+						visible: row.field.kind === "color"
+						Layout.maximumWidth: 320
+						spacing: 6
+						Btn {
+							compact: true
+							label: "Default"
+							toggleable: true
+							toggled: !row.current
+							toggledRadius: 14
+							onClicked: BarLayout.setConfig(root.selZone, root.selIdx, row.field.key, "")
+						}
+						Repeater {
+							model: row.field.kind === "color" ? row.field.roles : []
+							Rectangle {
+								id: sw
+								required property string modelData
+								readonly property bool sel: row.current === modelData
+								width: 30
+								height: 30
+								radius: 15
+								color: modelData === "none" ? "transparent" : (Theme[modelData] ?? "transparent")
+								border.width: sel ? 2 : 1
+								border.color: sel ? Theme.primary : Theme.outline
+								Icon {
+									anchors.centerIn: parent
+									visible: sw.modelData === "none"
+									name: "close"
+									size: 16
+									color: Theme.outline
+								}
+								MouseArea {
+									anchors.fill: parent
+									cursorShape: Qt.PointingHandCursor
+									onClicked: BarLayout.setConfig(root.selZone, root.selIdx, row.field.key, sw.modelData)
+								}
+							}
+						}
+					}
+					Flow {
 						visible: row.field.kind === "icon"
 						Layout.maximumWidth: 320
 						spacing: 4
@@ -397,6 +436,26 @@ Item {
 								toggled: row.current === modelData
 								toggledRadius: 12
 								onClicked: BarLayout.setConfig(root.selZone, root.selIdx, row.field.key, modelData)
+							}
+						}
+						Field {
+							id: textIcon
+							readonly property bool isText: typeof row.current === "string" && row.current !== "" && !row.current.startsWith("/") && !row.current.startsWith("file:") && Glyphs.get(row.current) === ""
+							width: 320
+							implicitHeight: 36
+							color: Theme.surfaceContainerHighest
+							placeholder: "Custom text or glyph, e.g. ★ or a Nerd Font icon"
+							Component.onCompleted: text = isText ? row.current : ""
+							Connections {
+								target: row
+								function onCurrentChanged() {
+									if (!textIcon.input.activeFocus)
+										textIcon.text = textIcon.isText ? row.current : "";
+								}
+							}
+							onEdited: v => {
+								if (v.trim() !== "")
+									BarLayout.setConfig(root.selZone, root.selIdx, row.field.key, v.trim());
 							}
 						}
 						Row {

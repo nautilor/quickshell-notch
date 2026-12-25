@@ -1,10 +1,16 @@
 import QtQuick
 import qs.config
+import qs.services
 
 // Small icon (+ optional label) button used by the full bar.
 Rectangle {
 	id: root
 
+	// per-item config of the full bar; cfg.bg / cfg.fg override the idle colours
+	property var cfg: ({})
+	readonly property bool bgOff: !Settings.barPills || !!(cfg && cfg.bg)
+	readonly property color fgIdle: { const c = BarLayout.role(cfg ? cfg.fg : "", fg); return bgOff && mouse.containsMouse ? Qt.alpha(c, Theme.hoverAlpha) : c; }
+	readonly property color bgIdle: BarLayout.role(cfg ? cfg.bg : "", Settings.barPills ? Theme.surfaceContainerHigh : "transparent")
 	property string icon
 	property string label
 	property color fg: Theme.surfaceVariantFg
@@ -13,11 +19,15 @@ Rectangle {
 
 	// an icon starting with "/" or "file:" is an image file (png, svg, ...) instead of a Material symbol name
 	readonly property bool isImage: icon.startsWith("/") || icon.startsWith("file:")
+	// anything else that is not a Material symbol name is drawn as text (emoji, Nerd Font glyph, a letter, ...)
+	readonly property bool isText: icon !== "" && !isImage && Glyphs.get(icon) === ""
 
 	implicitHeight: 32
-	implicitWidth: Math.max(32, row.implicitWidth + (label !== "" ? 24 : 14))
+	// no visible background: hug the content
+	readonly property bool tight: !Settings.barPills && !(cfg && cfg.bg)
+	implicitWidth: tight ? Math.max(22, row.implicitWidth + (label !== "" ? 10 : 4)) : Math.max(32, row.implicitWidth + (label !== "" ? 24 : 14))
 	radius: mouse.pressed ? Theme.radiusInner : active ? Theme.r(12) : Theme.pillRadius(height)
-	color: active ? Theme.primaryContainer : mouse.containsMouse ? Theme.surfaceContainerHighest : Settings.barPills ? Theme.surfaceContainerHigh : "transparent"
+	color: active ? Theme.primaryContainer : mouse.containsMouse && !bgOff ? Theme.surfaceContainerHighest : bgIdle
 	Behavior on radius {
 		SpringAnimation {
 			spring: Theme.springBouncy
@@ -46,11 +56,20 @@ Rectangle {
 			anchors.verticalCenter: parent.verticalCenter
 		}
 		Icon {
-			visible: root.icon !== "" && !root.isImage
+			visible: root.icon !== "" && !root.isImage && !root.isText
 			name: root.icon
 			size: 18
 			fill: root.active ? 1 : 0
-			color: root.active ? Theme.primaryContainerFg : root.fg
+			color: root.active ? Theme.primaryContainerFg : root.fgIdle
+			anchors.verticalCenter: parent.verticalCenter
+		}
+		Txt {
+			visible: root.isText
+			text: root.icon
+			font.family: Theme.iconFont
+			font.pixelSize: 18
+			elide: Text.ElideNone
+			color: root.active ? Theme.primaryContainerFg : root.fgIdle
 			anchors.verticalCenter: parent.verticalCenter
 		}
 		Txt {
@@ -59,7 +78,7 @@ Rectangle {
 			role: "body"
 			font.weight: Font.DemiBold
 			elide: Text.ElideNone
-			color: root.active ? Theme.primaryContainerFg : root.fg
+			color: root.active ? Theme.primaryContainerFg : root.fgIdle
 			anchors.verticalCenter: parent.verticalCenter
 		}
 	}

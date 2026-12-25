@@ -7,7 +7,6 @@ import qs.components
 // Clicking the art or title also toggles play/pause.
 BarCapsule {
 	id: root
-	property var cfg: ({})
 	readonly property var c: BarLayout.resolve("media", cfg)
 	readonly property var player: Media.player
 
@@ -15,12 +14,14 @@ BarCapsule {
 		id: ctl
 		property string icon
 		property bool primary: false
+		property color fg: Theme.surfaceVariantFg
+		property bool bare: false
 		property bool enabled: true
 		signal clicked
 		width: primary ? 28 : 24
 		height: width
 		radius: ctlMouse.pressed ? Theme.radiusInner : Theme.pillRadius(width)
-		color: primary ? Theme.primary : ctlMouse.containsMouse ? Theme.surfaceContainerHighest : "transparent"
+		color: primary ? Theme.primary : ctlMouse.containsMouse && !bare ? Theme.surfaceContainerHighest : "transparent"
 		opacity: enabled ? 1 : 0.4
 		Behavior on radius {
 			SpringAnimation {
@@ -34,7 +35,7 @@ BarCapsule {
 			name: ctl.icon
 			size: ctl.primary ? 18 : 16
 			fill: 1
-			color: ctl.primary ? Theme.primaryFg : Theme.surfaceVariantFg
+			color: ctl.primary ? Theme.primaryFg : ctl.bare && ctlMouse.containsMouse ? Qt.alpha(ctl.fg, Theme.hoverAlpha) : ctl.fg
 		}
 		MouseArea {
 			id: ctlMouse
@@ -80,6 +81,7 @@ BarCapsule {
 					width: Math.min(implicitWidth, 220)
 					text: root.player ? (root.player.trackTitle + (root.player.trackArtist ? " · " + root.player.trackArtist : "")) : ""
 					role: "label"
+					color: root.fgOr(Theme.surfaceFg)
 					anchors.verticalCenter: parent.verticalCenter
 				}
 			}
@@ -98,12 +100,16 @@ BarCapsule {
 			spacing: 2
 			anchors.verticalCenter: parent.verticalCenter
 			Ctl {
+				fg: root.fgOr(Theme.surfaceVariantFg)
+				bare: !Settings.barPills || root.customBg
 				icon: "skip_previous"
 				enabled: root.player && root.player.canGoPrevious
 				anchors.verticalCenter: parent.verticalCenter
 				onClicked: root.player.previous()
 			}
 			Ctl {
+				fg: root.fgOr(Theme.surfaceVariantFg)
+				bare: !Settings.barPills || root.customBg
 				icon: Media.playing ? "pause" : "play_arrow"
 				primary: true
 				enabled: root.player && root.player.canTogglePlaying
@@ -111,6 +117,8 @@ BarCapsule {
 				onClicked: root.player.togglePlaying()
 			}
 			Ctl {
+				fg: root.fgOr(Theme.surfaceVariantFg)
+				bare: !Settings.barPills || root.customBg
 				icon: "skip_next"
 				enabled: root.player && root.player.canGoNext
 				anchors.verticalCenter: parent.verticalCenter

@@ -5,7 +5,6 @@ import qs.components
 
 BarCapsule {
 	id: root
-	property var cfg: ({})
 	readonly property var c: BarLayout.resolve("clock", cfg)
 	property date now: new Date()
 
@@ -22,6 +21,7 @@ BarCapsule {
 		role: "body"
 		font.weight: Font.DemiBold
 		elide: Text.ElideNone
+		color: root.fgOr(Theme.surfaceFg)
 	}
 
 	Timer {
