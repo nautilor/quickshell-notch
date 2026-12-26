@@ -65,10 +65,15 @@ Singleton {
 	// type
 	// JetBrainsMono Nerd Font (proportional variant) for text and for the Material Design Icons glyphs
 	readonly property string iconFont: "JetBrainsMono Nerd Font Propo"
-	readonly property string font: UiStyles.font
+	// monospace faces that suit a terminal look, in order of preference; only installed ones are offered.
+	// Departure Mono has the dot-matrix look; the Nerd Font variants keep the icon glyphs working.
+	readonly property var monoCandidates: ["Departure Mono", "DepartureMono Nerd Font Mono", "Terminess Nerd Font Mono", "Terminus", "Spleen", "Unscii", "Iosevka Term", "Iosevka Nerd Font Mono", "Hack Nerd Font Mono", "CaskaydiaMono Nerd Font Mono", "FiraCode Nerd Font Mono", "JetBrainsMono Nerd Font Mono", "DejaVu Sans Mono"]
+	readonly property var monoChoices: monoCandidates.filter(f => Qt.fontFamilies().indexOf(f) >= 0)
+	readonly property string monoFamily: monoChoices.indexOf(Settings.monoFontFamily) >= 0 ? Settings.monoFontFamily : monoChoices.length > 0 ? monoChoices[0] : "monospace"
+	readonly property string font: Settings.monoFont ? monoFamily : UiStyles.font
 	// editorial face for titles/headlines and mono face for labels; fall back to `font`
-	readonly property string displayFont: UiStyles.displayFont !== "" ? UiStyles.displayFont : font
-	readonly property string labelFont: UiStyles.monoFont !== "" ? UiStyles.monoFont : font
+	readonly property string displayFont: Settings.monoFont ? monoFamily : UiStyles.displayFont !== "" ? UiStyles.displayFont : font
+	readonly property string labelFont: Settings.monoFont ? monoFamily : UiStyles.monoFont !== "" ? UiStyles.monoFont : font
 	// hard offset shadow distance in px (0: none)
 	readonly property int hardShadow: st.shadow ?? 0
 

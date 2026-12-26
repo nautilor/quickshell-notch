@@ -421,6 +421,65 @@ Item {
 					}
 				}
 				SettingRow {
+					title: "Terminal look"
+					subtitle: "One switch for the TUI style: square corners, monospace font, text icons, bracketed workspaces, a bar rule, no motion"
+					Switch {
+						readonly property bool all: Settings.squareCorners && Settings.monoFont && Settings.textIcons && Settings.tuiBar && Settings.reduceMotion
+						checked: all
+						onToggled: v => {
+							Settings.squareCorners = v;
+							Settings.monoFont = v;
+							Settings.textIcons = v;
+							Settings.tuiBar = v;
+							Settings.reduceMotion = v;
+						}
+					}
+				}
+				SettingRow {
+					title: "Monospace font"
+					subtitle: "Use a monospace font for all text"
+					Switch {
+						checked: Settings.monoFont
+						onToggled: v => Settings.monoFont = v
+					}
+				}
+				SettingRow {
+					visible: Settings.monoFont
+					title: "Monospace family"
+					subtitle: "Installed terminal fonts. Departure Mono gives a dot-matrix look"
+					Flow {
+						Layout.preferredWidth: 360
+						spacing: 6
+						Repeater {
+							model: Theme.monoChoices
+							Btn {
+								required property string modelData
+								label: modelData
+								compact: true
+								toggleable: true
+								toggled: Theme.monoFamily === modelData
+								onClicked: Settings.monoFontFamily = modelData
+							}
+						}
+					}
+				}
+				SettingRow {
+					title: "Text icons"
+					subtitle: "Show bat, vol, mic... instead of icons in the bar"
+					Switch {
+						checked: Settings.textIcons
+						onToggled: v => Settings.textIcons = v
+					}
+				}
+				SettingRow {
+					title: "Terminal bar"
+					subtitle: "[2] for the active workspace, no workspace pills, a rule along the bar's inner edge"
+					Switch {
+						checked: Settings.tuiBar
+						onToggled: v => Settings.tuiBar = v
+					}
+				}
+				SettingRow {
 					title: "Square corners"
 					subtitle: "Disable the border radius on the notch, bar, dock and controls"
 					Switch {

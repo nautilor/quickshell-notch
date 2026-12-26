@@ -273,6 +273,16 @@ PanelWindow {
 				anchors.fill: parent
 				color: Theme.notch
 			}
+			// terminal look: a 1px rule along the inner edge of the bar
+			Rectangle {
+				visible: Settings.tuiBar
+				color: Theme.outlineVariant
+				readonly property real w: 1
+				width: win.barVertical ? w : parent.width
+				height: win.barVertical ? parent.height : w
+				x: win.barEdge === "left" ? parent.width - w : 0
+				y: win.barEdge === "top" ? parent.height - w : 0
+			}
 
 			BarContent {
 				anchors.centerIn: parent

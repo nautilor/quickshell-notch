@@ -14,6 +14,7 @@ BarCapsule {
 		spacing: 3
 		anchors.verticalCenter: parent.verticalCenter
 		Icon {
+			dropBesideLabel: false
 			name: Battery.icon
 			size: 18
 			fill: 1

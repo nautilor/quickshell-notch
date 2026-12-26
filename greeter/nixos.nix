@@ -63,6 +63,6 @@ in
     systemd.tmpfiles.rules = [ "d /var/cache/quickshell-notch 0755 greeter greeter -" ];
 
     # the text and icons use this font
-    fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+    fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ] ++ lib.optional (pkgs ? departure-mono) pkgs.departure-mono;
   };
 }

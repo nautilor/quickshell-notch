@@ -20,6 +20,10 @@ Singleton {
 	property alias shellDarkness: adapter.shellDarkness
 	property alias reduceMotion: adapter.reduceMotion
 	property alias squareCorners: adapter.squareCorners
+	property alias monoFont: adapter.monoFont
+	property alias monoFontFamily: adapter.monoFontFamily
+	property alias textIcons: adapter.textIcons
+	property alias tuiBar: adapter.tuiBar
 	property alias builtinLock: adapter.builtinLock
 	property alias lockPam: adapter.lockPam
 	property alias lockPamDir: adapter.lockPamDir
@@ -204,6 +208,14 @@ Singleton {
 			property bool reduceMotion: false
 			// square off every border radius (notch, bar, dock, controls)
 			property bool squareCorners: false
+			// monospace font for all text
+			property bool monoFont: false
+			// family used by the monospace font; empty = the first installed one of Theme.monoChoices
+			property string monoFontFamily: ""
+			// bar icons drawn as short text (bat, vol, mic) where a text form exists
+			property bool textIcons: false
+			// terminal-style bar: [bracketed] active workspace, no workspace pills, a rule along the bar's inner edge
+			property bool tuiBar: false
 			// built-in lock screen: used by the Power tab and `notch lock`
 			property bool builtinLock: true
 			// PAM service used to check the password (must exist in /etc/pam.d)

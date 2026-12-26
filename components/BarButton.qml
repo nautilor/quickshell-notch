@@ -56,6 +56,7 @@ Rectangle {
 			anchors.verticalCenter: parent.verticalCenter
 		}
 		Icon {
+			dropBesideLabel: false
 			visible: root.icon !== "" && !root.isImage && !root.isText
 			name: root.icon
 			size: 18

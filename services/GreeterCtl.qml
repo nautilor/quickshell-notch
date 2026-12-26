@@ -173,7 +173,7 @@ Singleton {
 				console.warn("greeter.json: " + e);
 			}
 			// look settings shared with the shell: same names as in settings.json
-			for (const key of ["hue", "colorscheme", "schemeAccent", "surfaceOpacity", "shellDarkness", "squareCorners", "reduceMotion", "use24h"]) {
+			for (const key of ["hue", "colorscheme", "schemeAccent", "surfaceOpacity", "shellDarkness", "squareCorners", "monoFont", "monoFontFamily", "reduceMotion", "use24h"]) {
 				if (root.config[key] !== undefined)
 					Settings[key] = root.config[key];
 			}

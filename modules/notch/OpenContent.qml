@@ -55,7 +55,11 @@ Item {
 				readonly property bool current: NotchCtl.tab === modelData.id
 
 				height: 38
-				width: current ? 38 + label.implicitWidth + 14 : 38
+				// resting width: wide enough for a text icon, 38 for a glyph
+				readonly property real base: Math.max(38, tabIcon.width + 16)
+				// with text icons the selected tab shows only its name, not "home Home"
+				readonly property bool nameOnly: current && Settings.textIcons
+				width: nameOnly ? label.implicitWidth + 24 : current ? base + label.implicitWidth + 14 : base
 
 				Behavior on width {
 					SpringAnimation {
@@ -84,7 +88,9 @@ Item {
 
 				Icon {
 					id: tabIcon
-					x: 8
+					dropBesideLabel: false
+					visible: !tabItem.nameOnly
+					x: (tabItem.base - width) / 2
 					anchors.verticalCenter: parent.verticalCenter
 					name: tabItem.modelData.icon
 					size: 22
@@ -93,8 +99,8 @@ Item {
 				}
 				Txt {
 					id: label
-					anchors.left: tabIcon.right
-					anchors.leftMargin: 6
+					anchors.left: tabItem.nameOnly ? parent.left : tabIcon.right
+					anchors.leftMargin: tabItem.nameOnly ? 12 : 6
 					anchors.verticalCenter: parent.verticalCenter
 					text: tabItem.modelData.label
 					role: "title"
@@ -116,7 +122,7 @@ Item {
 					height: 8
 					radius: 4
 					color: Theme.tertiary
-					x: 26
+					x: tabItem.base - 12
 					y: 6
 				}
 

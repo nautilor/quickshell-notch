@@ -8,7 +8,7 @@ import qs.components
 Row {
 	id: root
 
-	spacing: bare ? 0 : 4
+	spacing: Settings.tuiBar ? 2 : bare ? 0 : 4
 	property real pillHeight: 28
 	// shrink inactive pills so the row never exceeds this width
 	property real maxWidth: 100000
@@ -35,10 +35,10 @@ Row {
 			readonly property bool occupied: ws?.occupied ?? false
 
 			height: root.pillHeight
-			width: active ? root.pillHeight * 1.6 : root.pillHeight
+			width: Settings.tuiBar ? wsLabel.implicitWidth + 10 : active ? root.pillHeight * 1.6 : root.pillHeight
 			// shape carries the state, colour only reinforces it: empty = circle, occupied = rounded square, active = wide pill
 			radius: Settings.squareCorners ? 0 : Theme.st.pill ? (active ? root.pillHeight * 0.43 : occupied ? root.pillHeight * 0.3 : root.pillHeight / 2) : Theme.pillRadius(root.pillHeight)
-			color: root.bare ? "transparent" : active ? Theme.primary : occupied ? Theme.secondaryContainer : Theme.surfaceContainerHigh
+			color: root.bare || Settings.tuiBar ? "transparent" : active ? Theme.primary : occupied ? Theme.secondaryContainer : Theme.surfaceContainerHigh
 
 			Behavior on width {
 				SpringAnimation {
@@ -61,8 +61,10 @@ Row {
 			}
 
 			Txt {
+				id: wsLabel
 				anchors.centerIn: parent
-				text: pill.ws?.label ?? ""
+				elide: Text.ElideNone
+				text: Settings.tuiBar && pill.active ? "[" + (pill.ws?.label ?? "") + "]" : pill.ws?.label ?? ""
 				role: "body"
 				font.weight: pill.active ? Font.Bold : Font.Medium
 				color: pill.active ? (root.bare ? Theme.primary : Theme.primaryFg) : pill.occupied ? (root.bare ? Theme.surfaceFg : Theme.secondaryContainerFg) : root.bare ? Theme.outline : Theme.surfaceVariantFg
