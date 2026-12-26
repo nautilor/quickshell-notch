@@ -68,7 +68,7 @@ Item {
 			Rectangle {
 				id: avatarBox
 				anchors.fill: parent
-				radius: Theme.st.shape === 0 ? 0 : root.busy ? width * 0.2 : root.buffer.length > 0 ? width * 0.33 : width / 2
+				radius: Theme.st.shape === 0 || Settings.squareCorners ? 0 : root.busy ? width * 0.2 : root.buffer.length > 0 ? width * 0.33 : width / 2
 				color: Theme.primaryContainer
 				clip: true
 				Behavior on radius {

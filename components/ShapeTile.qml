@@ -65,7 +65,7 @@ Item {
 	}
 
 	// a style with square corners draws a plain rectangle instead of the polar shape
-	readonly property bool sharp: Theme.st.shape === 0
+	readonly property bool sharp: Theme.st.shape === 0 || Settings.squareCorners
 
 	Rectangle {
 		visible: root.sharp

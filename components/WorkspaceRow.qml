@@ -37,7 +37,7 @@ Row {
 			height: root.pillHeight
 			width: active ? root.pillHeight * 1.6 : root.pillHeight
 			// shape carries the state, colour only reinforces it: empty = circle, occupied = rounded square, active = wide pill
-			radius: Theme.st.pill ? (active ? root.pillHeight * 0.43 : occupied ? root.pillHeight * 0.3 : root.pillHeight / 2) : Theme.pillRadius(root.pillHeight)
+			radius: Settings.squareCorners ? 0 : Theme.st.pill ? (active ? root.pillHeight * 0.43 : occupied ? root.pillHeight * 0.3 : root.pillHeight / 2) : Theme.pillRadius(root.pillHeight)
 			color: root.bare ? "transparent" : active ? Theme.primary : occupied ? Theme.secondaryContainer : Theme.surfaceContainerHigh
 
 			Behavior on width {

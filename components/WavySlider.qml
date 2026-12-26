@@ -9,6 +9,9 @@ Item {
 
 	property real value: 0
 	property bool wavy: true
+	// no waves when corners are squared off
+	readonly property bool waveSquare: Settings.squareCorners
+	readonly property bool waving: wavy && !Settings.squareCorners && Theme.sliderKind === "wave"
 	property bool animateWave: true
 	property bool interactive: true
 	property real waveAmplitude: 3
@@ -25,13 +28,13 @@ Item {
 	// phase drifts while the wave is visible; paused or flat bars cost nothing
 	property real phase: 0
 	NumberAnimation on phase {
-		running: root.wavy && Theme.sliderKind === "wave" && root.animateWave && root.visible && root.value > 0
+		running: root.waving && root.animateWave && root.visible && root.value > 0
 		from: 0
 		to: Math.PI * 2
 		duration: 1600
 		loops: Animation.Infinite
 	}
-	property real amp: wavy && Theme.sliderKind === "wave" ? waveAmplitude * (pressed ? 0.4 : 1) : 0
+	property real amp: waving ? waveAmplitude * (pressed ? 0.4 : 1) : 0
 	Behavior on amp {
 		NumberAnimation {
 			duration: Theme.durMedium
@@ -49,7 +52,7 @@ Item {
 		x: root.knob ? root.handleX : root.handleX + root.handleW / 2 + root.handleGap
 		width: Math.max(0, root.width - x)
 		height: root.lineWidth
-		radius: height / 2
+		radius: Settings.squareCorners ? 0 : height / 2
 		anchors.verticalCenter: parent.verticalCenter
 		color: Theme.surfaceContainerHighest
 	}
@@ -67,7 +70,7 @@ Item {
 				return;
 			const mid = height / 2;
 			ctx.lineWidth = root.lineWidth;
-			ctx.lineCap = "round";
+			ctx.lineCap = Settings.squareCorners ? "butt" : "round";
 			ctx.lineJoin = "round";
 			ctx.strokeStyle = Theme.primary;
 			ctx.beginPath();
@@ -94,6 +97,9 @@ Item {
 			function onValueChanged() {
 				wave.requestPaint();
 			}
+			function onWaveSquareChanged() {
+				wave.requestPaint();
+			}
 			function onWidthChanged() {
 				wave.requestPaint();
 			}
@@ -114,7 +120,7 @@ Item {
 		x: root.handleX - width / 2
 		width: root.handleW
 		height: root.knob ? root.handleW : root.pressed ? 22 : 20
-		radius: width / 2
+		radius: Settings.squareCorners ? 0 : width / 2
 		anchors.verticalCenter: parent.verticalCenter
 		color: root.knob && Theme.switchWhiteKnob ? "#ffffff" : Theme.primary
 		border.width: root.knob && Theme.controlBorder > 0 ? 3 : 0
