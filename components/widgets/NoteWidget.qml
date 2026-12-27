@@ -12,7 +12,9 @@ Rectangle {
 	readonly property var c: WidgetTypes.resolve("note", cfg)
 
 	radius: Theme.radiusMedium
-	color: Theme.surfaceContainer
+	color: Theme.card
+	border.width: Theme.cardBorder
+	border.color: Theme.outline
 
 	Column {
 		anchors.fill: parent

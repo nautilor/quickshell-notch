@@ -12,7 +12,9 @@ Rectangle {
 	readonly property var player: Media.player
 
 	radius: Theme.radiusLarge
-	color: Theme.surfaceContainer
+	color: Theme.card
+	border.width: Theme.cardBorder
+	border.color: Theme.outline
 	clip: true
 
 	function fmt(sec) {

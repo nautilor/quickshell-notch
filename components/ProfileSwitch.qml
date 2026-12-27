@@ -28,7 +28,9 @@ Item {
 	Rectangle {
 		anchors.fill: parent
 		radius: Theme.pillRadius(height)
-		color: Theme.surfaceContainerHigh
+		color: Theme.tuiUi ? "transparent" : Theme.surfaceContainerHigh
+		border.width: Theme.tuiUi ? 1 : 0
+		border.color: Theme.outline
 	}
 
 	Rectangle {

@@ -220,9 +220,9 @@ Item {
 				Layout.fillWidth: true
 				implicitHeight: Math.max(50, flow.implicitHeight + 16)
 				radius: Theme.radiusMedium
-				color: Theme.surfaceContainer
-				border.width: root.dragging && root.hoverZone === zoneCol.modelData ? 2 : 0
-				border.color: Theme.primary
+				color: Theme.card
+				border.width: root.dragging && root.hoverZone === zoneCol.modelData ? 2 : Theme.cardBorder
+				border.color: root.dragging && root.hoverZone === zoneCol.modelData ? Theme.primary : Theme.outline
 				Component.onCompleted: root.zoneItems[zoneCol.modelData] = zoneRect
 
 				Txt {

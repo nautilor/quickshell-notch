@@ -61,9 +61,15 @@ Item {
 	readonly property bool pressed: mouse.pressed
 	readonly property bool on: toggleable && toggled
 
+	// terminal look: buttons are plain text; hovering or selecting one inverts it (accent block, dark text)
+	readonly property bool tui: Theme.tuiUi
+	readonly property bool lit: variant === 1 || on || hovered
+
 	readonly property color bgColor: {
 		if (arming)
 			return Theme.error;
+		if (tui)
+			return lit ? (variant === 3 ? Theme.error : Theme.primary) : "transparent";
 		if (variant === 1 || on)
 			return Theme.primary;
 		if (variant === 3)
@@ -75,6 +81,8 @@ Item {
 	readonly property color fgColor: {
 		if (arming)
 			return Theme.errorFg;
+		if (tui)
+			return lit ? (variant === 3 ? Theme.errorFg : Theme.primaryFg) : variant === 3 ? Theme.error : Theme.surfaceVariantFg;
 		if (variant === 1 || on)
 			return Theme.primaryFg;
 		if (variant === 3)
@@ -94,7 +102,7 @@ Item {
 
 	// hard offset shadow (only when the theme sets one): collapses while pressed
 	Rectangle {
-		visible: Theme.hardShadow > 0 && root.variant !== 2
+		visible: Theme.hardShadow > 0 && root.variant !== 2 && !root.tui
 		x: root.pressed ? 0 : Theme.hardShadow
 		y: x
 		width: parent.width
@@ -115,7 +123,7 @@ Item {
 		topRightRadius: root.position === "middle" || root.position === "start" ? Theme.radiusInner : radius
 		bottomRightRadius: topRightRadius
 		border.width: root.variant === 0 && !root.on ? Theme.controlBorder : 0
-		border.color: Theme.outlineVariant
+		border.color: root.tui && root.hovered ? Theme.primary : Theme.outlineVariant
 
 		Behavior on color {
 			ColorAnimation {
@@ -199,7 +207,8 @@ Item {
 			visible: root.label !== ""
 			text: root.arming ? root.confirmLabel : root.label
 			color: root.fgColor
-			font.weight: Font.DemiBold
+			font.weight: root.tui ? Font.Normal : Font.DemiBold
+			font.family: root.tui ? Theme.monoFamily : Theme.font
 			anchors.verticalCenter: parent.verticalCenter
 		}
 	}
@@ -229,7 +238,8 @@ Item {
 			text: root.arming ? root.confirmLabel : root.label
 			color: root.fgColor
 			role: "label"
-			font.weight: Font.Medium
+			font.weight: root.tui ? Font.Normal : Font.Medium
+			font.family: root.tui ? Theme.monoFamily : Theme.labelFont
 			anchors.horizontalCenter: parent.horizontalCenter
 		}
 	}

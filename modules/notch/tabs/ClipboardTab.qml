@@ -79,7 +79,9 @@ FocusScope {
 				width: list.width
 				height: image ? 96 : 56
 				radius: Theme.radiusMedium
-				color: current ? Theme.secondaryContainer : Theme.surfaceContainer
+				color: current ? Theme.secondaryContainer : Theme.card
+				border.width: Theme.cardBorder
+				border.color: current ? Theme.primary : Theme.outline
 				Behavior on color {
 					ColorAnimation {
 						duration: Theme.durMicro

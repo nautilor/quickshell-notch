@@ -7,7 +7,7 @@ import qs.components
 Item {
 	id: root
 
-	implicitWidth: Hud.value >= 0 ? 320 : row.implicitWidth + 24
+	implicitWidth: Hud.value >= 0 && !Theme.tuiUi ? 320 : row.implicitWidth + 24
 	implicitHeight: 56
 
 	Row {
@@ -45,7 +45,9 @@ Item {
 					easing.overshoot: 3
 				}
 			}
-			color: Hud.warn ? Theme.errorContainer : Theme.primaryContainer
+			color: Theme.tuiUi ? "transparent" : Hud.warn ? Theme.errorContainer : Theme.primaryContainer
+			border.width: Theme.tuiUi ? 1 : 0
+			border.color: Hud.warn ? Theme.error : Theme.outline
 			anchors.verticalCenter: parent.verticalCenter
 			Behavior on radius {
 				SpringAnimation {
@@ -59,13 +61,21 @@ Item {
 				name: Hud.icon
 				size: 22
 				fill: 1
-				color: Hud.warn ? Theme.errorContainerFg : Theme.primaryContainerFg
+				color: Theme.tuiUi ? (Hud.warn ? Theme.error : Theme.primary) : Hud.warn ? Theme.errorContainerFg : Theme.primaryContainerFg
 			}
 		}
 
 		// OSD slider (volume / brightness)
+		TuiTxt {
+			visible: Hud.value >= 0 && Theme.tuiUi
+			readonly property int cells: 16
+			readonly property int filled: Math.round(Math.min(1, Hud.value) * cells)
+			text: "[" + "#".repeat(filled) + "-".repeat(cells - filled) + "]"
+			color: Hud.warn ? Theme.error : Theme.primary
+			anchors.verticalCenter: parent.verticalCenter
+		}
 		Item {
-			visible: Hud.value >= 0
+			visible: Hud.value >= 0 && !Theme.tuiUi
 			width: 150
 			height: 36
 			anchors.verticalCenter: parent.verticalCenter
@@ -93,6 +103,7 @@ Item {
 		Txt {
 			text: Hud.text
 			role: "title"
+			font.family: Theme.tuiUi ? Theme.monoFamily : Theme.displayFont
 			font.weight: Font.Medium
 			elide: Text.ElideNone
 			anchors.verticalCenter: parent.verticalCenter

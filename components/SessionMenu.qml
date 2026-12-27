@@ -56,9 +56,9 @@ Item {
 		width: Math.max(280, button.width)
 		height: list.implicitHeight + 16
 		radius: Theme.radiusMedium
-		color: Theme.surfaceContainer
+		color: Theme.tuiUi ? Theme.notchSolid : Theme.surfaceContainer
 		border.width: 1
-		border.color: Theme.outlineVariant
+		border.color: Theme.tuiUi ? Theme.outline : Theme.outlineVariant
 
 		// clicks on the padding must not close the list
 		MouseArea {

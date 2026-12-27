@@ -96,6 +96,9 @@ Singleton {
 	readonly property int radiusInner: st.shape > 0 && !Settings.squareCorners ? Math.max(3, r(8)) : 0
 	// outline width of controls
 	readonly property int controlBorder: tuiUi ? 1 : st.border
+	// cards: filled normally, an outlined box in the terminal look
+	readonly property color card: tuiUi ? "transparent" : surfaceContainer
+	readonly property int cardBorder: tuiUi ? 1 : 0
 	readonly property real pressScale: tuiUi ? 1 : st.press
 	// keyboard focus ring: width and opacity of the accent outline
 	readonly property int focusWidth: st.focusW ?? 2

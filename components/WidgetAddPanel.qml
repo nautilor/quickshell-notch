@@ -69,7 +69,9 @@ Rectangle {
 						width: (flow.width - 16) / 3
 						height: 66
 						radius: Theme.radiusMedium
-						color: Theme.surfaceContainer
+						color: Theme.card
+						border.width: Theme.cardBorder
+						border.color: Theme.outline
 
 						Rectangle {
 							anchors.fill: parent

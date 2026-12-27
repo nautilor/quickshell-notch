@@ -11,7 +11,9 @@ Rectangle {
 	readonly property var player: Media.player
 
 	radius: Settings.squareCorners ? 0 : Theme.st.pill ? Math.min(height / 2, 24) : Theme.pillRadius(height)
-	color: Theme.surfaceContainer
+	color: Theme.card
+	border.width: Theme.cardBorder
+	border.color: Theme.outline
 	clip: true
 
 	RowLayout {

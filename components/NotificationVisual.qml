@@ -30,7 +30,9 @@ Item {
 		visible: !root.compact
 		anchors.fill: parent
 		radius: Theme.radiusMedium
-		color: root.critical ? Theme.errorContainer : Theme.surfaceContainer
+		color: Theme.tuiUi ? "transparent" : root.critical ? Theme.errorContainer : Theme.surfaceContainer
+		border.width: Theme.cardBorder
+		border.color: root.critical ? Theme.error : Theme.outline
 	}
 
 	Rectangle {
@@ -38,7 +40,9 @@ Item {
 		width: 40
 		height: 40
 		radius: Theme.radiusSmall
-		color: Theme.secondaryContainer
+		color: Theme.tuiUi ? "transparent" : Theme.secondaryContainer
+		border.width: Theme.cardBorder
+		border.color: Theme.outline
 		anchors.left: parent.left
 		anchors.leftMargin: root.compact ? 0 : 8
 		anchors.verticalCenter: root.compact ? parent.verticalCenter : undefined
@@ -58,7 +62,7 @@ Item {
 			name: "notifications"
 			fill: 1
 			size: 24
-			color: Theme.secondaryContainerFg
+			color: Theme.tuiUi ? Theme.primary : Theme.secondaryContainerFg
 			visible: root.imageSource === ""
 		}
 	}
@@ -79,7 +83,7 @@ Item {
 			text: root.n ? root.n.appName : ""
 			role: "label"
 			font.weight: Font.Medium
-			color: root.critical ? Theme.errorContainerFg : Theme.primary
+			color: root.critical ? (Theme.tuiUi ? Theme.error : Theme.errorContainerFg) : Theme.primary
 		}
 		Txt {
 			width: parent.width

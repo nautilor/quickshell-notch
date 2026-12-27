@@ -15,13 +15,18 @@ Rectangle {
 		return day + " · " + Gcal.timeLabel(ev);
 	}
 
+	readonly property bool tui: Theme.tuiUi
+	readonly property color fg: tui ? Theme.surfaceFg : Theme.tertiaryContainerFg
+
 	radius: Theme.radiusMedium
-	color: Theme.tertiaryContainer
+	color: tui ? "transparent" : Theme.tertiaryContainer
+	border.width: Theme.cardBorder
+	border.color: Theme.outline
 
 	Rectangle {
 		anchors.fill: parent
 		radius: parent.radius
-		color: Theme.tertiaryContainerFg
+		color: root.fg
 		opacity: area.pressed ? 0.12 : area.containsMouse ? 0.08 : 0
 	}
 
@@ -31,7 +36,9 @@ Rectangle {
 		width: Math.min(40, root.height - 16)
 		height: width
 		radius: Theme.r(width * 0.35)
-		color: Theme.tertiary
+		color: root.tui ? "transparent" : Theme.tertiary
+		border.width: Theme.cardBorder
+		border.color: Theme.outline
 		anchors.left: parent.left
 		anchors.leftMargin: Math.min(12, (root.height - width) / 2)
 		anchors.verticalCenter: parent.verticalCenter
@@ -40,7 +47,7 @@ Rectangle {
 			name: "event"
 			fill: 1
 			size: badge.width * 0.55
-			color: Theme.tertiaryFg
+			color: root.tui ? Theme.primary : Theme.tertiaryFg
 		}
 	}
 
@@ -56,13 +63,13 @@ Rectangle {
 			text: root.next ? root.next.title : "No upcoming events"
 			role: "title"
 			font.weight: Font.Bold
-			color: Theme.tertiaryContainerFg
+			color: root.tui ? Theme.primary : Theme.tertiaryContainerFg
 		}
 		Txt {
 			width: parent.width
 			text: root.next ? root.when(root.next) : "Enjoy the quiet"
 			role: "label"
-			color: Theme.tertiaryContainerFg
+			color: root.fg
 			opacity: 0.8
 		}
 	}

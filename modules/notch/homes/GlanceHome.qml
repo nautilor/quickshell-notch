@@ -32,7 +32,9 @@ Item {
 				Layout.fillWidth: true
 				Layout.fillHeight: true
 				radius: Theme.radiusLarge
-				color: Theme.surfaceContainer
+				color: Theme.card
+				border.width: Theme.cardBorder
+				border.color: Theme.outline
 				Column {
 					anchors.centerIn: parent
 					spacing: 0

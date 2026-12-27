@@ -15,10 +15,21 @@ Rectangle {
 
 	implicitHeight: 44
 	radius: Theme.pillRadius(height)
-	color: Theme.surfaceContainerHigh
+	color: Theme.tuiUi ? "transparent" : Theme.surfaceContainerHigh
 	border.width: input.activeFocus ? Theme.focusWidth : Theme.controlBorder
-	border.color: input.activeFocus ? Theme.focusColor : Theme.outlineVariant
+	border.color: input.activeFocus ? (Theme.tuiUi ? Theme.primary : Theme.focusColor) : Theme.outlineVariant
 
+	// terminal look: a shell prompt instead of the leading icon
+	Txt {
+		id: prompt
+		visible: Theme.tuiUi && root.icon === ""
+		text: ">"
+		color: Theme.primary
+		font.family: Theme.monoFamily
+		anchors.left: parent.left
+		anchors.leftMargin: 14
+		anchors.verticalCenter: parent.verticalCenter
+	}
 	Icon {
 		id: leading
 		visible: root.icon !== ""
@@ -32,8 +43,8 @@ Rectangle {
 
 	TextInput {
 		id: input
-		anchors.left: leading.visible ? leading.right : parent.left
-		anchors.leftMargin: leading.visible ? 10 : 16
+		anchors.left: leading.visible ? leading.right : prompt.visible ? prompt.right : parent.left
+		anchors.leftMargin: leading.visible ? 10 : prompt.visible ? 8 : 16
 		anchors.right: parent.right
 		anchors.rightMargin: 16
 		anchors.verticalCenter: parent.verticalCenter

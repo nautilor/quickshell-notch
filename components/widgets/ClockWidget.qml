@@ -13,7 +13,9 @@ Rectangle {
 	property date now: new Date()
 
 	radius: Theme.radiusMedium
-	color: Theme.surfaceContainer
+	color: Theme.card
+	border.width: Theme.cardBorder
+	border.color: Theme.outline
 
 	Timer {
 		interval: root.c.showSeconds ? 1000 : 10000

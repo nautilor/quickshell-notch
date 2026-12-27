@@ -16,7 +16,9 @@ Rectangle {
 	property string output: ""
 
 	radius: Theme.radiusMedium
-	color: Theme.surfaceContainer
+	color: Theme.card
+	border.width: Theme.cardBorder
+	border.color: Theme.outline
 
 	Process {
 		id: proc
