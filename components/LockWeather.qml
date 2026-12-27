@@ -10,17 +10,19 @@ Rectangle {
 	property string style: "card"
 	readonly property bool compact: style === "compact"
 
-	width: compact ? row.implicitWidth + 40 : 300
-	height: compact ? 64 : 150
+	readonly property bool tui: Theme.tuiUi
+
+	width: tui ? 300 : compact ? row.implicitWidth + 40 : 300
+	height: tui ? (compact ? 64 : 120) : compact ? 64 : 150
 	radius: compact ? Theme.pillRadius(height) : Theme.radiusLarge
-	color: Qt.alpha(Theme.surfaceContainer, 0.88)
+	color: tui ? "transparent" : Qt.alpha(Theme.surfaceContainer, 0.88)
 
 	readonly property string tempText: Weather.ready ? Weather.temp + "°" : "--"
 
 	// compact: icon, temperature and condition on one line
 	Row {
 		id: row
-		visible: root.compact
+		visible: root.compact && !root.tui
 		anchors.centerIn: parent
 		spacing: 12
 		Icon {
@@ -47,7 +49,7 @@ Rectangle {
 
 	// card
 	Item {
-		visible: !root.compact
+		visible: !root.compact && !root.tui
 		anchors.fill: parent
 		anchors.margins: 18
 		Icon {
@@ -83,6 +85,32 @@ Rectangle {
 			text: Weather.ready ? (Weather.city !== "" ? Weather.city + " · " : "") + "H " + Weather.max + "° L " + Weather.min + "° · feels " + Weather.feels + "°" : ""
 			role: "label"
 			color: Theme.outlineText
+		}
+	}
+
+	TuiBox {
+		visible: root.tui
+		anchors.fill: parent
+		title: "weather"
+		Column {
+			spacing: 4
+			TuiTxt {
+				text: root.tempText + "  " + (Weather.ready ? Weather.condition.toLowerCase() : (Weather.error !== "" ? Weather.error : "loading..."))
+				font.pixelSize: 20
+				color: Theme.primary
+			}
+			TuiTxt {
+				visible: !root.compact && Weather.ready
+				text: (Weather.city !== "" ? Weather.city.toLowerCase() : "here") + "  h:" + Weather.max + "° l:" + Weather.min + "°"
+				role: "label"
+				color: Theme.surfaceVariantFg
+			}
+			TuiTxt {
+				visible: !root.compact && Weather.ready
+				text: "feels " + Weather.feels + "°"
+				role: "label"
+				color: Theme.surfaceVariantFg
+			}
 		}
 	}
 }

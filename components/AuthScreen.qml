@@ -31,7 +31,9 @@ Item {
 	signal edited(string text)
 	signal submitted
 
-	readonly property bool hasWallpaper: wallpaper !== ""
+	// terminal look: no wallpaper, a vim-style status line at the bottom
+	readonly property bool tui: Theme.tuiUi
+	readonly property bool hasWallpaper: wallpaper !== "" && !tui
 
 	readonly property bool keyboardFocused: kb.activeFocus
 	// shrink the bottom row on small screens
@@ -127,21 +129,22 @@ Item {
 		failures: root.failures
 		waiting: !kb.activeFocus
 		onSubmitted: root.submitted()
+		onCleared: root.edited("")
 	}
 
 	// ---- bottom: battery and session actions ----
 	Row {
 		anchors.horizontalCenter: parent.horizontalCenter
 		anchors.bottom: parent.bottom
-		anchors.bottomMargin: 24
-		visible: root.showPower || Battery.present
+		anchors.bottomMargin: root.tui ? 44 : 24
+		visible: root.tui ? actionSlot.children.length > 0 : root.showPower || Battery.present
 		scale: root.fit
 		transformOrigin: Item.Bottom
 		spacing: 10
 
 		// same shape language as the Btn next to it: height, radius, fill, outline and hard shadow
 		Item {
-			visible: Battery.present
+			visible: Battery.present && !root.tui
 			height: 48
 			width: batRow.implicitWidth + 40
 			Rectangle {
@@ -180,21 +183,21 @@ Item {
 			}
 		}
 		Btn {
-			visible: root.showPower
+			visible: root.showPower && !root.tui
 			icon: "bedtime"
 			label: "Sleep"
 			iconSize: 20
 			onClicked: PowerActions.suspend()
 		}
 		Btn {
-			visible: root.showPower
+			visible: root.showPower && !root.tui
 			icon: "restart_alt"
 			label: "Restart"
 			iconSize: 20
 			onClicked: PowerActions.reboot()
 		}
 		Btn {
-			visible: root.showPower
+			visible: root.showPower && !root.tui
 			icon: "power_settings_new"
 			label: "Power off"
 			iconSize: 20
@@ -204,6 +207,81 @@ Item {
 		Row {
 			id: actionSlot
 			visible: children.length > 0
+		}
+	}
+
+	// ---- terminal look: status line ----
+	Rectangle {
+		id: statusLine
+		visible: root.tui
+		anchors.left: parent.left
+		anchors.right: parent.right
+		anchors.bottom: parent.bottom
+		height: 28
+		color: Theme.surfaceContainer
+
+		Rectangle {
+			anchors.left: parent.left
+			anchors.right: parent.right
+			height: 1
+			color: Theme.outlineVariant
+		}
+		Rectangle {
+			id: modeTag
+			anchors.left: parent.left
+			anchors.top: parent.top
+			anchors.bottom: parent.bottom
+			width: modeTxt.implicitWidth + 24
+			color: root.error !== "" ? Theme.error : Theme.primary
+			TuiTxt {
+				id: modeTxt
+				anchors.centerIn: parent
+				text: root.busy ? "CHECKING" : root.error !== "" ? "DENIED" : "LOCKED"
+				font.weight: Font.Bold
+				color: root.error !== "" ? Theme.errorFg : Theme.primaryFg
+			}
+		}
+		TuiTxt {
+			anchors.left: modeTag.right
+			anchors.leftMargin: 12
+			anchors.verticalCenter: parent.verticalCenter
+			text: root.name
+			role: "label"
+			color: Theme.surfaceVariantFg
+		}
+		Row {
+			anchors.right: parent.right
+			anchors.rightMargin: 12
+			anchors.verticalCenter: parent.verticalCenter
+			spacing: 16
+			TuiTxt {
+				visible: Battery.present
+				text: "bat " + Battery.percent + "%"
+				role: "label"
+				color: Battery.color
+			}
+			Repeater {
+				model: root.showPower ? [
+					{ t: "sleep", f: () => PowerActions.suspend(), c: false },
+					{ t: "restart", f: () => PowerActions.reboot(), c: false },
+					{ t: "poweroff", f: () => PowerActions.poweroff(), c: true }
+				] : []
+				TuiTxt {
+					id: act
+					required property var modelData
+					text: "[" + modelData.t + "]"
+					role: "label"
+					color: am.containsMouse ? (modelData.c ? Theme.error : Theme.primary) : Theme.surfaceVariantFg
+					MouseArea {
+						id: am
+						anchors.fill: parent
+						anchors.margins: -4
+						hoverEnabled: true
+						cursorShape: Qt.PointingHandCursor
+						onClicked: act.modelData.f()
+					}
+				}
+			}
 		}
 	}
 }

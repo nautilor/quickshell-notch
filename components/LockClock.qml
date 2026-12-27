@@ -26,8 +26,9 @@ Item {
 	readonly property string hh: Qt.formatTime(clock.date, Settings.use24h ? "HH" : "h")
 	readonly property string mm: Qt.formatTime(clock.date, "mm")
 	// terminal look: the monospace font, no rounded variable axes, an ISO-style date
-	readonly property bool mono: Settings.monoFont || Settings.tuiUi
-	readonly property string dateText: mono ? Qt.formatDate(clock.date, "yyyy-MM-dd  dddd").toLowerCase() : Qt.formatDate(clock.date, "dddd, d MMMM")
+	readonly property bool tui: Theme.tuiUi
+	readonly property bool mono: Settings.monoFont || tui
+	readonly property string dateText: tui ? "$ date  # " + Qt.formatDate(clock.date, "yyyy-MM-dd ddd").toLowerCase() : mono ? Qt.formatDate(clock.date, "yyyy-MM-dd  dddd").toLowerCase() : Qt.formatDate(clock.date, "dddd, d MMMM")
 	readonly property string family: mono ? Theme.monoFamily : clockFont.status === FontLoader.Ready ? clockFont.name : Theme.font
 	function axes(w, rond) {
 		return mono ? ({}) : ({ "wght": w, "ROND": rond, "wdth": 100, "opsz": 72 });
@@ -72,6 +73,7 @@ Item {
 				visible: root.showDate
 				anchors.horizontalCenter: parent.horizontalCenter
 				text: root.dateText
+				font.family: root.mono ? Theme.monoFamily : Theme.font
 				font.pixelSize: 24
 				color: Theme.primaryContainerFg
 			}
@@ -170,7 +172,9 @@ Item {
 				width: 240
 				height: 240
 				radius: Settings.squareCorners ? 0 : 120
-				color: Qt.alpha(Theme.surfaceContainer, 0.88)
+				color: root.tui ? "transparent" : Qt.alpha(Theme.surfaceContainer, 0.88)
+				border.width: root.tui ? 1 : 0
+				border.color: Theme.outline
 				anchors.horizontalCenter: parent.horizontalCenter
 				readonly property real hourAngle: ((clock.date.getHours() % 12) + clock.date.getMinutes() / 60) * 30
 				readonly property real minuteAngle: clock.date.getMinutes() * 6

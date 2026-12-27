@@ -21,15 +21,18 @@ Item {
 	default property alias extra: extraSlot.data
 
 	signal submitted
+	signal cleared
 
 	readonly property bool hasAvatar: avatar !== ""
 	readonly property bool isCard: style === "card"
 	readonly property bool isPill: style === "pill"
 	readonly property bool isMinimal: style === "minimal"
 	readonly property real pad: isCard ? 24 : 0
+	// terminal look: one boxed login prompt, whatever the style
+	readonly property bool tui: Theme.tuiUi
 
-	width: isCard ? 400 : isPill ? 380 : 340
-	height: col.implicitHeight + pad * 2
+	width: tui ? 440 : isCard ? 400 : isPill ? 380 : 340
+	height: tui ? tuiBox.height : col.implicitHeight + pad * 2
 
 	property real shake: 0
 	transform: Translate {
@@ -47,13 +50,14 @@ Item {
 
 	Rectangle {
 		anchors.fill: parent
-		visible: root.isCard
+		visible: root.isCard && !root.tui
 		radius: Theme.radiusLarge + 8
 		color: Qt.alpha(Theme.surfaceContainer, 0.88)
 	}
 
 	Column {
 		id: col
+		visible: !root.tui
 		x: root.pad
 		y: root.pad
 		width: root.width - root.pad * 2
@@ -207,8 +211,128 @@ Item {
 
 		Column {
 			id: extraSlot
+			parent: root.tui ? tuiCol : col
 			anchors.horizontalCenter: parent.horizontalCenter
 			spacing: 10
+		}
+	}
+
+	// ---- terminal look ----
+	TuiBox {
+		id: tuiBox
+		visible: root.tui
+		width: root.width
+		height: tuiCol.implicitHeight + pad * 2 + titleH / 2
+		title: "login"
+		accent: root.error !== "" ? Theme.error : Theme.outline
+
+		Column {
+			id: tuiCol
+			width: parent.width
+			spacing: 6
+
+			Row {
+				spacing: 0
+				TuiTxt {
+					text: "user".padEnd(10)
+					color: Theme.surfaceVariantFg
+				}
+				TuiTxt {
+					text: root.name
+					color: Theme.surfaceFg
+				}
+			}
+			Row {
+				spacing: 0
+				TuiTxt {
+					text: "password".padEnd(10)
+					color: Theme.surfaceVariantFg
+				}
+				TuiTxt {
+					visible: !root.busy
+					text: "*".repeat(Math.min(root.buffer.length, 24))
+					color: Theme.primary
+				}
+				// block cursor
+				Rectangle {
+					visible: !root.busy
+					width: 10
+					height: 18
+					color: Theme.primary
+					anchors.verticalCenter: parent.verticalCenter
+					opacity: 1
+					SequentialAnimation on opacity {
+						running: root.visible && !root.busy && !Settings.reduceMotion
+						loops: Animation.Infinite
+						PropertyAction { value: 1 }
+						PauseAnimation { duration: 530 }
+						PropertyAction { value: 0 }
+						PauseAnimation { duration: 530 }
+					}
+				}
+				TuiTxt {
+					id: spin
+					visible: root.busy
+					property int n: 0
+					text: "checking " + "|/-\\".charAt(n % 4)
+					color: Theme.primary
+					Timer {
+						interval: 120
+						repeat: true
+						running: root.busy
+						onTriggered: spin.n++
+					}
+				}
+			}
+
+			Item {
+				width: 1
+				height: 4
+			}
+			Rectangle {
+				width: parent.width
+				height: 1
+				color: Theme.outlineVariant
+			}
+
+			TuiTxt {
+				visible: root.error !== ""
+				width: parent.width
+				text: "! " + root.error + (root.failures > 1 ? "  (" + root.failures + " failed)" : "")
+				color: Theme.error
+				wrapMode: Text.WordWrap
+			}
+			TuiTxt {
+				visible: root.error === "" && root.waiting
+				width: parent.width
+				text: "-- waiting for keyboard focus, click or move the mouse"
+				color: Theme.surfaceVariantFg
+				role: "label"
+				wrapMode: Text.WordWrap
+			}
+
+			Row {
+				spacing: 18
+				Repeater {
+					model: [
+						{ k: "enter", t: "unlock", go: true },
+						{ k: "esc", t: "clear", go: false }
+					]
+					TuiTxt {
+						required property var modelData
+						text: "[" + modelData.k + "] " + modelData.t
+						role: "label"
+						color: ma.containsMouse ? Theme.primary : Theme.surfaceVariantFg
+						MouseArea {
+							id: ma
+							anchors.fill: parent
+							hoverEnabled: true
+							cursorShape: Qt.PointingHandCursor
+							onClicked: parent.modelData.go ? root.submitted() : root.cleared()
+						}
+					}
+				}
+			}
 		}
 	}
 }

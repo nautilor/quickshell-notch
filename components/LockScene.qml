@@ -29,6 +29,7 @@ Item {
 	signal moved(string id, real x, real y)
 	signal picked(string id)
 	signal submitted
+	signal cleared
 
 	readonly property real cellW: width / LockLayout.cols
 	readonly property real cellH: height / LockLayout.rows
@@ -160,6 +161,7 @@ Item {
 			failures: root.failures
 			waiting: root.waiting
 			onSubmitted: root.submitted()
+			onCleared: root.cleared()
 		}
 	}
 }
