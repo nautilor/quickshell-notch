@@ -49,6 +49,7 @@ Item {
 
 	// remaining track
 	Rectangle {
+		visible: !Theme.tuiUi
 		x: root.knob ? root.handleX : root.handleX + root.handleW / 2 + root.handleGap
 		width: Math.max(0, root.width - x)
 		height: root.lineWidth
@@ -60,6 +61,7 @@ Item {
 	// played wave
 	Canvas {
 		id: wave
+		visible: !Theme.tuiUi
 		anchors.fill: parent
 		renderTarget: Canvas.Image
 		onPaint: {
@@ -108,7 +110,7 @@ Item {
 
 	// handle
 	Rectangle {
-		visible: root.knob && Theme.knobShadow
+		visible: root.knob && Theme.knobShadow && !Theme.tuiUi
 		x: root.handleX - width / 2
 		y: parent.height / 2 - height / 2 + 1.5
 		width: root.handleW
@@ -117,6 +119,7 @@ Item {
 		color: Qt.rgba(0, 0, 0, 0.35)
 	}
 	Rectangle {
+		visible: !Theme.tuiUi
 		x: root.handleX - width / 2
 		width: root.handleW
 		height: root.knob ? root.handleW : root.pressed ? 22 : 20
@@ -135,6 +138,25 @@ Item {
 				duration: Theme.durShort
 			}
 		}
+	}
+
+	// terminal look: [████░░░░]
+	TextMetrics {
+		id: cell
+		font.family: Theme.font
+		font.pixelSize: Theme.textBody
+		text: "█"
+	}
+	Text {
+		visible: Theme.tuiUi
+		anchors.verticalCenter: parent.verticalCenter
+		readonly property int cells: Math.max(4, Math.floor(root.width / Math.max(1, cell.advanceWidth)) - 2)
+		readonly property int filled: Math.round(root.clamped * cells)
+		textFormat: Text.StyledText
+		font.family: Theme.font
+		font.pixelSize: Theme.textBody
+		color: Theme.outline
+		text: "[<font color='" + Theme.primary + "'>" + "█".repeat(filled) + "</font>" + "░".repeat(cells - filled) + "]"
 	}
 
 	MouseArea {

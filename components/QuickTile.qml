@@ -51,7 +51,9 @@ Item {
 	Rectangle {
 		id: bg
 		anchors.fill: parent
-		color: root.toggled ? Theme.primaryContainer : Theme.surfaceContainerHigh
+		color: root.toggled ? Theme.primaryContainer : Theme.tuiUi ? "transparent" : Theme.surfaceContainerHigh
+		border.width: Theme.tuiUi ? 1 : 0
+		border.color: Theme.outline
 		radius: mouse.pressed ? Theme.radiusSmall : root.toggled ? Theme.radiusMedium + 4 : Theme.pillRadius(height)
 		Behavior on color {
 			ColorAnimation {

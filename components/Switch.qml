@@ -9,8 +9,8 @@ Item {
 	property bool checked: false
 	signal toggled(bool value)
 
-	implicitWidth: Theme.switchW
-	implicitHeight: Theme.switchH
+	implicitWidth: Theme.tuiUi ? tuiLabel.implicitWidth : Theme.switchW
+	implicitHeight: Theme.tuiUi ? 24 : Theme.switchH
 
 	opacity: enabled ? 1 : 0.38
 	activeFocusOnTab: true
@@ -31,7 +31,19 @@ Item {
 		visible: root.activeFocus
 	}
 
+	// terminal look: [x] / [ ]
+	Txt {
+		id: tuiLabel
+		visible: Theme.tuiUi
+		anchors.centerIn: parent
+		text: root.checked ? "[x]" : "[ ]"
+		color: root.checked ? Theme.primary : Theme.surfaceVariantFg
+		font.weight: Font.Bold
+		elide: Text.ElideNone
+	}
+
 	Rectangle {
+		visible: !Theme.tuiUi
 		anchors.fill: parent
 		radius: Theme.pillRadius(height)
 		color: root.checked ? Theme.primary : Theme.switchHollow ? "transparent" : Theme.surfaceContainerHighest
@@ -45,7 +57,7 @@ Item {
 	}
 
 	Rectangle {
-		visible: Theme.knobShadow
+		visible: Theme.knobShadow && !Theme.tuiUi
 		x: thumb.x
 		y: thumb.y + 1.5
 		width: thumb.width
@@ -56,6 +68,7 @@ Item {
 
 	Rectangle {
 		id: thumb
+		visible: !Theme.tuiUi
 		readonly property real small: Theme.fancySwitch ? 18 : root.height - 2 * Theme.switchInset
 		readonly property real big: Theme.fancySwitch ? root.height - 8 : small
 		property real size: root.checked ? big : small

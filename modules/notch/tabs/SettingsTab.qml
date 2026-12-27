@@ -422,15 +422,16 @@ Item {
 				}
 				SettingRow {
 					title: "Terminal look"
-					subtitle: "One switch for the TUI style: square corners, monospace font, text icons, bracketed workspaces, a bar rule, no motion"
+					subtitle: "One switch for the TUI style: square corners, monospace font, text icons, terminal bar and panels, no motion"
 					Switch {
-						readonly property bool all: Settings.squareCorners && Settings.monoFont && Settings.textIcons && Settings.tuiBar && Settings.reduceMotion
+						readonly property bool all: Settings.squareCorners && Settings.monoFont && Settings.textIcons && Settings.tuiBar && Settings.tuiUi && Settings.reduceMotion
 						checked: all
 						onToggled: v => {
 							Settings.squareCorners = v;
 							Settings.monoFont = v;
 							Settings.textIcons = v;
 							Settings.tuiBar = v;
+							Settings.tuiUi = v;
 							Settings.reduceMotion = v;
 						}
 					}
@@ -469,6 +470,14 @@ Item {
 					Switch {
 						checked: Settings.textIcons
 						onToggled: v => Settings.textIcons = v
+					}
+				}
+				SettingRow {
+					title: "Terminal panels"
+					subtitle: "Inverted-block selection, [x] switches, [████░░] sliders, boxed tiles, upper-case titles"
+					Switch {
+						checked: Settings.tuiUi
+						onToggled: v => Settings.tuiUi = v
 					}
 				}
 				SettingRow {

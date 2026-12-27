@@ -24,6 +24,7 @@ Singleton {
 	property alias monoFontFamily: adapter.monoFontFamily
 	property alias textIcons: adapter.textIcons
 	property alias tuiBar: adapter.tuiBar
+	property alias tuiUi: adapter.tuiUi
 	property alias builtinLock: adapter.builtinLock
 	property alias lockPam: adapter.lockPam
 	property alias lockPamDir: adapter.lockPamDir
@@ -216,6 +217,8 @@ Singleton {
 			property bool textIcons: false
 			// terminal-style bar: [bracketed] active workspace, no workspace pills, a rule along the bar's inner edge
 			property bool tuiBar: false
+			// terminal-style panels: inverted-block selection, [x] switches, text slider bars, boxed tiles, upper-case titles
+			property bool tuiUi: false
 			// built-in lock screen: used by the Power tab and `notch lock`
 			property bool builtinLock: true
 			// PAM service used to check the password (must exist in /etc/pam.d)

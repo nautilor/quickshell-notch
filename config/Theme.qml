@@ -10,6 +10,8 @@ Singleton {
 	id: root
 
 	readonly property real h: Settings.hue
+	// terminal look for panels: selection is an inverted block, borders are 1px lines
+	readonly property bool tuiUi: Settings.tuiUi
 	readonly property var st: UiStyles.current
 	// colour scheme / wallpaper colours win, then the style's own palette, else the hue-derived tonal palette
 	readonly property var pal: Colorschemes.palette ?? UiStyles.palette
@@ -34,8 +36,8 @@ Singleton {
 
 	readonly property color primary: pal ? pal.primary : tone(0.55, 0.76)
 	readonly property color primaryFg: pal ? pal.primaryFg : tone(0.65, 0.14)
-	readonly property color primaryContainer: pal ? pal.primaryContainer : tone(0.45, 0.26)
-	readonly property color primaryContainerFg: pal ? pal.primaryContainerFg : tone(0.65, 0.88)
+	readonly property color primaryContainer: tuiUi ? primary : pal ? pal.primaryContainer : tone(0.45, 0.26)
+	readonly property color primaryContainerFg: tuiUi ? primaryFg : pal ? pal.primaryContainerFg : tone(0.65, 0.88)
 
 	readonly property color secondaryContainer: pal ? pal.secondaryContainer : tone(0.22, 0.28, 0.02)
 	readonly property color secondaryContainerFg: pal ? pal.secondaryContainerFg : tone(0.35, 0.88, 0.02)
@@ -60,7 +62,7 @@ Singleton {
 	readonly property color glassStroke: Qt.rgba(1, 1, 1, 0.28)
 	readonly property color outlineText: pal ? (pal.outlineText ?? Qt.alpha(pal.surfaceVariantFg, 0.8)) : tone(0.08, 0.62)
 	readonly property color outline: pal ? pal.outline : tone(0.08, 0.48)
-	readonly property color outlineVariant: pal ? pal.outlineVariant : tone(0.1, 0.25)
+	readonly property color outlineVariant: tuiUi ? outline : pal ? pal.outlineVariant : tone(0.1, 0.25)
 
 	// type
 	// JetBrainsMono Nerd Font (proportional variant) for text and for the Material Design Icons glyphs
@@ -93,8 +95,8 @@ Singleton {
 	// connected button groups: big radius on the outer edge, small on the inner edges
 	readonly property int radiusInner: st.shape > 0 && !Settings.squareCorners ? Math.max(3, r(8)) : 0
 	// outline width of controls
-	readonly property int controlBorder: st.border
-	readonly property real pressScale: st.press
+	readonly property int controlBorder: tuiUi ? 1 : st.border
+	readonly property real pressScale: tuiUi ? 1 : st.press
 	// keyboard focus ring: width and opacity of the accent outline
 	readonly property int focusWidth: st.focusW ?? 2
 	readonly property color focusColor: st.focusC ?? Qt.alpha(primary, st.focusA ?? 1)

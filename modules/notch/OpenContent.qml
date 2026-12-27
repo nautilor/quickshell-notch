@@ -34,7 +34,9 @@ Item {
 		width: tabBar.width + 8
 		height: tabBar.height + 8
 		radius: Theme.pillRadius(height)
-		color: Theme.surfaceContainer
+		color: Theme.tuiUi ? "transparent" : Theme.surfaceContainer
+		border.width: Theme.tuiUi ? 1 : 0
+		border.color: Theme.outline
 	}
 
 	Row {

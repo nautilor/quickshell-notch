@@ -26,7 +26,7 @@ Text {
 		"apps": "apps", "balance": "bal", "bedtime": "zzz", "bluetooth": "bt", "bluetooth_disabled": "bt:off",
 		"bolt": "pwr", "brightness_5": "br-", "brightness_7": "br+", "calendar_month": "cal", "coffee": "caf",
 		"content_paste": "paste", "eco": "eco", "event": "evt", "event_busy": "busy", "home": "home", "image": "img",
-		"lock": "lock", "login": "in", "logout": "out", "mic": "mic", "mic_off": "mic:off", "music_note": "mus",
+		"lock": "lock", "login": "in", "logout": "out", "mic": "mic", "mic_off": "mic", "music_note": "mus",
 		"music_off": "mus:off", "notes": "note", "notifications": "ntf", "notifications_active": "ntf!",
 		"notifications_off": "dnd", "notifications_paused": "dnd", "pause": "||", "play_arrow": ">",
 		"power_settings_new": "pwr", "push_pin": "pin", "refresh": "rfr", "restart_alt": "rst", "search": "find",
