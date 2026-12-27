@@ -17,6 +17,10 @@ Rectangle {
 		return fgHover ? Qt.alpha(c, Theme.hoverAlpha) : c;
 	}
 	property real padding: 12
+	// per-item text style (see BarLayout.styleFields); items read bold in their own labels
+	readonly property bool bold: !!(cfg && cfg.bold)
+	readonly property bool bracket: !!(cfg && cfg.bracket)
+	readonly property real edge: BarLayout.padOf(cfg) >= 0 ? BarLayout.padOf(cfg) : Settings.barFlush ? 0 : tight ? Math.round(padding * 0.4) : padding
 	property bool hoverable: false
 	property bool hovered: false
 	property color fill: Theme.surfaceContainerHigh
@@ -24,7 +28,7 @@ Rectangle {
 	implicitHeight: 32
 	// no visible background: hug the content
 	readonly property bool tight: !Settings.barPills && !customBg
-	implicitWidth: holder.childrenRect.width + (tight ? Math.round(padding * 0.4) : padding) * 2
+	implicitWidth: holder.childrenRect.width + edge * 2 + (bracket ? lb.implicitWidth + rb.implicitWidth : 0)
 	radius: Theme.pillRadius(height)
 	border.width: Settings.barPills && !customBg ? Theme.controlBorder : 0
 	border.color: Theme.outlineVariant
@@ -33,6 +37,27 @@ Rectangle {
 		ColorAnimation {
 			duration: Theme.durShort
 		}
+	}
+
+	Txt {
+		id: lb
+		visible: root.bracket
+		text: "["
+		font.weight: root.bold ? Font.Bold : Font.DemiBold
+		color: root.fgOr(Theme.surfaceVariantFg)
+		elide: Text.ElideNone
+		anchors.right: holder.left
+		anchors.verticalCenter: parent.verticalCenter
+	}
+	Txt {
+		id: rb
+		visible: root.bracket
+		text: "]"
+		font.weight: root.bold ? Font.Bold : Font.DemiBold
+		color: root.fgOr(Theme.surfaceVariantFg)
+		elide: Text.ElideNone
+		anchors.left: holder.right
+		anchors.verticalCenter: parent.verticalCenter
 	}
 
 	Item {

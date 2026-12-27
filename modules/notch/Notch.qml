@@ -286,7 +286,7 @@ PanelWindow {
 
 			BarContent {
 				anchors.centerIn: parent
-				width: (win.barVertical ? barStage.height : barStage.width) - 32
+				width: (win.barVertical ? barStage.height : barStage.width) - (Settings.barFlush ? 0 : 32)
 				height: barStage.thick
 				rotation: win.barEdge === "left" ? -90 : win.barEdge === "right" ? 90 : 0
 			}

@@ -25,7 +25,7 @@ BarCapsule {
 			visible: root.c.showPercent
 			text: Battery.percent + "%"
 			role: "body"
-			font.weight: Font.DemiBold
+			font.weight: root.bold ? Font.Bold : Font.DemiBold
 			color: root.fgOr(Battery.color)
 			elide: Text.ElideNone
 			anchors.verticalCenter: parent.verticalCenter

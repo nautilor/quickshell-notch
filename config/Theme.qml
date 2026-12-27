@@ -27,7 +27,8 @@ Singleton {
 
 	// surfaces (the notch itself stays near-black so it merges with the screen edge); colour schemes give it a darker
 	// shade of their background (shell), which keeps it apart from apps that use the background through Matugen
-	readonly property color notchSolid: pal ? (pal.shell ?? (Colorschemes.palette ? Colorschemes.mix(pal.notch, Qt.color("#000000"), Settings.shellDarkness) : pal.notch)) : tone(0.12, 0.035)
+	readonly property color notchBase: pal ? (pal.shell ?? (Colorschemes.palette ? Colorschemes.mix(pal.notch, Qt.color("#000000"), Settings.shellDarkness) : pal.notch)) : tone(0.12, 0.035)
+	readonly property color notchSolid: Settings.shellLightness > 0 && Colorschemes.palette ? Colorschemes.mix(notchBase, Qt.color("#ffffff"), Settings.shellLightness) : notchBase
 	readonly property color notch: Qt.alpha(notchSolid, opacity)
 	readonly property color surfaceContainerLow: Qt.alpha(pal ? pal.surfaceContainerLow : tone(0.18, 0.095), cardOpacity)
 	readonly property color surfaceContainer: Qt.alpha(pal ? pal.surfaceContainer : tone(0.19, 0.135), cardOpacity)

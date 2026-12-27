@@ -10,7 +10,7 @@ Rectangle {
 	readonly property string workspace: Compositor.focusedWorkspaceLabel
 
 	readonly property bool tight: !Settings.barPills && !c.bg
-	width: tight ? Math.max(20, wsText.implicitWidth + 8) : Math.max(32, wsText.implicitWidth + 18)
+	width: BarLayout.padOf(c) >= 0 ? wsText.implicitWidth + BarLayout.padOf(c) * 2 : Settings.barFlush ? wsText.implicitWidth : tight ? Math.max(20, wsText.implicitWidth + 8) : Math.max(32, wsText.implicitWidth + 18)
 	height: 32
 	radius: Theme.radiusSmall
 	readonly property var c: BarLayout.resolve("workspace", cfg)
@@ -19,7 +19,7 @@ Rectangle {
 	Txt {
 		id: wsText
 		anchors.centerIn: parent
-		text: chip.workspace
+		text: chip.c.bracket ? "[" + chip.workspace + "]" : chip.workspace
 		color: BarLayout.role(chip.c.fg, Settings.barPills ? Theme.primaryContainerFg : Theme.surfaceFg)
 		role: "body"
 		font.weight: Font.Bold

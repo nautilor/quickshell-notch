@@ -365,6 +365,40 @@ Item {
 						checked: !!row.current
 						onToggled: v => BarLayout.setConfig(root.selZone, root.selIdx, row.field.key, v)
 					}
+					Row {
+						visible: row.field.kind === "number"
+						spacing: 6
+						Btn {
+							label: "Auto"
+							compact: true
+							toggleable: true
+							toggled: row.current === undefined || row.current < 0
+							onClicked: BarLayout.setConfig(root.selZone, root.selIdx, row.field.key, -1)
+						}
+						Btn {
+							icon: "remove"
+							tooltip: "Less"
+							compact: true
+							iconSize: 18
+							onClicked: BarLayout.setConfig(root.selZone, root.selIdx, row.field.key, Math.max(row.field.min, (row.current ?? -1) < 0 ? 0 : row.current - 1))
+						}
+						Txt {
+							width: 36
+							height: 34
+							horizontalAlignment: Text.AlignHCenter
+							verticalAlignment: Text.AlignVCenter
+							text: (row.current ?? -1) < 0 ? "-" : row.current
+							font.weight: Font.Bold
+							elide: Text.ElideNone
+						}
+						Btn {
+							icon: "add"
+							tooltip: "More"
+							compact: true
+							iconSize: 18
+							onClicked: BarLayout.setConfig(root.selZone, root.selIdx, row.field.key, Math.min(row.field.max, (row.current ?? -1) < 0 ? 1 : row.current + 1))
+						}
+					}
 					Flow {
 						visible: row.field.kind === "choice"
 						Layout.maximumWidth: 320

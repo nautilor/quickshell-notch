@@ -17,7 +17,7 @@ Rectangle {
 	readonly property bool shown: Notifs.count > 0 || c.alwaysShow
 	visible: shown
 	readonly property bool tight: !Settings.barPills && !c.bg
-	implicitWidth: tight ? Math.max(22, countRow.implicitWidth + (Notifs.count > 0 ? 6 : 4)) : Notifs.count > 0 ? Math.max(32, countRow.implicitWidth + 20) : 32
+	implicitWidth: BarLayout.padOf(c) >= 0 ? countRow.implicitWidth + BarLayout.padOf(c) * 2 : Settings.barFlush ? countRow.implicitWidth : tight ? Math.max(22, countRow.implicitWidth + (Notifs.count > 0 ? 6 : 4)) : Notifs.count > 0 ? Math.max(32, countRow.implicitWidth + 20) : 32
 	implicitHeight: 32
 	width: implicitWidth
 	height: implicitHeight
@@ -40,6 +40,14 @@ Rectangle {
 		id: countRow
 		anchors.centerIn: parent
 		spacing: 4
+		Txt {
+			visible: !!root.c.bracket
+			text: "["
+			font.weight: root.c.bold ? Font.Bold : Font.DemiBold
+			elide: Text.ElideNone
+			color: root.fgUnread
+			anchors.verticalCenter: parent.verticalCenter
+		}
 		Icon {
 			name: Notifs.count > 0 ? "notifications_active" : "notifications"
 			size: 18
@@ -52,6 +60,14 @@ Rectangle {
 			text: Notifs.count
 			role: "body"
 			font.weight: Font.Bold
+			color: root.fgUnread
+			anchors.verticalCenter: parent.verticalCenter
+		}
+		Txt {
+			visible: !!root.c.bracket
+			text: "]"
+			font.weight: root.c.bold ? Font.Bold : Font.DemiBold
+			elide: Text.ElideNone
 			color: root.fgUnread
 			anchors.verticalCenter: parent.verticalCenter
 		}

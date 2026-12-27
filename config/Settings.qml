@@ -18,6 +18,7 @@ Singleton {
 	property alias schemeAccent: adapter.schemeAccent
 	property alias surfaceOpacity: adapter.surfaceOpacity
 	property alias shellDarkness: adapter.shellDarkness
+	property alias shellLightness: adapter.shellLightness
 	property alias reduceMotion: adapter.reduceMotion
 	property alias squareCorners: adapter.squareCorners
 	property alias monoFont: adapter.monoFont
@@ -48,6 +49,7 @@ Singleton {
 	property alias barHeight: adapter.barHeight
 	property alias barPills: adapter.barPills
 	property alias barGap: adapter.barGap
+	property alias barFlush: adapter.barFlush
 	// gap between full bar items in pixels (auto: 8 with pills, 2 without)
 	readonly property int barGapEff: barGap >= 0 ? barGap : barPills ? 8 : 2
 	property alias notifTimeout: adapter.notifTimeout
@@ -214,6 +216,8 @@ Singleton {
 			property real surfaceOpacity: 1.0
 			// 0 - 0.9: how far the bar and notch fill of a colour scheme is darkened toward black, so they stand out from apps using the scheme's background
 			property real shellDarkness: 0.5
+			// 0 - 0.9: after darkening, how far the shell fill is lightened toward white (light bars, status-line looks)
+			property real shellLightness: 0.0
 			// no springs, overshoot or fades: state changes are instant
 			property bool reduceMotion: false
 			// square off every border radius (notch, bar, dock, controls)
@@ -263,6 +267,8 @@ Singleton {
 			property bool barPills: true
 			// gap between full bar items in pixels; -1 = automatic
 			property int barGap: -1
+			// no padding: bar items hug their content and the bar runs edge to edge, like a terminal status line
+			property bool barFlush: false
 			property int notifTimeout: 5000
 			property string screenName: ""
 			property bool allScreens: false

@@ -89,12 +89,25 @@ Singleton {
 			fg: { key: "fg", label: "Foreground", kind: "color", roles: fgRoles }
 		})
 
-	// schema shown in the editor: the type's own fields plus its colour fields
+	// text styling every item with text can have: bold, and wrapped in [ ] like the lock screen status line
+	readonly property var styleFields: [
+		{ key: "bold", label: "Bold text", kind: "bool", def: false },
+		{ key: "bracket", label: "Wrap in [ ]", kind: "bool", def: false }
+	]
+	// item types without text to style
+	readonly property var unstyled: ["visualizer", "tray"]
+	// inner padding on each side in px; unset = automatic (Settings.barFlush, item style)
+	readonly property var padField: ({ key: "pad", label: "Inner padding", kind: "number", min: 0, max: 40 })
+	function padOf(cfg) {
+		return cfg && cfg.pad !== undefined && cfg.pad >= 0 ? cfg.pad : -1;
+	}
+
+	// schema shown in the editor: the type's own fields, its text style and its colour fields
 	function fieldsOf(type) {
 		const t = types[type];
 		if (!t)
 			return [];
-		return t.schema.concat((t.colors || ["bg", "fg"]).map(k => colorFields[k]));
+		return t.schema.concat(unstyled.indexOf(type) >= 0 ? [] : styleFields, type === "visualizer" ? [] : [padField], (t.colors || ["bg", "fg"]).map(k => colorFields[k]));
 	}
 
 	// colour of a stored role name, or fallback when unset

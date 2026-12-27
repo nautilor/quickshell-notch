@@ -413,6 +413,16 @@ Item {
 					}
 				}
 				SettingRow {
+					title: "Shell lightness"
+					subtitle: Math.round(Settings.shellLightness * 100) + "% · lightens the bar and notch toward white, after the darkness above"
+					WavySlider {
+						Layout.preferredWidth: 180
+						wavy: false
+						value: Settings.shellLightness / 0.9
+						onMoved: v => Settings.shellLightness = Math.round(v * 0.9 * 20) / 20
+					}
+				}
+				SettingRow {
 					title: "Reduce motion"
 					subtitle: "No bounce or fades, changes are instant"
 					Switch {
@@ -1218,6 +1228,28 @@ Item {
 					Switch {
 						checked: Settings.barPills
 						onToggled: v => Settings.barPills = v
+					}
+				}
+				SettingRow {
+					title: "No padding"
+					subtitle: "Items hug their content and the bar runs edge to edge, like a terminal status line"
+					Switch {
+						checked: Settings.barFlush
+						onToggled: v => Settings.barFlush = v
+					}
+				}
+				SettingRow {
+					title: "Status line preset"
+					subtitle: "No item backgrounds, no padding, 16 px gap, 28 px tall. Then bracket or bold items below, and give one a colour for a mode tag"
+					Btn {
+						label: "Apply"
+						compact: true
+						onClicked: {
+							Settings.barPills = false;
+							Settings.barFlush = true;
+							Settings.barGap = 16;
+							Settings.barHeight = 28;
+						}
 					}
 				}
 				SettingRow {

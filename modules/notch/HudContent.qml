@@ -69,7 +69,7 @@ Item {
 		TuiTxt {
 			visible: Hud.value >= 0 && Theme.tuiUi
 			readonly property int cells: 16
-			readonly property int filled: Math.round(Math.min(1, Hud.value) * cells)
+			readonly property int filled: Math.round(Math.max(0, Math.min(1, Hud.value)) * cells)
 			text: "[" + "#".repeat(filled) + "-".repeat(cells - filled) + "]"
 			color: Hud.warn ? Theme.error : Theme.primary
 			anchors.verticalCenter: parent.verticalCenter

@@ -22,10 +22,14 @@ Rectangle {
 	// anything else that is not a Material symbol name is drawn as text (emoji, Nerd Font glyph, a letter, ...)
 	readonly property bool isText: icon !== "" && !isImage && Glyphs.get(icon) === ""
 
+	// per-item text style (see BarLayout.styleFields)
+	readonly property bool bold: !!(cfg && cfg.bold)
+	readonly property bool bracket: !!(cfg && cfg.bracket)
+
 	implicitHeight: 32
 	// no visible background: hug the content
 	readonly property bool tight: !Settings.barPills && !(cfg && cfg.bg)
-	implicitWidth: tight ? Math.max(22, row.implicitWidth + (label !== "" ? 10 : 4)) : Math.max(32, row.implicitWidth + (label !== "" ? 24 : 14))
+	implicitWidth: BarLayout.padOf(cfg) >= 0 ? row.implicitWidth + BarLayout.padOf(cfg) * 2 : Settings.barFlush ? row.implicitWidth : tight ? Math.max(22, row.implicitWidth + (label !== "" ? 10 : 4)) : Math.max(32, row.implicitWidth + (label !== "" ? 24 : 14))
 	radius: mouse.pressed ? Theme.radiusInner : active ? Theme.r(12) : Theme.pillRadius(height)
 	color: active ? Theme.primaryContainer : mouse.containsMouse && !bgOff ? Theme.surfaceContainerHighest : bgIdle
 	Behavior on radius {
@@ -44,7 +48,15 @@ Rectangle {
 	Row {
 		id: row
 		anchors.centerIn: parent
-		spacing: 6
+		spacing: root.bracket ? 4 : 6
+		Txt {
+			visible: root.bracket
+			text: "["
+			font.weight: root.bold ? Font.Bold : Font.DemiBold
+			elide: Text.ElideNone
+			color: root.active ? Theme.primaryContainerFg : root.fgIdle
+			anchors.verticalCenter: parent.verticalCenter
+		}
 		Image {
 			visible: root.isImage
 			width: 18
@@ -77,7 +89,15 @@ Rectangle {
 			visible: root.label !== ""
 			text: root.label
 			role: "body"
-			font.weight: Font.DemiBold
+			font.weight: root.bold ? Font.Bold : Font.DemiBold
+			elide: Text.ElideNone
+			color: root.active ? Theme.primaryContainerFg : root.fgIdle
+			anchors.verticalCenter: parent.verticalCenter
+		}
+		Txt {
+			visible: root.bracket
+			text: "]"
+			font.weight: root.bold ? Font.Bold : Font.DemiBold
 			elide: Text.ElideNone
 			color: root.active ? Theme.primaryContainerFg : root.fgIdle
 			anchors.verticalCenter: parent.verticalCenter

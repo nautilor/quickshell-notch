@@ -19,7 +19,7 @@ BarCapsule {
 		anchors.verticalCenter: parent.verticalCenter
 		text: root.c.showDate && root.c.showTime ? root.dateText + "  " + root.timeText : root.c.showDate ? root.dateText : root.timeText
 		role: "body"
-		font.weight: Font.DemiBold
+		font.weight: root.bold ? Font.Bold : Font.DemiBold
 		elide: Text.ElideNone
 		color: root.fgOr(Theme.surfaceFg)
 	}
