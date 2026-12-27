@@ -57,7 +57,7 @@ Rectangle {
 					id: badge
 					width: 36
 					height: 36
-					radius: 12
+					radius: Settings.squareCorners ? 0 : 12
 					color: root.isList ? rowItem.modelData.color : Theme.tertiary
 					anchors.verticalCenter: parent.verticalCenter
 					Icon {

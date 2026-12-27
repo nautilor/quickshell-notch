@@ -25,8 +25,13 @@ Item {
 
 	readonly property string hh: Qt.formatTime(clock.date, Settings.use24h ? "HH" : "h")
 	readonly property string mm: Qt.formatTime(clock.date, "mm")
-	readonly property string dateText: Qt.formatDate(clock.date, "dddd, d MMMM")
-	readonly property string family: clockFont.status === FontLoader.Ready ? clockFont.name : Theme.font
+	// terminal look: the monospace font, no rounded variable axes, an ISO-style date
+	readonly property bool mono: Settings.monoFont || Settings.tuiUi
+	readonly property string dateText: mono ? Qt.formatDate(clock.date, "yyyy-MM-dd  dddd").toLowerCase() : Qt.formatDate(clock.date, "dddd, d MMMM")
+	readonly property string family: mono ? Theme.monoFamily : clockFont.status === FontLoader.Ready ? clockFont.name : Theme.font
+	function axes(w, rond) {
+		return mono ? ({}) : ({ "wght": w, "ROND": rond, "wdth": 100, "opsz": 72 });
+	}
 
 	Loader {
 		id: loader
@@ -58,8 +63,8 @@ Item {
 						color: modelData.c
 						elide: Text.ElideNone
 						font.family: root.family
-						font.pixelSize: 180
-						font.variableAxes: ({ "wght": 800, "ROND": 100, "wdth": 100, "opsz": 72 })
+						font.pixelSize: root.mono ? 150 : 180
+						font.variableAxes: root.axes(800, 100)
 					}
 				}
 			}
@@ -84,7 +89,7 @@ Item {
 				font.family: root.family
 				font.pixelSize: 150
 				color: Theme.surfaceFg
-				font.variableAxes: ({ "wght": 300, "ROND": 0, "wdth": 100, "opsz": 72 })
+				font.variableAxes: root.axes(300, 0)
 			}
 			Txt {
 				visible: root.showDate
@@ -105,18 +110,18 @@ Item {
 				text: root.hh
 				elide: Text.ElideNone
 				font.family: root.family
-				font.pixelSize: 210
+				font.pixelSize: root.mono ? 170 : 210
 				color: Theme.primaryContainerFg
-				font.variableAxes: ({ "wght": 800, "ROND": 100, "wdth": 100, "opsz": 72 })
+				font.variableAxes: root.axes(800, 100)
 			}
 			Txt {
 				anchors.horizontalCenter: parent.horizontalCenter
 				text: root.mm
 				elide: Text.ElideNone
 				font.family: root.family
-				font.pixelSize: 210
+				font.pixelSize: root.mono ? 170 : 210
 				color: Theme.tertiaryContainerFg
-				font.variableAxes: ({ "wght": 800, "ROND": 100, "wdth": 100, "opsz": 72 })
+				font.variableAxes: root.axes(800, 100)
 			}
 			Item {
 				visible: root.showDate
@@ -144,7 +149,7 @@ Item {
 				font.family: root.family
 				font.pixelSize: 72
 				color: Theme.primaryContainerFg
-				font.variableAxes: ({ "wght": 700, "ROND": 100, "wdth": 100, "opsz": 72 })
+				font.variableAxes: root.axes(700, 100)
 			}
 			Txt {
 				visible: root.showDate
@@ -164,7 +169,7 @@ Item {
 				id: face
 				width: 240
 				height: 240
-				radius: 120
+				radius: Settings.squareCorners ? 0 : 120
 				color: Qt.alpha(Theme.surfaceContainer, 0.88)
 				anchors.horizontalCenter: parent.horizontalCenter
 				readonly property real hourAngle: ((clock.date.getHours() % 12) + clock.date.getMinutes() / 60) * 30
@@ -175,7 +180,7 @@ Item {
 						required property int index
 						width: index % 3 === 0 ? 5 : 3
 						height: index % 3 === 0 ? 16 : 10
-						radius: width / 2
+						radius: Settings.squareCorners ? 0 : width / 2
 						color: index % 3 === 0 ? Theme.primary : Theme.outline
 						x: face.width / 2 - width / 2
 						y: 12
@@ -189,7 +194,7 @@ Item {
 				Rectangle {
 					width: 10
 					height: 64
-					radius: 5
+					radius: Settings.squareCorners ? 0 : 5
 					color: Theme.tertiaryContainerFg
 					x: face.width / 2 - 5
 					y: face.height / 2 - 64
@@ -199,7 +204,7 @@ Item {
 				Rectangle {
 					width: 7
 					height: 94
-					radius: 3.5
+					radius: Settings.squareCorners ? 0 : 3.5
 					color: Theme.primaryContainerFg
 					x: face.width / 2 - 3.5
 					y: face.height / 2 - 94
@@ -209,7 +214,7 @@ Item {
 				Rectangle {
 					width: 16
 					height: 16
-					radius: 8
+					radius: Settings.squareCorners ? 0 : 8
 					color: Theme.primary
 					anchors.centerIn: parent
 				}

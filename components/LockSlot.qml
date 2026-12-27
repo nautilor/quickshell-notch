@@ -53,7 +53,7 @@ Item {
 		visible: slot.scene.editing
 		anchors.fill: parent
 		anchors.margins: -6 * slot.scene.handleScale
-		radius: 16 * slot.scene.handleScale
+		radius: Settings.squareCorners ? 0 : 16 * slot.scene.handleScale
 		color: slot.selected ? Qt.alpha(Theme.primary, 0.12) : "transparent"
 		border.width: (slot.selected ? 3 : 2) * slot.scene.handleScale
 		border.color: slot.selected ? Theme.primary : Theme.outline

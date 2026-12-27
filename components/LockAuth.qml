@@ -115,8 +115,8 @@ Item {
 				height: 56
 				radius: root.isMinimal ? 0 : Theme.pillRadius(height)
 				color: root.isMinimal ? "transparent" : Theme.surfaceContainerHigh
-				border.width: root.isMinimal ? 0 : 2
-				border.color: root.error !== "" ? Theme.error : root.buffer.length > 0 ? Theme.primary : "transparent"
+				border.width: root.isMinimal ? 0 : Theme.tuiUi ? 1 : 2
+				border.color: root.error !== "" ? Theme.error : root.buffer.length > 0 ? Theme.primary : Theme.tuiUi ? Theme.outline : "transparent"
 				Behavior on border.color {
 					ColorAnimation { duration: Theme.durShort }
 				}
@@ -126,7 +126,7 @@ Item {
 					anchors.bottom: parent.bottom
 					width: parent.width
 					height: 3
-					radius: 1.5
+					radius: Settings.squareCorners ? 0 : 1.5
 					color: root.error !== "" ? Theme.error : root.buffer.length > 0 ? Theme.primary : Theme.outline
 				}
 				Txt {
@@ -135,7 +135,17 @@ Item {
 					text: root.busy ? "Checking…" : root.prompt
 					color: Theme.surfaceVariantFg
 				}
+				// terminal look: asterisks instead of dots
+				Txt {
+					visible: Theme.tuiUi && root.buffer.length > 0
+					anchors.centerIn: parent
+					text: "*".repeat(Math.min(root.buffer.length, 24))
+					color: Theme.primary
+					font.pixelSize: 24
+					elide: Text.ElideNone
+				}
 				Row {
+					visible: !Theme.tuiUi
 					anchors.centerIn: parent
 					spacing: 6
 					Repeater {

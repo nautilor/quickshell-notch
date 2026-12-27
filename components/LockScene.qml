@@ -90,7 +90,7 @@ Item {
 			readonly property int gy: Math.floor(index / (LockLayout.cols + 1))
 			width: (gx % 4 === 0 && gy % 2 === 0 ? 6 : 3) * root.handleScale
 			height: width
-			radius: width / 2
+			radius: Settings.squareCorners ? 0 : width / 2
 			x: gx * root.cellW - width / 2
 			y: gy * root.cellH - height / 2
 			color: Theme.outline
