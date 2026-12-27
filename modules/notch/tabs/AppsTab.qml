@@ -65,8 +65,24 @@ FocusScope {
 					}
 				}
 
+				Loader {
+					active: Settings.launcherTextIcons
+					width: 34
+					height: 34
+					anchors.left: parent.left
+					anchors.leftMargin: 12
+					anchors.verticalCenter: parent.verticalCenter
+					z: 1
+					sourceComponent: AppTag {
+						name: row.modelData.name
+						iconSource: Quickshell.iconPath(row.modelData.icon, "application-x-executable")
+						length: Settings.dockTextLength
+						highlighted: row.current
+					}
+				}
 				Image {
 					id: appIcon
+					visible: !Settings.launcherTextIcons
 					width: 34
 					height: 34
 					anchors.left: parent.left

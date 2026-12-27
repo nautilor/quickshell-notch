@@ -77,6 +77,7 @@ Singleton {
 	property alias dockIconShape: adapter.dockIconShape
 	property alias dockTextIcons: adapter.dockTextIcons
 	property alias dockTextLength: adapter.dockTextLength
+	property alias launcherTextIcons: adapter.launcherTextIcons
 	property alias dockIconTint: adapter.dockIconTint
 	property alias dockIconColor: adapter.dockIconColor
 	property alias dockTintShadow: adapter.dockTintShadow
@@ -196,6 +197,8 @@ Singleton {
 			property bool dockTextIcons: false
 			// 3 or 4 characters per tag
 			property int dockTextLength: 3
+			// application launcher (Apps tab): the same text tags instead of icons; length follows dockTextLength
+			property bool launcherTextIcons: false
 			// tint of the "tinted" style: primary | secondary | tertiary | wallpaper | custom
 			property string dockIconTint: "primary"
 			// tinted style: brightness of the darkest parts (0 - 0.8) and contrast of the glyph (0.5 - 2.5)

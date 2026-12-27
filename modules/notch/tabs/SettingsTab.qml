@@ -481,6 +481,33 @@ Item {
 					}
 				}
 				SettingRow {
+					title: "Launcher text tags"
+					subtitle: "The same tags in the Apps tab instead of icons"
+					Switch {
+						checked: Settings.launcherTextIcons
+						onToggled: v => Settings.launcherTextIcons = v
+					}
+				}
+				SettingRow {
+					visible: Settings.launcherTextIcons
+					title: "Tag length"
+					subtitle: Settings.dockTextLength + " characters (shared with the dock)"
+					Btn {
+						label: "3"
+						compact: true
+						toggleable: true
+						toggled: Settings.dockTextLength === 3
+						onClicked: Settings.dockTextLength = 3
+					}
+					Btn {
+						label: "4"
+						compact: true
+						toggleable: true
+						toggled: Settings.dockTextLength === 4
+						onClicked: Settings.dockTextLength = 4
+					}
+				}
+				SettingRow {
 					title: "Terminal bar"
 					subtitle: "[2] for the active workspace, no workspace pills, a rule along the bar's inner edge"
 					Switch {
