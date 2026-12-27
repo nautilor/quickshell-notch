@@ -75,6 +75,8 @@ Singleton {
 	property alias dockIcons: adapter.dockIcons
 	property alias dockIconStyle: adapter.dockIconStyle
 	property alias dockIconShape: adapter.dockIconShape
+	property alias dockTextIcons: adapter.dockTextIcons
+	property alias dockTextLength: adapter.dockTextLength
 	property alias dockIconTint: adapter.dockIconTint
 	property alias dockIconColor: adapter.dockIconColor
 	property alias dockTintShadow: adapter.dockTintShadow
@@ -190,6 +192,10 @@ Singleton {
 			property string dockIconStyle: "default"
 			// tile shape behind the icons: original (no tile unless the style needs one) | circle | squircle | cookie | clover
 			property string dockIconShape: "original"
+			// dock: a short text tag (FIR, VSC) in the icon's dominant colour instead of the icon
+			property bool dockTextIcons: false
+			// 3 or 4 characters per tag
+			property int dockTextLength: 3
 			// tint of the "tinted" style: primary | secondary | tertiary | wallpaper | custom
 			property string dockIconTint: "primary"
 			// tinted style: brightness of the darkest parts (0 - 0.8) and contrast of the glyph (0.5 - 2.5)

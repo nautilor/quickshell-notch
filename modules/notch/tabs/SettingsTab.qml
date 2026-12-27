@@ -987,6 +987,33 @@ Item {
 					}
 				}
 				SettingRow {
+					title: "Text tags"
+					subtitle: "Show a short tag (FIR, VSC) in the icon's main colour instead of the icon"
+					Switch {
+						checked: Settings.dockTextIcons
+						onToggled: v => Settings.dockTextIcons = v
+					}
+				}
+				SettingRow {
+					visible: Settings.dockTextIcons
+					title: "Tag length"
+					subtitle: Settings.dockTextLength + " characters"
+					Btn {
+						label: "3"
+						compact: true
+						toggleable: true
+						toggled: Settings.dockTextLength === 3
+						onClicked: Settings.dockTextLength = 3
+					}
+					Btn {
+						label: "4"
+						compact: true
+						toggleable: true
+						toggled: Settings.dockTextLength === 4
+						onClicked: Settings.dockTextLength = 4
+					}
+				}
+				SettingRow {
 					title: "Icon size"
 					subtitle: Settings.dockIconSize + " px"
 					Btn {
