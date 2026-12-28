@@ -9,13 +9,13 @@ Singleton {
 	id: root
 
 	property var map: ({})
-	property int version: 0
+	signal colorSet(string src)
 
 	function get(src) {
 		return root.map[src];
 	}
 	function set(src, c) {
 		root.map[src] = c;
-		root.version++;
+		root.colorSet(src);
 	}
 }

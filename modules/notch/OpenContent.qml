@@ -268,6 +268,7 @@ Item {
 		anchors.leftMargin: 6
 		anchors.rightMargin: 6
 		active: root.active
+		asynchronous: true
 		source: {
 			switch (NotchCtl.tab) {
 			case "apps":

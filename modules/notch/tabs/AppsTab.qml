@@ -89,7 +89,8 @@ FocusScope {
 					anchors.leftMargin: 12
 					anchors.verticalCenter: parent.verticalCenter
 					sourceSize: Qt.size(68, 68)
-					source: Quickshell.iconPath(row.modelData.icon, "application-x-executable")
+					asynchronous: true
+					source: Settings.launcherTextIcons ? "" : Quickshell.iconPath(row.modelData.icon, "application-x-executable")
 				}
 				Column {
 					anchors.left: appIcon.right

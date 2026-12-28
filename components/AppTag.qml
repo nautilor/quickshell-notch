@@ -20,9 +20,14 @@ Item {
 		const rest = words.slice(1, n).map(w => w[0]).join("");
 		return (words[0].slice(0, Math.max(1, n - rest.length)) + rest).toUpperCase();
 	}
-	readonly property var cached: {
-		TagColors.version;
-		return TagColors.get(root.iconSource);
+	property var cached: TagColors.get(root.iconSource)
+	onIconSourceChanged: cached = TagColors.get(root.iconSource)
+	Connections {
+		target: TagColors
+		function onColorSet(src) {
+			if (src === root.iconSource)
+				root.cached = TagColors.get(src);
+		}
 	}
 	readonly property color tagColor: cached !== undefined ? cached : sampler.item ? sampler.item.dominant : Theme.primary
 
