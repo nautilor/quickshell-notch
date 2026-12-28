@@ -8,7 +8,24 @@ Item {
 	id: root
 
 	property int page: 0
-	readonly property var pages: [{ name: "Appearance", icon: "brightness_7" }, { name: "Notch", icon: "tune" }, { name: "Notifications", icon: "notifications" }, { name: "Date & time", icon: "schedule" }, { name: "Calendar", icon: "calendar_month" }, { name: "Dock", icon: "apps" }, { name: "Wallpaper", icon: "image" }, { name: "Placement", icon: "place" }, { name: "Bar", icon: "web_asset" }, { name: "Lock screen", icon: "lock" }, { name: "Presets", icon: "bookmark" }]
+	// shown inside the standalone settings window (no "open in window" button)
+	property bool inWindow: false
+	readonly property var pages: [
+		{ id: "appearance", name: "Appearance", icon: "brightness_7" },
+		{ id: "terminal", name: "Terminal look", icon: "terminal" },
+		{ id: "home", name: "Home", icon: "home" },
+		{ id: "notch", name: "Notch", icon: "tune" },
+		{ id: "bar", name: "Bar", icon: "web_asset" },
+		{ id: "dock", name: "Dock", icon: "apps" },
+		{ id: "wallpaper", name: "Wallpaper", icon: "image" },
+		{ id: "lock", name: "Lock screen", icon: "lock" },
+		{ id: "notifications", name: "Notifications", icon: "notifications" },
+		{ id: "datetime", name: "Date & time", icon: "schedule" },
+		{ id: "calendar", name: "Calendar", icon: "calendar_month" },
+		{ id: "placement", name: "Placement", icon: "place" },
+		{ id: "presets", name: "Presets", icon: "bookmark" }
+	]
+	readonly property string pageId: pages[page].id
 
 	Component.onCompleted: {
 		Colorschemes.reload();
@@ -21,6 +38,7 @@ Item {
 		anchors.left: parent.left
 		anchors.top: parent.top
 		anchors.bottom: parent.bottom
+		anchors.bottomMargin: root.inWindow ? 0 : 48
 		width: 160
 		contentHeight: sidebar.implicitHeight
 		clip: true
@@ -76,6 +94,17 @@ Item {
 	}
 	}
 
+	Btn {
+		visible: !root.inWindow
+		anchors.left: parent.left
+		anchors.bottom: parent.bottom
+		width: 160
+		icon: "open_in_new"
+		label: "Open in window"
+		variant: 2
+		onClicked: SettingsCtl.show()
+	}
+
 	Rectangle {
 		id: divider
 		anchors.left: sideFlick.right
@@ -112,7 +141,7 @@ Item {
 
 			ColumnLayout {
 				Layout.fillWidth: true
-				visible: root.page === 0
+				visible: root.pageId === "appearance"
 				spacing: 8
 
 				SectionLabel {
@@ -343,56 +372,6 @@ Item {
 					}
 				}
 				SettingRow {
-					title: "Home layout"
-					subtitle: "Grid is editable; the others are fixed. All keep Wi-Fi, Bluetooth, power profile, tray and next event"
-				}
-				Flow {
-					Layout.fillWidth: true
-					spacing: 8
-					Repeater {
-						model: HomeStyles.list
-						Rectangle {
-							id: styleChip
-							required property var modelData
-							readonly property bool current: Settings.homeStyle === modelData.id
-							width: 150
-							height: 54
-							radius: current ? Theme.radiusSmall : Theme.radiusMedium
-							color: current ? Theme.primaryContainer : Theme.surfaceContainerHigh
-							Behavior on radius {
-								NumberAnimation {
-									duration: Theme.durShort
-								}
-							}
-							Row {
-								anchors.centerIn: parent
-								spacing: 8
-								Icon {
-									name: styleChip.modelData.icon
-									size: 20
-									anchors.verticalCenter: parent.verticalCenter
-									color: styleChip.current ? Theme.primaryContainerFg : Theme.surfaceVariantFg
-								}
-								Txt {
-									text: styleChip.modelData.name
-									anchors.verticalCenter: parent.verticalCenter
-									elide: Text.ElideNone
-									role: "label"
-									color: styleChip.current ? Theme.primaryContainerFg : Theme.surfaceVariantFg
-								}
-							}
-							MouseArea {
-								anchors.fill: parent
-								cursorShape: Qt.PointingHandCursor
-								onClicked: {
-									HomeLayout.editing = false;
-									Settings.homeStyle = styleChip.modelData.id;
-								}
-							}
-						}
-					}
-				}
-				SettingRow {
 					title: "Transparency"
 					subtitle: Math.round(Settings.surfaceOpacity * 100) + "% opaque · lower it, then add a compositor blur layer rule (see README)"
 					WavySlider {
@@ -423,12 +402,40 @@ Item {
 					}
 				}
 				SettingRow {
-					title: "Reduce motion"
-					subtitle: "No bounce or fades, changes are instant"
+					title: "Rounded screen corners"
+					subtitle: "Round every corner of every screen"
 					Switch {
-						checked: Settings.reduceMotion
-						onToggled: v => Settings.reduceMotion = v
+						checked: Settings.screenCorners
+						onToggled: v => Settings.screenCorners = v
 					}
+				}
+				SettingRow {
+					title: "Snowfall"
+					subtitle: "Let it snow over every screen"
+					Switch {
+						checked: Settings.snow
+						onToggled: v => Settings.snow = v
+					}
+				}
+				SettingRow {
+					visible: Settings.snow
+					title: "Snow amount"
+					subtitle: Settings.snowAmount + " flakes per screen"
+					WavySlider {
+						Layout.preferredWidth: 180
+						wavy: false
+						value: (Settings.snowAmount - 20) / 280
+						onMoved: v => Settings.snowAmount = Math.round((20 + v * 280) / 10) * 10
+					}
+				}
+			}
+			ColumnLayout {
+				Layout.fillWidth: true
+				visible: root.pageId === "terminal"
+				spacing: 8
+
+				SectionLabel {
+					text: "Terminal look"
 				}
 				SettingRow {
 					title: "Terminal look"
@@ -444,6 +451,22 @@ Item {
 							Settings.tuiUi = v;
 							Settings.reduceMotion = v;
 						}
+					}
+				}
+				SettingRow {
+					title: "Reduce motion"
+					subtitle: "No bounce or fades, changes are instant"
+					Switch {
+						checked: Settings.reduceMotion
+						onToggled: v => Settings.reduceMotion = v
+					}
+				}
+				SettingRow {
+					title: "Square corners"
+					subtitle: "Disable the border radius on the notch, bar, dock and controls"
+					Switch {
+						checked: Settings.squareCorners
+						onToggled: v => Settings.squareCorners = v
 					}
 				}
 				SettingRow {
@@ -525,39 +548,63 @@ Item {
 						onToggled: v => Settings.tuiBar = v
 					}
 				}
-				SettingRow {
-					title: "Square corners"
-					subtitle: "Disable the border radius on the notch, bar, dock and controls"
-					Switch {
-						checked: Settings.squareCorners
-						onToggled: v => Settings.squareCorners = v
-					}
+			}
+			ColumnLayout {
+				Layout.fillWidth: true
+				visible: root.pageId === "home"
+				spacing: 8
+
+				SectionLabel {
+					text: "Home"
 				}
 				SettingRow {
-					title: "Rounded screen corners"
-					subtitle: "Round every corner of every screen"
-					Switch {
-						checked: Settings.screenCorners
-						onToggled: v => Settings.screenCorners = v
-					}
+					title: "Home layout"
+					subtitle: "Grid is editable; the others are fixed. All keep Wi-Fi, Bluetooth, power profile, tray and next event"
 				}
-				SettingRow {
-					title: "Snowfall"
-					subtitle: "Let it snow over every screen"
-					Switch {
-						checked: Settings.snow
-						onToggled: v => Settings.snow = v
-					}
-				}
-				SettingRow {
-					visible: Settings.snow
-					title: "Snow amount"
-					subtitle: Settings.snowAmount + " flakes per screen"
-					WavySlider {
-						Layout.preferredWidth: 180
-						wavy: false
-						value: (Settings.snowAmount - 20) / 280
-						onMoved: v => Settings.snowAmount = Math.round((20 + v * 280) / 10) * 10
+				Flow {
+					Layout.fillWidth: true
+					spacing: 8
+					Repeater {
+						model: HomeStyles.list
+						Rectangle {
+							id: styleChip
+							required property var modelData
+							readonly property bool current: Settings.homeStyle === modelData.id
+							width: 150
+							height: 54
+							radius: current ? Theme.radiusSmall : Theme.radiusMedium
+							color: current ? Theme.primaryContainer : Theme.surfaceContainerHigh
+							Behavior on radius {
+								NumberAnimation {
+									duration: Theme.durShort
+								}
+							}
+							Row {
+								anchors.centerIn: parent
+								spacing: 8
+								Icon {
+									name: styleChip.modelData.icon
+									size: 20
+									anchors.verticalCenter: parent.verticalCenter
+									color: styleChip.current ? Theme.primaryContainerFg : Theme.surfaceVariantFg
+								}
+								Txt {
+									text: styleChip.modelData.name
+									anchors.verticalCenter: parent.verticalCenter
+									elide: Text.ElideNone
+									role: "label"
+									color: styleChip.current ? Theme.primaryContainerFg : Theme.surfaceVariantFg
+								}
+							}
+							MouseArea {
+								anchors.fill: parent
+								cursorShape: Qt.PointingHandCursor
+								onClicked: {
+									HomeLayout.editing = false;
+									Settings.homeStyle = styleChip.modelData.id;
+								}
+							}
+						}
 					}
 				}
 				SettingRow {
@@ -572,7 +619,7 @@ Item {
 
 			ColumnLayout {
 				Layout.fillWidth: true
-				visible: root.page === 1
+				visible: root.pageId === "notch"
 				spacing: 8
 
 				SectionLabel {
@@ -654,7 +701,7 @@ Item {
 
 			ColumnLayout {
 				Layout.fillWidth: true
-				visible: root.page === 2
+				visible: root.pageId === "notifications"
 				spacing: 8
 
 				SectionLabel {
@@ -722,7 +769,7 @@ Item {
 
 			ColumnLayout {
 				Layout.fillWidth: true
-				visible: root.page === 3
+				visible: root.pageId === "datetime"
 				spacing: 8
 
 				SectionLabel {
@@ -750,7 +797,7 @@ Item {
 
 			ColumnLayout {
 				Layout.fillWidth: true
-				visible: root.page === 4
+				visible: root.pageId === "calendar"
 				spacing: 8
 
 				SectionLabel {
@@ -780,7 +827,7 @@ Item {
 
 			ColumnLayout {
 				Layout.fillWidth: true
-				visible: root.page === 5
+				visible: root.pageId === "dock"
 				spacing: 8
 
 				SectionLabel {
@@ -1072,7 +1119,7 @@ Item {
 
 			ColumnLayout {
 				Layout.fillWidth: true
-				visible: root.page === 6
+				visible: root.pageId === "wallpaper"
 				spacing: 8
 
 				SectionLabel {
@@ -1144,7 +1191,7 @@ Item {
 					spacing: 8
 					readonly property int columns: 3
 					Repeater {
-						model: root.page === 6 ? Wallpaper.filtered : []
+						model: root.pageId === "wallpaper" ? Wallpaper.filtered : []
 						Item {
 							id: thumb
 							required property var modelData
@@ -1182,7 +1229,7 @@ Item {
 
 			ColumnLayout {
 				Layout.fillWidth: true
-				visible: root.page === 8
+				visible: root.pageId === "bar"
 				spacing: 8
 
 				SectionLabel {
@@ -1295,7 +1342,7 @@ Item {
 
 			ColumnLayout {
 				Layout.fillWidth: true
-				visible: root.page === 7
+				visible: root.pageId === "placement"
 				spacing: 8
 
 				SectionLabel {
@@ -1356,14 +1403,14 @@ Item {
 
 			Loader {
 				Layout.fillWidth: true
-				active: root.page === 9
+				active: root.pageId === "lock"
 				visible: active
 				sourceComponent: LockEditor {}
 			}
 
 			ColumnLayout {
 				Layout.fillWidth: true
-				visible: root.page === 10
+				visible: root.pageId === "presets"
 				spacing: 8
 
 				SectionLabel {

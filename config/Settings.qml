@@ -117,6 +117,17 @@ Singleton {
 		placements = m;
 	}
 
+	// pristine values of the preset keys, captured before settings.json is read: a preset that predates a
+	// setting resets that setting to its default instead of leaving whatever is set now
+	property var defaults: ({})
+	readonly property var presetKeys: ["hue", "colorscheme", "schemeAccent", "surfaceOpacity", "shellDarkness", "shellLightness", "squareCorners", "reduceMotion", "barPills", "barGap", "barFlush", "dockIconShape", "dockTextIcons", "dockTextLength", "launcherTextIcons", "monoFont", "monoFontFamily", "textIcons", "tuiBar", "tuiUi", "builtinLock", "lockPam", "lockPamDir", "lockWallpaper", "lockAvatar", "lockLayout", "weatherLocation", "weatherFahrenheit", "hoverOpen", "homeLayout", "homeStyle", "homeOnHover", "screenCorners", "snow", "snowAmount", "cornerRadius", "autohide", "fullBar", "barLayout", "barHeight", "notifTimeout", "weekStartsMonday", "use24h", "showClock", "showDate", "showBattery", "showDateHome", "caffeineOnMessage", "caffeineOffMessage", "micOnMessage", "micOffMessage", "notchEdge", "notchAlign", "placements", "dockEnabled", "dockEdge", "dockAutohide", "dockAllScreens", "dockIconSize", "dockPinned", "dockIcons", "dockIconStyle", "dockIconTint", "dockIconColor", "dockTintShadow", "dockTintContrast", "wallpaper", "wallpaperCustom", "schemeWallpaper", "wallpaperColors", "wallpaperTintBg", "recordDir", "recordEncoder"]
+	Component.onCompleted: {
+		const d = {};
+		for (const k of presetKeys)
+			d[k] = JSON.parse(JSON.stringify(root[k] === undefined ? null : root[k]));
+		defaults = d;
+	}
+
 	property bool dirReady: false
 	// launch counts used to live in settings.json: read from there once to seed state.json
 	property bool settingsRead: false

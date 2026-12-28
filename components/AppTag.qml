@@ -1,5 +1,6 @@
 import QtQuick
 import qs.config
+import qs.services
 
 // Text tag standing in for an app icon: a boxed 3-4 letter tag drawn in the icon's prevalent colour.
 Item {
@@ -19,7 +20,11 @@ Item {
 		const rest = words.slice(1, n).map(w => w[0]).join("");
 		return (words[0].slice(0, Math.max(1, n - rest.length)) + rest).toUpperCase();
 	}
-	readonly property color tagColor: sampler.item ? sampler.item.dominant : Theme.primary
+	readonly property var cached: {
+		TagColors.version;
+		return TagColors.get(root.iconSource);
+	}
+	readonly property color tagColor: cached !== undefined ? cached : sampler.item ? sampler.item.dominant : Theme.primary
 
 	Rectangle {
 		anchors.fill: parent
@@ -44,6 +49,7 @@ Item {
 	// samples the icon into 16x16 pixels and finds its prevalent colour
 	Loader {
 		id: sampler
+		active: root.cached === undefined
 		sourceComponent: Canvas {
 			id: cv
 			width: 16
@@ -113,6 +119,7 @@ Item {
 				if (c.hslLightness < 0.6)
 					c = Qt.hsla(Math.max(0, c.hslHue), c.hslSaturation, 0.62, 1);
 				dominant = c;
+				TagColors.set(root.iconSource, c);
 			}
 		}
 	}

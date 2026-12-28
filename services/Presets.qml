@@ -11,7 +11,7 @@ Singleton {
 	id: root
 
 	// settings a preset covers; runtime state (dnd, launchCounts) is left out
-	readonly property var keys: ["hue", "colorscheme", "schemeAccent", "surfaceOpacity", "shellDarkness", "shellLightness", "squareCorners", "reduceMotion", "barPills", "barGap", "barFlush", "dockIconShape", "dockTextIcons", "dockTextLength", "launcherTextIcons", "monoFont", "monoFontFamily", "textIcons", "tuiBar", "tuiUi", "builtinLock", "lockPam", "lockPamDir", "lockWallpaper", "lockAvatar", "lockLayout", "weatherLocation", "weatherFahrenheit", "hoverOpen", "homeLayout", "homeStyle", "homeOnHover", "screenCorners", "snow", "snowAmount", "cornerRadius", "autohide", "fullBar", "barLayout", "barHeight", "notifTimeout", "weekStartsMonday", "use24h", "showClock", "showDate", "showBattery", "showDateHome", "caffeineOnMessage", "caffeineOffMessage", "micOnMessage", "micOffMessage", "notchEdge", "notchAlign", "placements", "dockEnabled", "dockEdge", "dockAutohide", "dockAllScreens", "dockIconSize", "dockPinned", "dockIcons", "dockIconStyle", "dockIconTint", "dockIconColor", "dockTintShadow", "dockTintContrast", "wallpaper", "wallpaperCustom", "schemeWallpaper", "wallpaperColors", "wallpaperTintBg", "recordDir", "recordEncoder"]
+	readonly property var keys: Settings.presetKeys
 
 	// {name: {key: value}}
 	readonly property var all: store.presets || ({})
@@ -43,8 +43,10 @@ Singleton {
 			return;
 		const before = Settings.wallpaper;
 		for (const k of keys) {
-			if (p[k] !== undefined)
-				Settings[k] = JSON.parse(JSON.stringify(p[k]));
+			// a preset saved before a setting existed resets it to its default
+			const v = p[k] !== undefined ? p[k] : Settings.defaults[k];
+			if (v !== undefined && v !== null)
+				Settings[k] = JSON.parse(JSON.stringify(v));
 		}
 		// writing the setting alone does not change the desktop background
 		if (Settings.wallpaper !== "" && Settings.wallpaper !== before) {

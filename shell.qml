@@ -5,6 +5,7 @@ import qs.modules.corner
 import qs.modules.dock
 import qs.modules.lock
 import qs.modules.net
+import qs.modules.settings
 import qs.modules.snow
 import qs.services
 import qs.config
@@ -50,6 +51,12 @@ ShellRoot {
 		model: Quickshell.screens
 
 		NetWindow {}
+	}
+
+	Variants {
+		model: Quickshell.screens
+
+		SettingsWindow {}
 	}
 
 	Variants {
@@ -125,6 +132,10 @@ ShellRoot {
 		// lock the session (for hypridle's lock_cmd and keybinds)
 		function lock(): void {
 			LockCtl.lock();
+		}
+		// centered settings window
+		function settings(): void {
+			SettingsCtl.toggle();
 		}
 		// centered Wi-Fi / Bluetooth settings
 		function network(): void {

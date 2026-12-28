@@ -133,13 +133,18 @@ FocusScope {
 					onClicked: root.choose(row.modelData)
 				}
 
-				Row {
+				Loader {
 					id: actions
 					anchors.right: parent.right
 					anchors.rightMargin: 8
 					anchors.verticalCenter: parent.verticalCenter
+					active: row.current || row.modelData.pinned
+					sourceComponent: actionRow
+				}
+				Component {
+					id: actionRow
+				Row {
 					spacing: 2
-					opacity: row.current || row.modelData.pinned ? 1 : 0
 					Btn {
 						icon: "push_pin"
 						tooltip: "Pin"
@@ -158,6 +163,7 @@ FocusScope {
 						compact: true
 						onClicked: Clip.remove(row.modelData)
 					}
+				}
 				}
 			}
 		}

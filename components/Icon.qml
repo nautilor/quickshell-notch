@@ -62,10 +62,13 @@ Text {
 		}
 		twin = found;
 	}
-	Component.onCompleted: Qt.callLater(scanSiblings)
+	Component.onCompleted: if (asText)
+		Qt.callLater(scanSiblings)
 	onAsTextChanged: Qt.callLater(scanSiblings)
-	onParentChanged: Qt.callLater(scanSiblings)
-	onVisibleChanged: Qt.callLater(scanSiblings)
+	onParentChanged: if (asText)
+		Qt.callLater(scanSiblings)
+	onVisibleChanged: if (asText)
+		Qt.callLater(scanSiblings)
 	// siblings may be created after this icon, or get their text later
 	Timer {
 		interval: 250
