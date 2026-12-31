@@ -354,6 +354,10 @@ Settings live in `/etc/quickshell-notch/greeter.json` (or the file named by `$QS
 | `squareCorners` | `true` disables every border radius |
 | `shellDarkness` | 0 to 0.9, how far scheme surfaces are darkened |
 | `reduceMotion` | No bounce or fades |
+| `tuiUi`, `textIcons`, `monoFont`, `monoFontFamily` | The terminal look: boxed `login` prompt, status line with `[sleep] [restart] [poweroff]`, mono text. The font family must be installed system-wide |
+| `shellLightness` | 0 to 0.9, how far surfaces are lightened toward white |
+| `layout` | Lock screen elements, the same object as `lockLayout` in `settings.json` (clock, auth, weather, media, events: `on`, `x`, `y`, `scale`, `style`). Empty = default layout. Weather needs network, media and events show nothing useful before login |
+| `weatherLocation`, `weatherFahrenheit` | For the weather element |
 | `use24h` | 24-hour clock |
 | `env` | Environment for the session, default `["XDG_SESSION_TYPE=wayland"]` |
 
@@ -432,7 +436,21 @@ The repo is a flake that exports the greeter as a NixOS module, so you reference
    ```
 4. If something is wrong, pick the previous generation in the boot menu. That brings back your old login screen.
 
-Module options: `enable`, `src` (the repo, default is the flake itself), `wallpaper` (default `assets/wallpaper.png`), `avatars` (`{ user = path; }`), `hue`, `colorscheme`, `schemeAccent`, `squareCorners`, `shellDarkness`, `user`, `session`, `sessions` (default empty: every session enabled in NixOS, e.g. with `programs.niri.enable = true`).
+**Same look as your lock screen.** Copy the shell's `settings.json` into your NixOS config and point the module at it: its look settings (hue, colour scheme, accent, darkness, lightness, square corners, mono font, text icons, `tuiUi`, reduce motion, 24 h, weather) and its `lockLayout` are used for the login screen, so the greeter matches what you set up in Settings → Lock screen:
+```nix
+services.quickshellNotchGreeter = {
+  enable = true;
+  settingsFile = ./quickshell-notch/settings.json;   # a copy of ~/.config/quickshell-notch/settings.json
+  fonts = [ pkgs.nerd-fonts.terminess-ttf ];         # the font named by monoFontFamily; the greeter cannot see your home
+  # any of these override the file; they are null by default:
+  # tuiUi = true; textIcons = true; monoFont = true; monoFontFamily = "Terminess Nerd Font Mono";
+  # layout = { clock = { on = true; x = 6; y = 7; style = "stacked"; }; auth = { x = 18; y = 6.5; style = "minimal"; }; };
+  # extraConfig = { weatherLocation = "Milan"; };    # any other greeter.json key
+};
+```
+The wallpaper and avatar paths in the file point into your home folder, which the greeter cannot read, so set `wallpaper` and `avatars` with real Nix paths as above.
+
+Module options: `settingsFile`, `fonts`, `tuiUi`, `textIcons`, `monoFont`, `monoFontFamily`, `reduceMotion`, `shellLightness`, `use24h`, `layout`, `extraConfig`, `enable`, `src` (the repo, default is the flake itself), `wallpaper` (default `assets/wallpaper.png`), `avatars` (`{ user = path; }`), `hue`, `colorscheme`, `schemeAccent`, `squareCorners`, `shellDarkness`, `user`, `session`, `sessions` (default empty: every session enabled in NixOS, e.g. with `programs.niri.enable = true`).
 
 Without the flake: `imports = [ /path/to/quickshell-notch/greeter/nixos.nix ];` works the same, with `src` pointing at the repo.
 

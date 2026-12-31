@@ -7,7 +7,18 @@ let
   cfg = config.services.quickshellNotchGreeter;
   # the whole repo is copied to the Nix store so the greeter user can read it
   src = builtins.path { path = cfg.src; name = "quickshell-notch"; };
-  greeterJson = pkgs.writeText "greeter.json" (builtins.toJSON {
+  # look settings shared with the shell, copied from a settings.json when `settingsFile` is set
+  shared = [ "hue" "colorscheme" "schemeAccent" "surfaceOpacity" "shellDarkness" "shellLightness" "squareCorners" "monoFont" "monoFontFamily" "textIcons" "tuiUi" "reduceMotion" "use24h" "weatherLocation" "weatherFahrenheit" ];
+  fromFile =
+    if cfg.settingsFile == null then { }
+    else
+      let s = builtins.fromJSON (builtins.readFile cfg.settingsFile);
+      in lib.filterAttrs (n: _: builtins.elem n shared) s // lib.optionalAttrs (s ? lockLayout) { layout = s.lockLayout; };
+  # options left at null do not override the file
+  explicit = lib.filterAttrs (_: v: v != null) {
+    inherit (cfg) tuiUi textIcons monoFont monoFontFamily reduceMotion shellLightness use24h layout;
+  };
+  greeterJson = pkgs.writeText "greeter.json" (builtins.toJSON ({
     inherit (cfg) hue user session sessions squareCorners shellDarkness;
     colorscheme = cfg.colorscheme;
     schemeAccent = cfg.schemeAccent;
@@ -15,7 +26,7 @@ let
     sessionDirs = [ "${config.services.displayManager.sessionData.desktops}/share" ];
     wallpaper = if cfg.wallpaper == null then "" else "${cfg.wallpaper}";
     avatars = lib.mapAttrs (_: p: "${p}") cfg.avatars;
-  });
+  } // fromFile // explicit // cfg.extraConfig));
   hyprConf = pkgs.writeText "greeter-hyprland.lua" ''
     hl.config({
       misc = { disable_hyprland_logo = true, disable_splash_rendering = true, force_default_wallpaper = 0 },
@@ -38,6 +49,41 @@ in
     schemeAccent = lib.mkOption { type = lib.types.str; default = ""; example = "#bb9af7"; description = "Accent hex picked from the scheme's colours. Empty: the scheme's primary."; };
     squareCorners = lib.mkOption { type = lib.types.bool; default = false; description = "Disable every border radius."; };
     shellDarkness = lib.mkOption { type = lib.types.float; default = 0.5; description = "How far the surfaces are darkened toward black, 0 to 0.9."; };
+    settingsFile = lib.mkOption {
+      type = lib.types.nullOr lib.types.path;
+      default = null;
+      example = lib.literalExpression "./quickshell-notch/settings.json";
+      description = ''
+        A copy of the shell's settings.json. Its look settings (hue, colorscheme, schemeAccent, shellDarkness,
+        shellLightness, squareCorners, monoFont, monoFontFamily, textIcons, tuiUi, reduceMotion, use24h, weather*)
+        and its lockLayout (the lock screen elements) are used for the login screen. They override the options
+        below that have a default; options set to a value (not null) override the file.
+      '';
+    };
+    tuiUi = lib.mkOption { type = lib.types.nullOr lib.types.bool; default = null; description = "Terminal look: boxed login prompt, status line, mono text."; };
+    textIcons = lib.mkOption { type = lib.types.nullOr lib.types.bool; default = null; description = "Icons drawn as short text."; };
+    monoFont = lib.mkOption { type = lib.types.nullOr lib.types.bool; default = null; description = "Monospace font for all text."; };
+    monoFontFamily = lib.mkOption { type = lib.types.nullOr lib.types.str; default = null; example = "Terminess Nerd Font Mono"; description = "Monospace family; install it with `fonts`."; };
+    reduceMotion = lib.mkOption { type = lib.types.nullOr lib.types.bool; default = null; description = "No bounce, fades or cursor blink."; };
+    shellLightness = lib.mkOption { type = lib.types.nullOr lib.types.float; default = null; description = "How far the surfaces are lightened toward white, 0 to 0.9."; };
+    use24h = lib.mkOption { type = lib.types.nullOr lib.types.bool; default = null; description = "24-hour clock."; };
+    layout = lib.mkOption {
+      type = lib.types.nullOr (lib.types.attrsOf lib.types.anything);
+      default = null;
+      example = lib.literalExpression ''{ clock = { on = true; x = 6; y = 7; style = "stacked"; }; auth = { x = 18; y = 6.5; style = "minimal"; }; }'';
+      description = "Lock screen elements (clock, auth, weather, media, events), same shape as lockLayout in settings.json. Null: the default layout.";
+    };
+    fonts = lib.mkOption {
+      type = lib.types.listOf lib.types.package;
+      default = [ ];
+      example = lib.literalExpression "[ pkgs.nerd-fonts.terminess-ttf ]";
+      description = "Extra fonts for the login screen, e.g. the one named by monoFontFamily. The greeter user cannot see fonts in your home folder.";
+    };
+    extraConfig = lib.mkOption {
+      type = lib.types.attrsOf lib.types.anything;
+      default = { };
+      description = "Any other greeter.json key, merged last.";
+    };
     user = lib.mkOption { type = lib.types.str; default = ""; description = "User selected at first start."; };
     session = lib.mkOption { type = lib.types.str; default = "Hyprland"; description = "Session name selected at first start."; };
     sessions = lib.mkOption {
@@ -63,6 +109,6 @@ in
     systemd.tmpfiles.rules = [ "d /var/cache/quickshell-notch 0755 greeter greeter -" ];
 
     # the text and icons use this font
-    fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ] ++ lib.optional (pkgs ? departure-mono) pkgs.departure-mono;
+    fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ] ++ lib.optional (pkgs ? departure-mono) pkgs.departure-mono ++ cfg.fonts;
   };
 }

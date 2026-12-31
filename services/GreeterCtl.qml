@@ -15,6 +15,8 @@ Singleton {
 	readonly property string statePath: Quickshell.env("QS_GREETER_STATE") || "/var/cache/quickshell-notch/state.json"
 	property var config: ({})
 	readonly property string wallpaper: config.wallpaper || ""
+	// element positions and styles, same shape as lockLayout in settings.json (see LockLayout); empty = defaults
+	readonly property var layout: config.layout || ({})
 
 	// ---- users and sessions ----
 	// [{name, full}]
@@ -173,7 +175,7 @@ Singleton {
 				console.warn("greeter.json: " + e);
 			}
 			// look settings shared with the shell: same names as in settings.json
-			for (const key of ["hue", "colorscheme", "schemeAccent", "surfaceOpacity", "shellDarkness", "shellLightness", "squareCorners", "monoFont", "monoFontFamily", "tuiUi", "reduceMotion", "use24h"]) {
+			for (const key of ["hue", "colorscheme", "schemeAccent", "surfaceOpacity", "shellDarkness", "shellLightness", "squareCorners", "monoFont", "monoFontFamily", "textIcons", "tuiUi", "reduceMotion", "use24h", "weatherLocation", "weatherFahrenheit"]) {
 				if (root.config[key] !== undefined)
 					Settings[key] = root.config[key];
 			}

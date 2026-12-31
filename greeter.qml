@@ -33,6 +33,7 @@ ShellRoot {
 				id: auth
 				anchors.fill: parent
 				wallpaper: GreeterCtl.wallpaper
+				layout: GreeterCtl.layout
 				avatar: GreeterCtl.avatar
 				name: GreeterCtl.fullName
 				prompt: GreeterCtl.prompt
