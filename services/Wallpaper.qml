@@ -51,10 +51,25 @@ Singleton {
 			extract(path);
 	}
 
+	function solidHex() {
+		const c = Theme.notchSolid;
+		const h = v => Math.round(v * 255).toString(16).padStart(2, "0");
+		return h(c.r) + h(c.g) + h(c.b);
+	}
+
 	function show(path) {
+		if (Settings.solidWallpaper) {
+			showSolid();
+			return;
+		}
 		Quickshell.execDetached(["sh", "-c", 'command -v awww >/dev/null || exit 1; awww query >/dev/null 2>&1 || { awww-daemon & disown; sleep 0.4; }; awww img "$1" --transition-type=fade --transition-duration=0.5', "sh", path]);
 		if (Compositor.isNiri)
 			showOverview(path);
+	}
+
+	// flat fill of the theme colour, on the main and (niri) overview daemons
+	function showSolid() {
+		Quickshell.execDetached(["sh", "-c", 'command -v awww >/dev/null || exit 1; awww query >/dev/null 2>&1 || { awww-daemon & disown; sleep 0.4; }; awww clear "$1"; awww query --namespace overview >/dev/null 2>&1 && awww clear --namespace overview "$1"; exit 0', "sh", solidHex()]);
 	}
 
 	// niri overview backdrop: a blurred, dimmed copy on a second awww daemon (namespace "overview"),
@@ -137,7 +152,7 @@ Singleton {
 	Component.onCompleted: {
 		if (Settings.wallpaper !== "" && needsColors)
 			extract(Settings.wallpaper);
-		if (Settings.wallpaper !== "")
+		if (Settings.wallpaper !== "" || Settings.solidWallpaper)
 			restore.start();
 	}
 
@@ -148,8 +163,28 @@ Singleton {
 		onTriggered: root.show(Settings.wallpaper)
 	}
 
+	// keep the flat fill in step with the theme
+	Timer {
+		id: solidSync
+		interval: 300
+		onTriggered: if (Settings.solidWallpaper)
+			root.showSolid()
+	}
+	Connections {
+		target: Theme
+		function onNotchSolidChanged() {
+			solidSync.restart();
+		}
+	}
+
 	Connections {
 		target: Settings
+		function onSolidWallpaperChanged() {
+			if (Settings.solidWallpaper)
+				root.showSolid();
+			else if (Settings.wallpaper !== "")
+				root.show(Settings.wallpaper);
+		}
 		function onWallpaperColorsChanged() {
 			if (root.needsColors && Settings.wallpaper !== "" && root.pixels.length === 0)
 				root.extract(Settings.wallpaper);

@@ -89,6 +89,7 @@ Singleton {
 	property alias schemeWallpaper: adapter.schemeWallpaper
 	property alias wallpaperCustom: adapter.wallpaperCustom
 	property alias wallpaperTintBg: adapter.wallpaperTintBg
+	property alias solidWallpaper: adapter.solidWallpaper
 	property alias matugen: adapter.matugen
 	property alias recordDir: adapter.recordDir
 	property alias recordEncoder: adapter.recordEncoder
@@ -120,7 +121,7 @@ Singleton {
 	// pristine values of the preset keys, captured before settings.json is read: a preset that predates a
 	// setting resets that setting to its default instead of leaving whatever is set now
 	property var defaults: ({})
-	readonly property var presetKeys: ["hue", "colorscheme", "schemeAccent", "surfaceOpacity", "shellDarkness", "shellLightness", "squareCorners", "reduceMotion", "barPills", "barGap", "barFlush", "dockIconShape", "dockTextIcons", "dockTextLength", "launcherTextIcons", "monoFont", "monoFontFamily", "textIcons", "tuiBar", "tuiUi", "builtinLock", "lockPam", "lockPamDir", "lockWallpaper", "lockAvatar", "lockLayout", "weatherLocation", "weatherFahrenheit", "hoverOpen", "homeLayout", "homeStyle", "homeOnHover", "screenCorners", "snow", "snowAmount", "cornerRadius", "autohide", "fullBar", "barLayout", "barHeight", "notifTimeout", "weekStartsMonday", "use24h", "showClock", "showDate", "showBattery", "showDateHome", "caffeineOnMessage", "caffeineOffMessage", "micOnMessage", "micOffMessage", "notchEdge", "notchAlign", "placements", "dockEnabled", "dockEdge", "dockAutohide", "dockAllScreens", "dockIconSize", "dockPinned", "dockIcons", "dockIconStyle", "dockIconTint", "dockIconColor", "dockTintShadow", "dockTintContrast", "wallpaper", "wallpaperCustom", "schemeWallpaper", "wallpaperColors", "wallpaperTintBg", "recordDir", "recordEncoder"]
+	readonly property var presetKeys: ["hue", "colorscheme", "schemeAccent", "surfaceOpacity", "shellDarkness", "shellLightness", "squareCorners", "reduceMotion", "barPills", "barGap", "barFlush", "dockIconShape", "dockTextIcons", "dockTextLength", "launcherTextIcons", "monoFont", "monoFontFamily", "textIcons", "tuiBar", "tuiUi", "builtinLock", "lockPam", "lockPamDir", "lockWallpaper", "lockAvatar", "lockLayout", "weatherLocation", "weatherFahrenheit", "hoverOpen", "homeLayout", "homeStyle", "homeOnHover", "screenCorners", "snow", "snowAmount", "cornerRadius", "autohide", "fullBar", "barLayout", "barHeight", "notifTimeout", "weekStartsMonday", "use24h", "showClock", "showDate", "showBattery", "showDateHome", "caffeineOnMessage", "caffeineOffMessage", "micOnMessage", "micOffMessage", "notchEdge", "notchAlign", "placements", "dockEnabled", "dockEdge", "dockAutohide", "dockAllScreens", "dockIconSize", "dockPinned", "dockIcons", "dockIconStyle", "dockIconTint", "dockIconColor", "dockTintShadow", "dockTintContrast", "wallpaper", "wallpaperCustom", "schemeWallpaper", "wallpaperColors", "wallpaperTintBg", "solidWallpaper", "recordDir", "recordEncoder"]
 	Component.onCompleted: {
 		const d = {};
 		for (const k of presetKeys)
@@ -190,6 +191,8 @@ Singleton {
 			property bool wallpaperCustom: false
 			// with wallpaperColors: tint the near-black background with the wallpaper colour
 			property bool wallpaperTintBg: false
+			// desktop wallpaper is a flat fill of the theme's shell colour (like the TUI lock screen)
+			property bool solidWallpaper: false
 			// run matugen (accent / colour scheme / wallpaper as the source) whenever the theme changes
 			property bool matugen: false
 			// dock

@@ -1139,6 +1139,14 @@ Item {
 					}
 				}
 				SettingRow {
+					title: "Solid colour wallpaper"
+					subtitle: "Fill the desktop with the theme's shell colour, like the TUI lock screen. Follows colour scheme changes"
+					Switch {
+						checked: Settings.solidWallpaper
+						onToggled: v => Settings.solidWallpaper = v
+					}
+				}
+				SettingRow {
 					title: "Match colours to wallpaper"
 					subtitle: "Generate the theme from the chosen wallpaper. Replaces the accent and colour scheme"
 					Switch {
