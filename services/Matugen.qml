@@ -67,7 +67,10 @@ Singleton {
 			return [Quickshell.shellDir + "/scripts/matugen-scheme.py", String(Colorschemes.palette.primary), JSON.stringify(schemeRoles), JSON.stringify(schemeHues), JSON.stringify(Colorschemes.current.json.roles ?? {}), JSON.stringify(Colorschemes.current.json.ansi ?? {})];
 		return ["color", "hex", String(Qt.hsla(Settings.hue, 0.55, 0.62, 1))];
 	}
-	readonly property string key: args ? args.join(" ") : ""
+	// "square" runs matugen-shape after matugen, which squares off the rendered GTK / Qt / Firefox themes
+	// (a helper shipped by the user's dotfiles; skipped when it is not installed)
+	readonly property string shape: Settings.squareCorners ? "square" : "round"
+	readonly property string key: args ? args.join(" ") + " " + shape : ""
 
 	onKeyChanged: if (key !== "")
 		debounce.restart()
@@ -82,7 +85,8 @@ Singleton {
 			queued = true;
 			return;
 		}
-		proc.command = args[0].endsWith(".py") ? args : ["matugen"].concat(args, ["-m", "dark"]);
+		const cmd = args[0].endsWith(".py") ? args : ["matugen"].concat(args, ["-m", "dark"]);
+		proc.command = ["sh", "-c", 'command -v matugen-shape >/dev/null || exec "$@"; "$@" && matugen-shape "$0"', root.shape].concat(cmd);
 		proc.running = true;
 	}
 
