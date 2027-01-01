@@ -261,6 +261,8 @@ Open the Settings tab. Everything is saved to `~/.config/quickshell-notch/settin
 Only in `settings.json`: `lockWallpaper` and `lockAvatar` (image paths for the lock screen; `lockWallpaper` is overwritten whenever you pick a wallpaper in Settings), `lockPam` (PAM service, default `hyprlock`), `lockPamDir` (folder with your own PAM service file), `screenName` (which screen to use when not showing on all) and `cornerRadius` (screen corner size, default 20).
 
 ## Transparency and blur
+Settings → Hyprland (a page that only shows while Hyprland is the running compositor; its look control is off by default) sets window rounding, inner and outer gaps, borders (on/off and width) and dim-inactive with its strength, live, without reloading your config. Rounding follows Square corners (0 when on). It uses `hyprctl eval "hl.config{...}"` on the Lua config and `hyprctl keyword` on a classic one. Turn it off to leave your own `general.border_size` and `decoration.*` settings in charge.
+
 Settings → Appearance → Transparency lowers the opacity of the notch, full bar and dock (stored as `surfaceOpacity`, 0.2 to 1). The shell cannot blur what is behind it, Hyprland does that. With the Lua config (Hyprland 0.55+), add to `hyprland.lua`:
 
 ```lua

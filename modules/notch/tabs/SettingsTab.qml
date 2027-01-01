@@ -10,8 +10,10 @@ Item {
 	property int page: 0
 	// shown inside the standalone settings window (no "open in window" button)
 	property bool inWindow: false
+	// the Hyprland page only exists while Hyprland is the running compositor
 	readonly property var pages: [
 		{ id: "appearance", name: "Appearance", icon: "brightness_7" },
+		{ id: "hyprland", name: "Hyprland", icon: "grid_view" },
 		{ id: "terminal", name: "Terminal look", icon: "terminal" },
 		{ id: "home", name: "Home", icon: "home" },
 		{ id: "notch", name: "Notch", icon: "tune" },
@@ -24,8 +26,8 @@ Item {
 		{ id: "calendar", name: "Calendar", icon: "calendar_month" },
 		{ id: "placement", name: "Placement", icon: "place" },
 		{ id: "presets", name: "Presets", icon: "bookmark" }
-	]
-	readonly property string pageId: pages[page].id
+	].filter(p => p.id !== "hyprland" || Compositor.isHyprland)
+	readonly property string pageId: pages[Math.min(page, pages.length - 1)].id
 
 	Component.onCompleted: {
 		Colorschemes.reload();
@@ -426,6 +428,96 @@ Item {
 						wavy: false
 						value: (Settings.snowAmount - 20) / 280
 						onMoved: v => Settings.snowAmount = Math.round((20 + v * 280) / 10) * 10
+					}
+				}
+			}
+			ColumnLayout {
+				Layout.fillWidth: true
+				visible: root.pageId === "hyprland"
+				spacing: 8
+
+				SectionLabel {
+					text: "Hyprland"
+				}
+				SettingRow {
+					title: "Control the window look"
+					subtitle: "Set window rounding, borders and dimming from here, live. Off leaves your Hyprland config alone. Rounding follows Square corners"
+					Switch {
+						checked: Settings.hyprLook
+						onToggled: v => Settings.hyprLook = v
+					}
+				}
+				SettingRow {
+					visible: Settings.hyprLook && !Settings.squareCorners
+					title: "Window rounding"
+					subtitle: Settings.windowRounding + " px"
+					WavySlider {
+						Layout.preferredWidth: 180
+						wavy: false
+						value: Settings.windowRounding / 24
+						onMoved: v => Settings.windowRounding = Math.round(v * 24)
+					}
+				}
+				SettingRow {
+					visible: Settings.hyprLook
+					title: "Inner gaps"
+					subtitle: Settings.gapsIn + " px · between windows"
+					WavySlider {
+						Layout.preferredWidth: 180
+						wavy: false
+						value: Settings.gapsIn / 40
+						onMoved: v => Settings.gapsIn = Math.round(v * 40)
+					}
+				}
+				SettingRow {
+					visible: Settings.hyprLook
+					title: "Outer gaps"
+					subtitle: Settings.gapsOut + " px · between windows and the screen edge"
+					WavySlider {
+						Layout.preferredWidth: 180
+						wavy: false
+						value: Settings.gapsOut / 80
+						onMoved: v => Settings.gapsOut = Math.round(v * 80)
+					}
+				}
+				SettingRow {
+					visible: Settings.hyprLook
+					title: "Window borders"
+					subtitle: "Draw a border around windows"
+					Switch {
+						checked: Settings.windowBorders
+						onToggled: v => Settings.windowBorders = v
+					}
+				}
+				SettingRow {
+					visible: Settings.hyprLook && Settings.windowBorders
+					title: "Border width"
+					subtitle: Settings.windowBorderSize + " px"
+					WavySlider {
+						Layout.preferredWidth: 180
+						wavy: false
+						value: (Settings.windowBorderSize - 1) / 5
+						onMoved: v => Settings.windowBorderSize = 1 + Math.round(v * 5)
+					}
+				}
+				SettingRow {
+					visible: Settings.hyprLook
+					title: "Dim inactive windows"
+					subtitle: "Darken the windows that don't have focus"
+					Switch {
+						checked: Settings.dimInactive
+						onToggled: v => Settings.dimInactive = v
+					}
+				}
+				SettingRow {
+					visible: Settings.hyprLook && Settings.dimInactive
+					title: "Dim strength"
+					subtitle: Math.round(Settings.dimStrength * 100) + "%"
+					WavySlider {
+						Layout.preferredWidth: 180
+						wavy: false
+						value: Settings.dimStrength
+						onMoved: v => Settings.dimStrength = Math.round(v * 20) / 20
 					}
 				}
 			}

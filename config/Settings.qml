@@ -21,6 +21,14 @@ Singleton {
 	property alias shellLightness: adapter.shellLightness
 	property alias reduceMotion: adapter.reduceMotion
 	property alias squareCorners: adapter.squareCorners
+	property alias hyprLook: adapter.hyprLook
+	property alias windowRounding: adapter.windowRounding
+	property alias windowBorders: adapter.windowBorders
+	property alias gapsIn: adapter.gapsIn
+	property alias gapsOut: adapter.gapsOut
+	property alias windowBorderSize: adapter.windowBorderSize
+	property alias dimInactive: adapter.dimInactive
+	property alias dimStrength: adapter.dimStrength
 	property alias monoFont: adapter.monoFont
 	property alias monoFontFamily: adapter.monoFontFamily
 	property alias textIcons: adapter.textIcons
@@ -121,7 +129,7 @@ Singleton {
 	// pristine values of the preset keys, captured before settings.json is read: a preset that predates a
 	// setting resets that setting to its default instead of leaving whatever is set now
 	property var defaults: ({})
-	readonly property var presetKeys: ["hue", "colorscheme", "schemeAccent", "surfaceOpacity", "shellDarkness", "shellLightness", "squareCorners", "reduceMotion", "barPills", "barGap", "barFlush", "dockIconShape", "dockTextIcons", "dockTextLength", "launcherTextIcons", "monoFont", "monoFontFamily", "textIcons", "tuiBar", "tuiUi", "builtinLock", "lockPam", "lockPamDir", "lockWallpaper", "lockAvatar", "lockLayout", "weatherLocation", "weatherFahrenheit", "hoverOpen", "homeLayout", "homeStyle", "homeOnHover", "screenCorners", "snow", "snowAmount", "cornerRadius", "autohide", "fullBar", "barLayout", "barHeight", "notifTimeout", "weekStartsMonday", "use24h", "showClock", "showDate", "showBattery", "showDateHome", "caffeineOnMessage", "caffeineOffMessage", "micOnMessage", "micOffMessage", "notchEdge", "notchAlign", "placements", "dockEnabled", "dockEdge", "dockAutohide", "dockAllScreens", "dockIconSize", "dockPinned", "dockIcons", "dockIconStyle", "dockIconTint", "dockIconColor", "dockTintShadow", "dockTintContrast", "wallpaper", "wallpaperCustom", "schemeWallpaper", "wallpaperColors", "wallpaperTintBg", "solidWallpaper", "recordDir", "recordEncoder"]
+	readonly property var presetKeys: ["hue", "colorscheme", "schemeAccent", "surfaceOpacity", "shellDarkness", "shellLightness", "squareCorners", "hyprLook", "windowRounding", "gapsIn", "gapsOut", "windowBorders", "windowBorderSize", "dimInactive", "dimStrength", "reduceMotion", "barPills", "barGap", "barFlush", "dockIconShape", "dockTextIcons", "dockTextLength", "launcherTextIcons", "monoFont", "monoFontFamily", "textIcons", "tuiBar", "tuiUi", "builtinLock", "lockPam", "lockPamDir", "lockWallpaper", "lockAvatar", "lockLayout", "weatherLocation", "weatherFahrenheit", "hoverOpen", "homeLayout", "homeStyle", "homeOnHover", "screenCorners", "snow", "snowAmount", "cornerRadius", "autohide", "fullBar", "barLayout", "barHeight", "notifTimeout", "weekStartsMonday", "use24h", "showClock", "showDate", "showBattery", "showDateHome", "caffeineOnMessage", "caffeineOffMessage", "micOnMessage", "micOffMessage", "notchEdge", "notchAlign", "placements", "dockEnabled", "dockEdge", "dockAutohide", "dockAllScreens", "dockIconSize", "dockPinned", "dockIcons", "dockIconStyle", "dockIconTint", "dockIconColor", "dockTintShadow", "dockTintContrast", "wallpaper", "wallpaperCustom", "schemeWallpaper", "wallpaperColors", "wallpaperTintBg", "solidWallpaper", "recordDir", "recordEncoder"]
 	Component.onCompleted: {
 		const d = {};
 		for (const k of presetKeys)
@@ -236,6 +244,18 @@ Singleton {
 			property bool reduceMotion: false
 			// square off every border radius (notch, bar, dock, controls)
 			property bool squareCorners: false
+			// Hyprland only: drive the window look live from here (off = leave the Hyprland config alone)
+			property bool hyprLook: false
+			// window corner radius in px when square corners are off
+			property int windowRounding: 10
+			// gaps between windows and between windows and the screen edge, in px
+			property int gapsIn: 0
+			property int gapsOut: 0
+			property bool windowBorders: true
+			property int windowBorderSize: 2
+			property bool dimInactive: false
+			// 0 - 1: how dark inactive windows get
+			property real dimStrength: 0.3
 			// monospace font for all text
 			property bool monoFont: false
 			// family used by the monospace font; empty = the first installed one of Theme.monoChoices
