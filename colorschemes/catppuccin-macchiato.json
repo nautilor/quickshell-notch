@@ -7,6 +7,7 @@
 	"tertiary": "#f5bde6",
 	"error": "#ed8796",
 	"accents": ["#ed8796", "#ee99a0", "#f5a97f", "#eed49f", "#a6da95", "#8bd5ca", "#91d7e3", "#7dc4e4", "#b7bdf8", "#f0c6c6"],
+	"ansi": {"red": "#ed8796", "orange": "#f5a97f", "yellow": "#eed49f", "green": "#a6da95", "cyan": "#8bd5ca", "blue": "#8aadf4", "purple": "#c6a0f6"},
 	"roles_source": "catppuccin/nvim (macchiato)",
 	"roles": {
 		"attribute": "#f5a980",

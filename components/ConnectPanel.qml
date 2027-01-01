@@ -200,7 +200,7 @@ Rectangle {
 				id: row
 				required property var modelData
 
-				readonly property bool wifi: root.isWifi
+				readonly property bool wifi: (root ? root.isWifi : false)
 				readonly property bool on: modelData.connected
 				readonly property bool busy: wifi ? modelData.stateChanging : (modelData.pairing || modelData.state === BluetoothDeviceState.Connecting || modelData.state === BluetoothDeviceState.Disconnecting)
 				readonly property bool asking: wifi && root.pskFor === modelData.name

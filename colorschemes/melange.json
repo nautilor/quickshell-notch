@@ -7,6 +7,7 @@
 	"tertiary": "#b380b0",
 	"error": "#d47766",
 	"accents": ["#ebc06d", "#7b9695"],
+	"ansi": {"red": "#d47766", "orange": "#e49b5d", "yellow": "#ebc06d", "green": "#78997a", "cyan": "#89b3b6", "blue": "#7f91b2", "purple": "#b380b0"},
 	"roles_source": "savq/melange-nvim",
 	"roles": {
 		"attribute": "#85b695",

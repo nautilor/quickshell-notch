@@ -7,6 +7,7 @@
 	"tertiary": "#a485dd",
 	"error": "#ee6d85",
 	"accents": ["#d7a65f", "#38a89d"],
+	"ansi": {"red": "#ee6d85", "orange": "#f6955b", "yellow": "#d7a65f", "green": "#95c561", "cyan": "#38a89d", "blue": "#7199ee", "purple": "#a485dd"},
 	"roles_source": "tiagovla/tokyodark.nvim",
 	"roles": {
 		"attribute": "#ee6d85",

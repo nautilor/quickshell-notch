@@ -7,6 +7,7 @@
 	"tertiary": "#957fb8",
 	"error": "#e82424",
 	"accents": ["#e46876", "#ffa066", "#e6c384", "#98bb6c", "#6a9589"],
+	"ansi": {"red": "#e46876", "orange": "#ffa066", "yellow": "#e6c384", "green": "#98bb6c", "cyan": "#7aa89f", "blue": "#7e9cd8", "purple": "#957fb8"},
 	"roles_source": "rebelot/kanagawa.nvim (wave)",
 	"roles": {
 		"attribute": "#ffa066",

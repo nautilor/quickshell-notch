@@ -50,7 +50,7 @@ Singleton {
 		return m;
 	}
 
-	// the scheme's own accent colours, which the script sorts into red/orange/yellow/green/cyan/blue/purple
+	// the scheme's own accent colours, which the script sorts into red/orange/yellow/green/cyan/blue/purple (slots set in the scheme's "ansi" block are passed separately and win)
 	readonly property var schemeHues: {
 		const j = Colorschemes.current ? Colorschemes.current.json : null;
 		if (!j)
@@ -64,7 +64,7 @@ Singleton {
 		if (Settings.wallpaperColors && Settings.wallpaper !== "")
 			return ["image", Settings.wallpaper, "--prefer", "saturation"];
 		if (Colorschemes.current && Colorschemes.palette)
-			return [Quickshell.shellDir + "/scripts/matugen-scheme.py", String(Colorschemes.palette.primary), JSON.stringify(schemeRoles), JSON.stringify(schemeHues), JSON.stringify(Colorschemes.current.json.roles ?? {})];
+			return [Quickshell.shellDir + "/scripts/matugen-scheme.py", String(Colorschemes.palette.primary), JSON.stringify(schemeRoles), JSON.stringify(schemeHues), JSON.stringify(Colorschemes.current.json.roles ?? {}), JSON.stringify(Colorschemes.current.json.ansi ?? {})];
 		return ["color", "hex", String(Qt.hsla(Settings.hue, 0.55, 0.62, 1))];
 	}
 	readonly property string key: args ? args.join(" ") : ""

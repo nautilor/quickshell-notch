@@ -298,7 +298,13 @@ Add your own: drop a `.json` file into `~/.config/quickshell-notch/colorschemes/
 }
 ```
 
-`background`, `foreground` and `primary` are required; `name`, `secondary`, `tertiary`, `error` and `accents` (a list of extra hex colours) are optional. With a scheme selected, Settings → Scheme accent lets you pick the accent from its `primary`, `secondary`, `tertiary` and `accents` colours; the pick replaces `primary` and everything derived from it. Surfaces, containers and outlines are mixed from background and foreground. To override any single role, add its `Theme` name as a key (`notch`, `surfaceContainer`, `primaryContainer`, `outline`, ...). The scheme is stored as `colorscheme` in `settings.json`; the login screen reads the same key from its `greeter.json`.
+`background`, `foreground` and `primary` are required; `name`, `secondary`, `tertiary`, `error` and `accents` (a list of extra hex colours) are optional. With a scheme selected, Settings → Scheme accent lets you pick the accent from its `primary`, `secondary`, `tertiary` and `accents` colours; the pick replaces `primary` and everything derived from it. The optional `ansi` object pins the scheme's `red`, `orange`, `yellow`, `green`, `cyan`, `blue` and `purple` colours (hex strings, any subset), which feed the matugen colour slots of the same names (e.g. the nvim palette). Slots you leave out are guessed from the scheme's colours, so a scheme without orange or purple doesn't get a clashing invented hue:
+
+```json
+"ansi": {"red": "#ff5555", "orange": "#ffb86c", "yellow": "#f1fa8c", "green": "#50fa7b", "cyan": "#8be9fd", "blue": "#6272a4", "purple": "#bd93f9"}
+```
+
+Surfaces, containers and outlines are mixed from background and foreground. To override any single role, add its `Theme` name as a key (`notch`, `surfaceContainer`, `primaryContainer`, `outline`, ...). The scheme is stored as `colorscheme` in `settings.json`; the login screen reads the same key from its `greeter.json`.
 
 ## Google Calendar setup
 Uses `scripts/gcal.py` (Python standard library only, OAuth with PKCE on a local loopback port).

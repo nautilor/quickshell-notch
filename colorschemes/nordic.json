@@ -7,6 +7,7 @@
 	"tertiary": "#b48ead",
 	"error": "#bf616a",
 	"accents": ["#ebcb8b", "#88c0d0"],
+	"ansi": {"red": "#bf616a", "orange": "#d08770", "yellow": "#ebcb8b", "green": "#a3be8c", "cyan": "#88c0d0", "blue": "#81a1c1", "purple": "#b48ead"},
 	"roles_source": "AlexvZyl/nordic.nvim",
 	"roles": {
 		"attribute": "#bf616a",

@@ -11,11 +11,16 @@ palette as roles.lua, so matugen.nvim can reproduce the syntax layout of the sch
 (role -> "#hex" or {"fg": "#hex", "bold": true, "italic": true}). It is rewritten on every run, empty
 when the scheme has no roles, and tagged with the scheme background so the plugin ignores a stale one.
 
-usage: matugen-scheme.py <accent hex> <json {matugen role: hex}> [json [hex, ...]] [json {roles}]
+A fifth argument (json object: the scheme's optional "ansi" block, slot -> "#hex" for any of
+red/orange/yellow/green/cyan/blue/purple) pins those slots to the scheme's real palette; only the
+slots it leaves out are guessed by classify().
+
+usage: matugen-scheme.py <accent hex> <json {matugen role: hex}> [json [hex, ...]] [json {roles}] [json {ansi}]
 """
 import colorsys
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -90,7 +95,19 @@ def classify(colors, error=None):
 
 accent, overrides = sys.argv[1], json.loads(sys.argv[2])
 hues = json.loads(sys.argv[3]) if len(sys.argv) > 3 else []
-palette = classify(hues, hues[0] if hues else None)
+try:
+    ansi = json.loads(sys.argv[5]) if len(sys.argv) > 5 else {}
+except ValueError:
+    ansi = {}
+# explicit "ansi" slots win; classify() only fills the ones the scheme does not give
+pinned = {}
+if isinstance(ansi, dict):
+    for slot in SLOTS:
+        v = ansi.get(slot)
+        if isinstance(v, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", v):
+            pinned[slot] = v.lower()
+palette = classify(hues, hues[0] if hues else None) if len(pinned) < len(SLOTS) else {}
+palette.update(pinned)
 overrides.update(palette)
 
 

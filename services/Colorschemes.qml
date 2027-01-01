@@ -8,7 +8,7 @@ import qs.config
 // Colour schemes: JSON files from the bundled colorschemes/ folder and from
 // ~/.config/quickshell-notch/colorschemes/ (user files win on the same file name).
 // A scheme needs "background", "foreground" and "primary"; "secondary", "tertiary",
-// "error", "name", "accents" (extra accent colours to offer, a list of hex strings) and any Theme role (e.g. "surfaceContainer") are optional.
+// "error", "name", "accents" (extra accent colours to offer, a list of hex strings), "ansi" (red/orange/yellow/green/cyan/blue/purple hex colours for the matugen palette; slots left out are guessed from the accents) and any Theme role (e.g. "surfaceContainer") are optional.
 Singleton {
 	id: root
 

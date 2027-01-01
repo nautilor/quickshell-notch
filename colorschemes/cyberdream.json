@@ -7,6 +7,7 @@
 	"tertiary": "#ff5ef1",
 	"error": "#ff6e5e",
 	"accents": ["#f1ff5e", "#5ef1ff"],
+	"ansi": {"red": "#ff6e5e", "orange": "#ffbd5e", "yellow": "#f1ff5e", "green": "#5eff6c", "cyan": "#5ef1ff", "blue": "#5ea1ff", "purple": "#bd5eff"},
 	"roles_source": "scottmckendry/cyberdream.nvim",
 	"roles": {
 		"attribute": "#5ef1ff",

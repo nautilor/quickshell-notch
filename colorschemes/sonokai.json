@@ -7,6 +7,7 @@
 	"tertiary": "#b39df3",
 	"error": "#fc5d7c",
 	"accents": ["#e7c664", "#f39660"],
+	"ansi": {"red": "#fc5d7c", "orange": "#f39660", "yellow": "#e7c664", "green": "#9ed072", "blue": "#76cce0", "purple": "#b39df3"},
 	"roles_source": "sainnhe/sonokai (default)",
 	"roles": {
 		"attribute": "#76cce0",

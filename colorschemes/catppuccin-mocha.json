@@ -7,6 +7,7 @@
 	"tertiary": "#f5c2e7",
 	"error": "#f38ba8",
 	"accents": ["#f38ba8", "#eba0ac", "#fab387", "#f9e2af", "#a6e3a1", "#94e2d5", "#89dceb", "#74c7ec", "#b4befe", "#f2cdcd"],
+	"ansi": {"red": "#f38ba8", "orange": "#fab387", "yellow": "#f9e2af", "green": "#a6e3a1", "cyan": "#94e2d5", "blue": "#89b4fa", "purple": "#cba6f7"},
 	"roles_source": "catppuccin/nvim (mocha)",
 	"roles": {
 		"attribute": "#fab388",

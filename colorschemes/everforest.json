@@ -7,6 +7,7 @@
 	"tertiary": "#d699b6",
 	"error": "#e67e80",
 	"accents": ["#e67e80", "#e69875", "#dbbc7f", "#83c092"],
+	"ansi": {"red": "#e67e80", "orange": "#e69875", "yellow": "#dbbc7f", "green": "#a7c080", "cyan": "#83c092", "blue": "#7fbbb3", "purple": "#d699b6"},
 	"roles_source": "sainnhe/everforest (medium)",
 	"roles": {
 		"attribute": "#d699b6",

@@ -7,6 +7,7 @@
 	"tertiary": "#ebbcba",
 	"error": "#eb6f92",
 	"accents": ["#eb6f92", "#f6c177", "#31748f", "#ebbcba"],
+	"ansi": {"red": "#eb6f92", "orange": "#ebbcba", "yellow": "#f6c177", "cyan": "#9ccfd8", "blue": "#31748f", "purple": "#c4a7e7"},
 	"roles_source": "rose-pine/neovim (main)",
 	"roles": {
 		"attribute": "#c4a7e7",

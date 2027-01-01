@@ -7,6 +7,7 @@
 	"tertiary": "#b48ead",
 	"error": "#bf616a",
 	"accents": ["#bf616a", "#d08770", "#ebcb8b", "#a3be8c", "#8fbcbb", "#5e81ac"],
+	"ansi": {"red": "#bf616a", "orange": "#d08770", "yellow": "#ebcb8b", "green": "#a3be8c", "cyan": "#88c0d0", "blue": "#81a1c1", "purple": "#b48ead"},
 	"roles_source": "gbprod/nord.nvim",
 	"roles": {
 		"attribute": "#d8dee9",

@@ -7,6 +7,7 @@
 	"tertiary": "#9d79d6",
 	"error": "#c94f6d",
 	"accents": ["#dbc074", "#63cdcf"],
+	"ansi": {"red": "#c94f6d", "orange": "#f4a261", "yellow": "#dbc074", "green": "#81b29a", "cyan": "#63cdcf", "blue": "#719cd6", "purple": "#9d79d6"},
 	"roles_source": "EdenEast/nightfox.nvim",
 	"roles": {
 		"attribute": "#f6b079",

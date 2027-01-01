@@ -7,6 +7,7 @@
 	"tertiary": "#d33682",
 	"error": "#db302d",
 	"accents": ["#b28500", "#2aa198"],
+	"ansi": {"red": "#db302d", "orange": "#c94c16", "yellow": "#b28500", "green": "#849900", "cyan": "#29a298", "blue": "#268bd3", "purple": "#6c71c4"},
 	"roles_source": "craftzdog/solarized-osaka.nvim",
 	"roles": {
 		"attribute": "#db302d",

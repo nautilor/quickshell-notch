@@ -7,6 +7,7 @@
 	"tertiary": "#d3869b",
 	"error": "#ea6962",
 	"accents": ["#d8a657", "#89b482"],
+	"ansi": {"red": "#ea6962", "orange": "#e78a4e", "yellow": "#d8a657", "green": "#a9b665", "cyan": "#89b482", "blue": "#7daea3", "purple": "#d3869b"},
 	"roles_source": "sainnhe/gruvbox-material (medium)",
 	"roles": {
 		"attribute": "#d3869b",

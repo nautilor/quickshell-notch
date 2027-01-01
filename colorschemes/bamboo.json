@@ -7,6 +7,7 @@
 	"tertiary": "#aaaaff",
 	"error": "#e75a7c",
 	"accents": ["#dbb651", "#70c2be"],
+	"ansi": {"red": "#e75a7c", "orange": "#ff9966", "yellow": "#dbb651", "green": "#8fb573", "cyan": "#70c2be", "blue": "#57a5e5", "purple": "#aaaaff"},
 	"roles_source": "ribru17/bamboo.nvim (vulgaris)",
 	"roles": {
 		"attribute": "#70c2be",

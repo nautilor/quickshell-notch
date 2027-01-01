@@ -7,6 +7,7 @@
 	"tertiary": "#bb9af7",
 	"error": "#f7768e",
 	"accents": ["#f7768e", "#ff9e64", "#e0af68", "#9ece6a", "#73daca", "#b4f9f8", "#2ac3de"],
+	"ansi": {"red": "#f7768e", "orange": "#ff9e64", "yellow": "#e0af68", "green": "#9ece6a", "cyan": "#7dcfff", "blue": "#7aa2f7", "purple": "#bb9af7"},
 	"roles_source": "folke/tokyonight.nvim (night)",
 	"roles": {
 		"attribute": "#7dcfff",

@@ -6,5 +6,6 @@
 	"secondary": "#81c995",
 	"tertiary": "#f28b82",
 	"error": "#f2b8b5",
-	"accents": ["#fdd663", "#ffb870"]
+	"accents": ["#fdd663", "#ffb870"],
+	"ansi": {"red": "#f28b82", "orange": "#ffb870", "yellow": "#fdd663", "green": "#81c995", "cyan": "#78d9ec", "blue": "#8ab4f8", "purple": "#c58af9"}
 }

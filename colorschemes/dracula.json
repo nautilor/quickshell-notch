@@ -7,6 +7,7 @@
 	"tertiary": "#ff79c6",
 	"error": "#ff5555",
 	"accents": ["#ff5555", "#ffb86c", "#f1fa8c", "#50fa7b"],
+	"ansi": {"red": "#ff5555", "orange": "#ffb86c", "yellow": "#f1fa8c", "green": "#50fa7b", "cyan": "#8be9fd", "blue": "#6272a4", "purple": "#bd93f9"},
 	"roles_source": "Mofiqul/dracula.nvim",
 	"roles": {
 		"attribute": "#8be9fd",

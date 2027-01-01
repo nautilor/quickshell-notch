@@ -7,6 +7,7 @@
 	"tertiary": "#be95ff",
 	"error": "#ee5396",
 	"accents": ["#ffe97b", "#3ddbd9"],
+	"ansi": {"red": "#ee5396", "yellow": "#ffe97b", "green": "#42be65", "cyan": "#3ddbd9", "blue": "#78a9ff", "purple": "#be95ff"},
 	"roles_source": "nyoom-engineering/oxocarbon.nvim",
 	"roles": {
 		"attribute": "#82cfff",

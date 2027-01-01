@@ -14,6 +14,7 @@
 		"#8eb8fe",
 		"#fc9ac9"
 	],
+	"ansi": {"red": "#ffb4ab", "orange": "#fea760", "yellow": "#f2d855", "green": "#81e591", "cyan": "#76e2e7", "blue": "#8eb8fe", "purple": "#c8a6fd"},
 	"roles_source": "original: Material 3 Expressive inspired (OKLCH tonal palette, hue 32)",
 	"roles": {
 		"attribute": "#fea760",

@@ -7,6 +7,7 @@
 	"tertiary": "#d38aea",
 	"error": "#ec7279",
 	"accents": ["#deb974", "#5dbbc1"],
+	"ansi": {"red": "#ec7279", "orange": "#e59577", "yellow": "#deb974", "green": "#a1bf78", "cyan": "#5dbbc1", "blue": "#6cb6eb", "purple": "#d38aea"},
 	"roles_source": "sainnhe/edge (default)",
 	"roles": {
 		"attribute": "#deb974",
