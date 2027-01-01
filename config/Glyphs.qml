@@ -22,6 +22,7 @@ Singleton {
 		"web_asset": 0xf05b0,
 		"monitor_multiple": 0xf0a88,
 		"dashboard": 0xf056e,
+		"grid_view": 0xf0570,
 		"terminal": 0xf018d,
 		"extension": 0xf0431,
 		"touch_app": 0xf0741,
